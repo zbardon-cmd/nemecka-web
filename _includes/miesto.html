@@ -1,0 +1,4 @@
+<a class="place" href="{{ include.c.url | relative_url }}">
+  {% if include.c.foto and include.c.foto != "" %}<img src="{{ include.c.foto | relative_url }}" alt="" loading="lazy">{% else %}<img class="ill v-{{ include.c.poradie }}" src="{{ '/assets/img/krajina.svg' | relative_url }}" alt="" loading="lazy">{% endif %}
+  <span class="place-t"><strong>{{ include.c.title }}</strong><span>{{ include.c.perex }}</span></span>
+</a>

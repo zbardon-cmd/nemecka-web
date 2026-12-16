@@ -23,8 +23,38 @@
     <nav class="nav" aria-label="Hlavné menu">
       {% for m in site.data.menu %}<a href="{{ m.url | relative_url }}"{% if m.tip %} title="{{ m.tip }}"{% endif %}{% if page.url == m.url or page.sekcia == m.sekcia and m.sekcia %} aria-current="page"{% endif %}>{{ m.nazov }}</a>{% endfor %}
     </nav>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="drawer" data-burger>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span>
+    </button>
   </div>
 </header>
+<div class="drawer-bg" data-close hidden></div>
+<aside id="drawer" class="drawer" aria-label="Menu" hidden>
+  <div class="drawer-top">
+    <strong>Menu</strong>
+    <button type="button" class="drawer-x" aria-label="Zavrieť menu" data-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav aria-label="Mobilné menu">
+    <a class="d-main" href="{{ '/' | relative_url }}">Úvod</a>
+    {% for m in site.data.menu %}
+      {% if m.sekcia %}
+      {% assign subs = site.stranky | where: "sekcia", m.sekcia | sort: "poradie" %}
+      <details{% if page.sekcia == m.sekcia %} open{% endif %}>
+        <summary>{{ m.nazov }}</summary>
+        <a href="{{ m.url | relative_url }}">Prehľad: {{ m.nazov }}</a>
+        {% for s in subs %}<a href="{{ s.url | relative_url }}"{% if s.url == page.url %} aria-current="page"{% endif %}>{{ s.title }}</a>{% endfor %}
+      </details>
+      {% else %}
+      <a class="d-main" href="{{ m.url | relative_url }}">{{ m.nazov }}{% if m.tip %}<small>{{ m.tip }}</small>{% endif %}</a>
+      {% endif %}
+    {% endfor %}
+    <a class="d-main" href="{{ '/podujatia/' | relative_url }}">Podujatia</a>
+  </nav>
+  <div class="drawer-contact">
+    <a class="btn" href="tel:{{ site.data.obec.telefon | remove: ' ' }}">Zavolať na úrad</a>
+    <a class="btn ghost" href="mailto:{{ site.data.obec.email }}">{{ site.data.obec.email }}</a>
+  </div>
+</aside>
 {% if site.data.obec.oznam_zobrazit %}
 <div class="alert" role="status"><div class="wrap"><strong>{{ site.data.obec.oznam_nadpis }}:</strong> {{ site.data.obec.oznam_text }}</div></div>
 {% endif %}

@@ -65,6 +65,7 @@ content:
             - { value: "", label: nič }
             - { value: urad, label: Zamestnanci úradu }
             - { value: poslanci, label: Poslanci }
+      - { name: foto, label: Fotka stránky, type: image }
       - { name: miestna_cast, label: Je to miestna časť obce, type: boolean }
       - { name: kontakt_osoba, label: "Kto vybaví (pre Ako vybaviť)", type: string }
       - { name: kontakt_telefon, label: "Telefón (viac oddeľte čiarkou)", type: string }
@@ -127,6 +128,7 @@ content:
       - { name: ico, label: IČO, type: string }
       - { name: iban, label: IBAN, type: string }
       - { name: erb, label: Erb (obrázok v hlavičke), type: image }
+      - { name: hero_foto, label: Hlavná fotka na úvodnej stránke (široká, na šírku), type: image }
       - name: uradne_hodiny
         label: Úradné hodiny
         type: object

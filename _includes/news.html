@@ -1,8 +1,8 @@
-<div class="list">
+<div class="list news">
 {% for p in include.posts %}
-  <a class="row" href="{{ p.url | relative_url }}" data-pub="{{ p.date | date: '%Y-%m-%d' }}">
-    <span class="tag">{{ p.kategoria }}<br><small>{{ p.date | date: "%-d. %-m. %Y" }}</small></span>
-    <span><span class="ttl"><strong>{{ p.title }}</strong> <span class="badge new" data-new hidden>Nové</span></span><span class="muted">{{ p.perex }}</span></span>
+  <a class="row nrow" href="{{ p.url | relative_url }}" data-pub="{{ p.date | date: '%Y-%m-%d' }}">
+    {% if p.obrazok and p.obrazok != "" %}<img class="thumb" src="{{ p.obrazok | relative_url }}" alt="" loading="lazy">{% else %}<span class="thumb ph k-{{ p.kategoria | slugify }}" aria-hidden="true">{{ p.kategoria | slice: 0 }}</span>{% endif %}
+    <span><span class="meta-s"><b>{{ p.kategoria }}</b> · {{ p.date | date: "%-d. %-m. %Y" }}</span><span class="ttl"><strong>{{ p.title }}</strong> <span class="badge new" data-new hidden>Nové</span></span><span class="muted">{{ p.perex }}</span></span>
   </a>
 {% endfor %}
 </div>

@@ -1,19 +1,23 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <div class="wrap">
+<section class="hero{% if site.data.obec.hero_foto and site.data.obec.hero_foto != "" %} has-photo{% endif %}">
+  {% if site.data.obec.hero_foto and site.data.obec.hero_foto != "" %}<img class="hero-img" src="{{ site.data.obec.hero_foto | relative_url }}" alt="">{% else %}<img class="hero-img" src="{{ '/assets/img/krajina.svg' | relative_url }}" alt="">{% endif %}
+  <div class="wrap hero-in">
+    <p class="kicker">Nemecká · Dubová · Zámostie</p>
     <h1>Vitajte v Nemeckej</h1>
     <p class="lead">{{ site.description }}</p>
-    <div class="quick">
-      <a href="{{ '/uradna-tabula/' | relative_url }}"><strong>Úradná tabuľa</strong><span>Oznámenia vyvesené na určitý čas</span></a>
-      <a href="{{ '/ako-vybavit/' | relative_url }}"><strong>Ako vybaviť</strong><span>Matrika, dane, stavebný úrad</span></a>
-      <a href="{{ '/dokumenty/' | relative_url }}"><strong>Dokumenty</strong><span>Platné VZN, rozpočet, uznesenia, tlačivá</span></a>
-      <a href="#odpad"><strong>Odvoz odpadu</strong><span>Najbližšie zvozy podľa časti obce</span></a>
-      <a href="{{ '/kontakt/' | relative_url }}"><strong>Kontakt</strong><span>Úradné hodiny, telefón</span></a>
-    </div>
   </div>
 </section>
+<div class="wrap quick-wrap">
+  <div class="quick">
+    <a href="{{ '/uradna-tabula/' | relative_url }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4M8 8h8M8 12h5"/></svg><strong>Úradná tabuľa</strong><span>Oznámenia vyvesené na určitý čas</span></a>
+    <a href="{{ '/ako-vybavit/' | relative_url }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><strong>Ako vybaviť</strong><span>Matrika, dane, stavebný úrad</span></a>
+    <a href="{{ '/dokumenty/' | relative_url }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg><strong>Dokumenty</strong><span>Platné VZN, rozpočet, uznesenia, tlačivá</span></a>
+    <a href="#odpad"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><strong>Odvoz odpadu</strong><span>Najbližšie zvozy podľa časti obce</span></a>
+    <a href="{{ '/kontakt/' | relative_url }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><strong>Kontakt</strong><span>Úradné hodiny, telefón</span></a>
+  </div>
+</div>
 <div class="wrap page">
   <div class="cols">
     <div class="main">
@@ -36,6 +40,9 @@ layout: default
       </section>
     </aside>
   </div>
+  {% assign casti = site.stranky | where: "miestna_cast", true | sort: "poradie" %}
+  <h2>Naša obec</h2>
+  <div class="places">{% for c in casti %}{% include miesto.html c=c %}{% endfor %}</div>
   <h2>Úradná tabuľa</h2>
   <p class="lead-d">Časovo obmedzené oznámenia, ktoré obec musí zverejniť (napr. návrhy VZN, rozpočtu, oznámenia o konaniach). Trvalé dokumenty sú v časti <a href="{{ '/dokumenty/' | relative_url }}">Dokumenty</a>.</p>
   {% include tabula.html limit=5 %}

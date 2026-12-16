@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E4D3A"/><stop offset="1" stop-color="#2C6B50"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="640" fill="url(#sky)"/>
+  <circle cx="1270" cy="170" r="56" fill="#F2C14E" opacity=".9"/>
+  <!-- Nízke Tatry v diaľke -->
+  <path d="M0 330 L120 270 L210 300 L330 220 L430 280 L560 200 L660 260 L760 230 L880 290 L1000 210 L1110 270 L1230 240 L1360 300 L1480 250 L1600 290 V640 H0Z" fill="#3C7D5F" opacity=".55"/>
+  <!-- Hradisko -->
+  <path d="M0 420 C160 380 260 300 420 300 C560 300 640 370 760 390 C900 410 1000 360 1140 350 C1300 340 1420 400 1600 380 V640 H0Z" fill="#2F6A4E"/>
+  <path d="M330 318 l10 -26 10 26z M370 310 l12 -32 12 32z M410 304 l11 -30 11 30z M450 308 l12 -32 12 32z M495 314 l10 -26 10 26z" fill="#1F513B"/>
+  <!-- les -->
+  <g fill="#1F513B">
+    <path d="M1080 372 l14 -40 14 40z M1112 366 l16 -46 16 46z M1150 362 l13 -38 13 38z M1185 364 l15 -44 15 44z M1222 368 l13 -36 13 36z"/>
+    <path d="M60 418 l13 -36 13 36z M94 412 l15 -42 15 42z M130 406 l12 -34 12 34z"/>
+  </g>
+  <!-- lúky -->
+  <path d="M0 500 C220 450 420 470 640 455 C860 440 1080 480 1300 465 C1440 455 1530 470 1600 462 V640 H0Z" fill="#4E8F5E"/>
+  <!-- kostol a domy -->
+  <g>
+    <rect x="760" y="392" width="34" height="66" fill="#F4F6F3"/>
+    <path d="M756 394 L777 346 L798 394Z" fill="#9A3B2E"/>
+    <rect x="772" y="330" width="4" height="18" fill="#F4F6F3"/><rect x="767" y="335" width="14" height="4" fill="#F4F6F3"/>
+    <rect x="794" y="418" width="70" height="40" fill="#F4F6F3"/><path d="M790 420 L829 394 L868 420Z" fill="#9A3B2E"/>
+    <rect x="770" y="410" width="10" height="14" rx="5" fill="#2F6A4E"/>
+  </g>
+  <g fill="#F4F6F3">
+    <rect x="560" y="438" width="54" height="34"/><rect x="636" y="446" width="46" height="30"/><rect x="900" y="440" width="52" height="34"/><rect x="972" y="448" width="44" height="28"/><rect x="1050" y="452" width="48" height="28"/>
+  </g>
+  <g fill="#C4553F">
+    <path d="M554 440 L587 418 L620 440Z"/><path d="M631 448 L659 428 L687 448Z"/><path d="M895 442 L926 420 L957 442Z"/><path d="M967 450 L994 432 L1021 450Z"/><path d="M1045 454 L1074 434 L1103 454Z"/>
+  </g>
+  <g fill="#1F513B"><rect x="575" y="452" width="10" height="12"/><rect x="915" y="454" width="10" height="12"/><rect x="988" y="458" width="9" height="10"/></g>
+  <!-- Hron -->
+  <path d="M0 560 C200 520 380 600 620 560 C860 520 1020 590 1260 556 C1400 536 1500 548 1600 540 V600 C1500 608 1400 596 1260 616 C1020 650 860 580 620 620 C380 660 200 580 0 620Z" fill="#7FB3C8"/>
+  <path d="M120 575 h60 M480 590 h50 M900 575 h70 M1320 568 h50" stroke="#D5EAF2" stroke-width="4" stroke-linecap="round"/>
+  <!-- železnica -->
+  <path d="M0 512 C300 490 600 505 900 498 C1200 492 1400 500 1600 494" stroke="#2A3B33" stroke-width="5" fill="none"/>
+  <path d="M0 512 C300 490 600 505 900 498 C1200 492 1400 500 1600 494" stroke="#E6ECE5" stroke-width="2" stroke-dasharray="6 14" fill="none"/>
+  <path d="M0 640 V620 C200 600 420 650 700 630 C980 610 1300 650 1600 625 V640Z" fill="#3F7F53"/>
+</svg>

@@ -76,3 +76,18 @@
     if (li && li.classList.contains('closed') && note) { note.textContent = 'Dnes je nestránkový deň. Telefonicky a e-mailom sme k dispozícii.'; note.hidden = false; }
   });
 })();
+
+// Mobilné menu (drawer)
+(function () {
+  var b = document.querySelector('[data-burger]'), d = document.getElementById('drawer'), bg = document.querySelector('.drawer-bg');
+  if (!b || !d) return;
+  if (location.hash === '#menu') setTimeout(function(){ b.click(); }, 0);
+  function set(open) {
+    d.hidden = !open; bg.hidden = !open; b.setAttribute('aria-expanded', open);
+    document.body.classList.toggle('no-scroll', open);
+    if (open) d.querySelector('a,summary,button').focus(); else b.focus();
+  }
+  b.addEventListener('click', function () { set(true); });
+  document.querySelectorAll('[data-close]').forEach(function (x) { x.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d.hidden) set(false); });
+})();
