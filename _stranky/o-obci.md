@@ -3,6 +3,7 @@ title: O obci
 sekcia: Obec
 poradie: 1
 perex: Tri časti, jedna obec pod Hradiskom. Základné údaje a stručná história.
+foto: /uploads/obec/nemecka-udolie-hronu.jpg
 ---
 ## Základné údaje
 

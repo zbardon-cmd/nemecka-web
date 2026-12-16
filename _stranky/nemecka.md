@@ -4,6 +4,7 @@ sekcia: Obec
 poradie: 2
 miestna_cast: true
 perex: Sídlo obecného úradu, školy, zdravotného strediska a pošty.
+foto: /uploads/obec/nemecka-kostol-hron.jpg
 ---
 Nemecká je centrom obce. Nachádza sa tu väčšina úradov a služieb.
 
