@@ -1,8 +1,8 @@
 <div class="list">
 {% for p in include.posts %}
-  <a class="row" href="{{ p.url | relative_url }}">
-    <span class="tag">{{ p.kategoria }}<br><small>{{ p.date | date: "%-d. %-m." }}</small></span>
-    <span><strong>{{ p.title }}</strong><span class="muted">{{ p.perex }}</span></span>
+  <a class="row" href="{{ p.url | relative_url }}" data-pub="{{ p.date | date: '%Y-%m-%d' }}">
+    <span class="tag">{{ p.kategoria }}<br><small>{{ p.date | date: "%-d. %-m. %Y" }}</small></span>
+    <span><span class="ttl"><strong>{{ p.title }}</strong> <span class="badge new" data-new hidden>Nové</span></span><span class="muted">{{ p.perex }}</span></span>
   </a>
 {% endfor %}
 </div>

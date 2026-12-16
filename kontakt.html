@@ -13,7 +13,7 @@ permalink: /kontakt/
     <aside class="side" style="padding-top:0">
       <section class="card"><h2>{{ site.data.obec.nazov }}</h2>
       <p style="margin:0">{{ site.data.obec.adresa }}<br>Tel.: <a href="tel:{{ site.data.obec.telefon | remove: ' ' }}">{{ site.data.obec.telefon }}</a><br>Fax: {{ site.data.obec.fax }}<br><a href="mailto:{{ site.data.obec.email }}">{{ site.data.obec.email }}</a><br>IČO: {{ site.data.obec.ico }}<br>IBAN: {{ site.data.obec.iban }}</p></section>
-      <section class="card"><h2>Úradné hodiny</h2><dl>{% for h in site.data.obec.uradne_hodiny %}<dt>{{ h.dni }}</dt><dd>{{ h.cas }}</dd>{% endfor %}</dl></section>
+      <section class="card"><h2>Úradné hodiny</h2>{% include hodiny.html %}</section>
     </aside>
   </div>
 </div>

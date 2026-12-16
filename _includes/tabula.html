@@ -1,9 +1,11 @@
 {% assign docs = site.tabula | sort: "vyvesene" | reverse %}
-<div class="tbl"><table>
-<thead><tr><th>Dokument</th><th>Vyvesené</th><th>Zvesenie</th></tr></thead>
+<div class="tbl"><table class="board">
+<thead><tr><th>Oznámenie</th><th>Stav</th><th>Vyvesené</th><th>Zvesenie</th></tr></thead>
 <tbody>
 {% for d in docs limit: include.limit %}
-<tr><td>{% if d.subor and d.subor != "" %}<a href="{{ d.subor | relative_url }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</td>
-<td>{{ d.vyvesene | date: "%-d. %-m. %Y" }}</td><td>{% if d.zvesenie %}{{ d.zvesenie | date: "%-d. %-m. %Y" }}{% else %}–{% endif %}</td></tr>
+<tr data-od="{{ d.vyvesene | date: '%Y-%m-%d' }}" data-do="{% if d.zvesenie %}{{ d.zvesenie | date: '%Y-%m-%d' }}{% endif %}">
+<td><a class="rowlink" href="{{ d.url | relative_url }}">{{ d.title }}</a>{% if d.subor and d.subor != "" %} <span class="pdf">PDF</span>{% endif %}</td>
+<td><span class="badge" data-status>Vyvesené</span></td>
+<td>{{ d.vyvesene | date: "%-d. %-m. %Y" }}</td><td>{% if d.zvesenie %}{{ d.zvesenie | date: "%-d. %-m. %Y" }}{% else %}do odvolania{% endif %}</td></tr>
 {% endfor %}
 </tbody></table></div>

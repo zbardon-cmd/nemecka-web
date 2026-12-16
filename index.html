@@ -6,10 +6,10 @@ layout: default
     <h1>Vitajte v Nemeckej</h1>
     <p class="lead">{{ site.description }}</p>
     <div class="quick">
-      <a href="{{ '/uradna-tabula/' | relative_url }}"><strong>Úradná tabuľa</strong><span>Oznámenia, VZN, rozpočet</span></a>
+      <a href="{{ '/uradna-tabula/' | relative_url }}"><strong>Úradná tabuľa</strong><span>Oznámenia vyvesené na určitý čas</span></a>
       <a href="{{ '/ako-vybavit/' | relative_url }}"><strong>Ako vybaviť</strong><span>Matrika, dane, stavebný úrad</span></a>
-      <a href="{{ '/dokumenty/' | relative_url }}"><strong>Dokumenty</strong><span>VZN, uznesenia, rozpočet</span></a>
-      <a href="#odpad"><strong>Odvoz odpadu</strong><span>Najbližšie zvozy</span></a>
+      <a href="{{ '/dokumenty/' | relative_url }}"><strong>Dokumenty</strong><span>Platné VZN, rozpočet, uznesenia, tlačivá</span></a>
+      <a href="#odpad"><strong>Odvoz odpadu</strong><span>Najbližšie zvozy podľa časti obce</span></a>
       <a href="{{ '/kontakt/' | relative_url }}"><strong>Kontakt</strong><span>Úradné hodiny, telefón</span></a>
     </div>
   </div>
@@ -21,22 +21,23 @@ layout: default
       {% assign latest = site.posts | slice: 0, 4 %}{% include news.html posts=latest %}
       <p><a class="more" href="{{ '/aktuality/' | relative_url }}">Všetky aktuality →</a></p>
       <h2>Najbližšie podujatia</h2>
-      {% include events.html %}
+      {% include events.html upcoming=true %}
+      <p><a class="more" href="{{ '/podujatia/' | relative_url }}">Všetky podujatia →</a></p>
     </div>
     <aside class="side">
       <section class="card">
         <h2>Úradné hodiny</h2>
-        <dl>{% for h in site.data.obec.uradne_hodiny %}<dt>{{ h.dni }}</dt><dd>{{ h.cas }}</dd>{% endfor %}</dl>
+        {% include hodiny.html %}
         <p class="contact">{{ site.data.obec.adresa }}<br><a href="tel:{{ site.data.obec.telefon | remove: ' ' }}">{{ site.data.obec.telefon }}</a><br><a href="mailto:{{ site.data.obec.email }}">{{ site.data.obec.email }}</a></p>
       </section>
       <section class="card soft" id="odpad">
         <h2>Odvoz odpadu</h2>
-        {% assign now = site.time | date: "%Y-%m-%d" %}
-        <ul class="waste">{% for o in site.data.odpad %}{% assign d = o.datum | date: "%Y-%m-%d" %}{% if d >= now %}<li><span>{{ o.druh }}</span><strong>{{ o.datum | date: "%-d. %-m." }}</strong></li>{% endif %}{% endfor %}</ul>
+        {% include odpad.html %}
       </section>
     </aside>
   </div>
   <h2>Úradná tabuľa</h2>
+  <p class="lead-d">Časovo obmedzené oznámenia, ktoré obec musí zverejniť (napr. návrhy VZN, rozpočtu, oznámenia o konaniach). Trvalé dokumenty sú v časti <a href="{{ '/dokumenty/' | relative_url }}">Dokumenty</a>.</p>
   {% include tabula.html limit=5 %}
   <p><a class="more" href="{{ '/uradna-tabula/' | relative_url }}">Celá úradná tabuľa →</a></p>
 </div>

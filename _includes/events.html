@@ -1,11 +1,14 @@
-{% assign now = site.time | date: "%Y-%m-%d" %}
-<div class="list">
-{% assign ev = site.podujatia | sort: "datum" %}{% assign n = 0 %}
-{% for e in ev %}{% assign d = e.datum | date: "%Y-%m-%d" %}{% if d >= now %}{% assign n = n | plus: 1 %}
-  <div class="row">
-    <span class="tag">{{ e.datum | date: "%-d. %-m." }}<br><small>{{ e.cas }}</small></span>
-    <span><strong>{{ e.title }}</strong><span class="muted">{{ e.miesto }}{% if e.content != "" %} · {{ e.content | strip_html | strip }}{% endif %}</span></span>
+{% assign ev = site.podujatia | sort: "datum" %}
+<div class="list events"{% if include.upcoming %} data-upcoming{% endif %}>
+{% for e in ev %}
+  <div class="row ev" data-date="{{ e.datum | date: '%Y-%m-%d' }}" data-cas="{{ e.cas }}" data-title="{{ e.title | escape }}" data-miesto="{{ e.miesto | escape }}">
+    <span class="tag">{{ e.datum | date: "%-d. %-m. %Y" }}<br><small>{{ e.cas }}</small></span>
+    <span><span class="ttl"><strong>{{ e.title }}</strong> <span class="badge" data-evstatus hidden></span></span>
+      <span class="muted">{% if e.cas %}{{ e.cas }} · {% endif %}{{ e.miesto }}</span>
+      {% assign txt = e.content | strip_html | strip %}{% if txt != "" %}<span class="muted">{{ txt }}</span>{% endif %}
+      <button type="button" class="ics" data-ics>Pridať do kalendára</button>
+    </span>
   </div>
-{% endif %}{% endfor %}
-{% if n == 0 %}<div class="row"><span class="muted">Momentálne nie sú naplánované žiadne podujatia.</span></div>{% endif %}
+{% endfor %}
+<div class="row ev-empty" hidden><span class="muted">Momentálne nie sú naplánované žiadne podujatia.</span></div>
 </div>

@@ -3,9 +3,12 @@ title: Matrika a pobyt
 sekcia: Ako vybaviť
 poradie: 1
 perex: Prihlásenie pobytu, matričné doklady, overovanie podpisov a listín.
+kontakt_osoba: Monika Klačanová
+kontakt_telefon: 0901 701 972, 048/618 21 78
+kontakt_email: matrika@nemecka.info
+kde: Obecný úrad, Hronská 37
+tlaciva: []
 ---
-**Kontakt:** Monika Klačanová, 0901 701 972, 048/618 21 78, [matrika@nemecka.info](mailto:matrika@nemecka.info)
-
 ## Čo u nás vybavíte
 
 - prihlásenie, odhlásenie a zmenu trvalého alebo prechodného pobytu, potvrdenie o pobyte

@@ -1,7 +1,7 @@
 ---
 title: Symboly obce
 sekcia: Obec
-poradie: 2
+poradie: 5
 perex: Erb, vlajka a pečať obce Nemecká.
 ---
 Obec má tri symboly: **erb**, **vlajku** a **pečať**. Sú zapísané v Heraldickom registri Slovenskej republiky pod sign. **N-2/97**.

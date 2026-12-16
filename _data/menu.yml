@@ -1,7 +1,7 @@
 - { nazov: Obec, url: /obec/, sekcia: Obec }
 - { nazov: Samospráva, url: /samosprava/, sekcia: Samospráva }
 - { nazov: Ako vybaviť, url: /ako-vybavit/, sekcia: Ako vybaviť }
-- { nazov: Úradná tabuľa, url: /uradna-tabula/ }
-- { nazov: Dokumenty, url: /dokumenty/ }
+- { nazov: Úradná tabuľa, url: /uradna-tabula/, tip: "Oznámenia vyvesené na určitý čas" }
+- { nazov: Dokumenty, url: /dokumenty/, tip: "Platné VZN, rozpočet, uznesenia, tlačivá" }
 - { nazov: Aktuality, url: /aktuality/ }
 - { nazov: Kontakt, url: /kontakt/ }

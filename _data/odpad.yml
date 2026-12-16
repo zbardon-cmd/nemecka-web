@@ -1,6 +1,6 @@
-- druh: Zmesový odpad
-  datum: 2026-12-22
-- druh: Plasty
-  datum: 2026-12-29
-- druh: Zmesový odpad
-  datum: 2027-01-05
+# Ukážkové termíny – nahradiť podľa harmonogramu zvozovej spoločnosti
+- { druh: Zmesový odpad, cast: Nemecká, datum: 2026-12-21 }
+- { druh: Zmesový odpad, cast: "Dubová, Zámostie", datum: 2026-12-23 }
+- { druh: Plasty, cast: Celá obec, datum: 2026-12-29 }
+- { druh: Zmesový odpad, cast: Nemecká, datum: 2027-01-04 }
+- { druh: Zmesový odpad, cast: "Dubová, Zámostie", datum: 2027-01-06 }

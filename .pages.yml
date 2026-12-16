@@ -37,6 +37,7 @@ content:
       - { name: vyvesene, label: Vyvesené dňa, type: date, required: true }
       - { name: zvesenie, label: Zvesiť dňa, type: date }
       - { name: subor, label: Dokument (PDF), type: file }
+      - { name: body, label: Krátky popis (nepovinné), type: rich-text }
 
   - name: stranky
     label: Stránky (Obec, Samospráva, Ako vybaviť)
@@ -64,6 +65,19 @@ content:
             - { value: "", label: nič }
             - { value: urad, label: Zamestnanci úradu }
             - { value: poslanci, label: Poslanci }
+      - { name: miestna_cast, label: Je to miestna časť obce, type: boolean }
+      - { name: kontakt_osoba, label: "Kto vybaví (pre Ako vybaviť)", type: string }
+      - { name: kontakt_telefon, label: "Telefón (viac oddeľte čiarkou)", type: string }
+      - { name: kontakt_email, label: E-mail, type: string }
+      - { name: kde, label: Kde, type: string }
+      - { name: lehota, label: Lehota / termín, type: string }
+      - name: tlaciva
+        label: Tlačivá na stiahnutie
+        type: object
+        list: true
+        fields:
+          - { name: nazov, label: Názov tlačiva, type: string }
+          - { name: subor, label: Súbor, type: file }
       - { name: body, label: Text, type: rich-text }
 
   - name: dokumenty
@@ -81,7 +95,7 @@ content:
         type: select
         required: true
         options:
-          values: [VZN, Uznesenie, Zápisnica, Rozpočet, Záverečný účet, Územný plán, Výročná správa, Cenník, Iné]
+          values: [VZN, Uznesenie, Zápisnica, Rozpočet, Záverečný účet, Územný plán, Výročná správa, Cenník, Tlačivo, Zmluva, Iné]
       - { name: datum, label: Dátum, type: date, required: true }
       - { name: subor, label: Súbor (PDF), type: file }
 
@@ -118,11 +132,13 @@ content:
         type: object
         list: true
         fields:
-          - { name: dni, label: Dni, type: string }
-          - { name: cas, label: Čas, type: string }
+          - { name: den, label: Deň, type: string }
+          - { name: cas, label: Čas (alebo „nestránkový deň“), type: string }
+          - { name: nestrankovy, label: Nestránkový deň, type: boolean }
       - { name: oznam_zobrazit, label: Zobraziť žltý oznam navrchu, type: boolean }
       - { name: oznam_nadpis, label: Nadpis oznamu, type: string }
       - { name: oznam_text, label: Text oznamu, type: text }
+      - { name: odpad_upozornenie, label: Upozornenie pri odvoze odpadu (napr. sviatky), type: text }
 
   - name: odpad
     label: Odvoz odpadu
@@ -135,6 +151,11 @@ content:
         type: select
         options:
           values: [Zmesový odpad, Plasty, Papier, Sklo, Bioodpad]
+      - name: cast
+        label: Časť obce
+        type: select
+        options:
+          values: [Celá obec, Nemecká, "Dubová, Zámostie", Dubová, Zámostie]
       - { name: datum, label: Dátum zvozu, type: date }
 
   - name: urad

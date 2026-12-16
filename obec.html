@@ -5,4 +5,12 @@ permalink: /obec/
 perex: Nemecká, Dubová a Zámostie. História, symboly a život v obci.
 ---
 {% capture extra %}<a class="tile" href="https://zsnemecka.edupage.org/"><strong>Spojená škola Nemecká</strong><span>Základná a materská škola (externý web)</span></a><a class="tile" href="{{ '/podujatia/' | relative_url }}"><strong>Podujatia</strong><span>Kalendár akcií v obci</span></a>{% endcapture %}
-{% include sekcia.html sekcia="Obec" extra=extra %}
+{% assign casti = site.stranky | where: "miestna_cast", true | sort: "poradie" %}
+<div class="wrap page" style="padding-bottom:0">
+  <h1>Obec</h1>
+  <p class="lead-d">{{ page.perex }}</p>
+  <h2 style="margin-top:8px">Miestne časti</h2>
+  <div class="tiles">{% for s in casti %}<a class="tile" href="{{ s.url | relative_url }}"><strong>{{ s.title }}</strong><span>{{ s.perex }}</span></a>{% endfor %}</div>
+  <h2>O obci a služby</h2>
+</div>
+{% include sekcia.html sekcia="Obec" extra=extra bez_casti=true notitle=true %}

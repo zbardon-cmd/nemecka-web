@@ -3,9 +3,14 @@ title: Sociálne služby
 sekcia: Ako vybaviť
 poradie: 4
 perex: Opatrovateľská služba, denný stacionár, zariadenia pre seniorov.
+kontakt_osoba: PhDr. Soňa Ďalaková
+kontakt_telefon: 0911 913 566
+kontakt_email: socsluzby.dalakova@gmail.com
+kde: Obecný úrad, Hronská 37
+lehota: Rozhodnutie do 30 dní.
+tlaciva:
+  - { nazov: "Žiadosť o zabezpečenie sociálnej služby", subor: "" }
 ---
-**Kontakt:** PhDr. Soňa Ďalaková, 0911 913 566, [socsluzby.dalakova@gmail.com](mailto:socsluzby.dalakova@gmail.com)
-
 ## O čom rozhoduje obec
 
 - opatrovateľská služba (II.–VI. stupeň odkázanosti)

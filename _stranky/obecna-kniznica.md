@@ -1,7 +1,7 @@
 ---
 title: Obecná knižnica
 sekcia: Obec
-poradie: 3
+poradie: 6
 perex: Každý utorok 16:00–18:00 v Dome služieb v Dubovej.
 ---
 - **Adresa:** Janka Kráľa 35, Dubová, 1. poschodie (Dom služieb)

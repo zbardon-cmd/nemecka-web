@@ -3,6 +3,12 @@ title: Komunálny odpad
 sekcia: Ako vybaviť
 poradie: 3
 perex: Poplatok za odpad, zľavy a kalendár zvozu.
+kontakt_osoba: Ružena Bartošová
+kontakt_telefon: 048/618 22 34
+kontakt_email: poplatky@nemecka.info
+kde: Obecný úrad, Hronská 37
+lehota: Zmenu nahláste do 30 dní.
+tlaciva: []
 ---
 ## Poplatok (VZN č. 7/2024, od 1. 1. 2025)
 
@@ -12,4 +18,6 @@ perex: Poplatok za odpad, zľavy a kalendár zvozu.
 
 Vznik alebo zmenu povinnosti nahláste do 30 dní. Poplatok je splatný do 15 dní od právoplatnosti rozhodnutia, cez SIPO do 31. decembra. O zníženie o 50 % alebo odpustenie treba žiadať každý rok.
 
-Najbližšie termíny zvozu sú na [úvodnej stránke](../#odpad).
+## Najbližšie zvozy
+
+{% include odpad.html %}

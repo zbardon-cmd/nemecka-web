@@ -7,7 +7,7 @@ permalink: /dokumenty/
 {% assign typy = docs | map: "typ" | uniq | sort %}
 <div class="wrap page">
   <h1>Dokumenty obce</h1>
-  <p class="lead-d">VZN, uznesenia, zápisnice, rozpočty a ďalšie dokumenty.</p>
+  <p class="lead-d"><strong>Trvalé dokumenty</strong> obce: platné VZN, rozpočet, záverečný účet, uznesenia, zápisnice a tlačivá. Oznámenia vyvesené na určitý čas sú na <a href="{{ '/uradna-tabula/' | relative_url }}">úradnej tabuli</a>.</p>
   <div class="filters" role="group" aria-label="Filtrovať podľa typu">
     <button type="button" class="chip" aria-pressed="true" data-f="">Všetky</button>
     {% for t in typy %}<button type="button" class="chip" aria-pressed="false" data-f="{{ t }}">{{ t }}</button>{% endfor %}

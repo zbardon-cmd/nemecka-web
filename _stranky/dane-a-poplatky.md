@@ -3,9 +3,15 @@ title: Dane a poplatky
 sekcia: Ako vybaviť
 poradie: 2
 perex: Daň z nehnuteľností, za psa, za ubytovanie a ako zaplatiť.
+kontakt_osoba: RNDr. Anna Marková (dane), Ružena Bartošová (poplatky)
+kontakt_telefon: 048/618 29 11, 048/618 22 34
+kontakt_email: dane@nemecka.info
+kde: Obecný úrad, Hronská 37
+lehota: Priznanie k dani z nehnuteľností do 31. januára.
+tlaciva:
+  - { nazov: "Oznámenie – daň za užívanie verejného priestranstva (O-D1)", subor: "" }
+  - { nazov: "Oznámenie – daň za ubytovanie (O-D2)", subor: "" }
 ---
-**Kontakt:** RNDr. Anna Marková, 048/618 29 11, [dane@nemecka.info](mailto:dane@nemecka.info) · Ružena Bartošová, 048/618 22 34, [poplatky@nemecka.info](mailto:poplatky@nemecka.info)
-
 ## Ako zaplatiť
 
 - **Prevodom:** IBAN **SK10 0900 0000 0050 2756 3367** (Slovenská sporiteľňa), ako variabilný symbol uveďte číslo rozhodnutia

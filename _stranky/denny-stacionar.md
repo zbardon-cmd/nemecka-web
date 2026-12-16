@@ -1,7 +1,7 @@
 ---
 title: Denný stacionár
 sekcia: Obec
-poradie: 4
+poradie: 7
 perex: Ambulantná sociálna služba pre seniorov a ľudí so zdravotným postihnutím.
 ---
 Denný stacionár poskytuje sociálnu službu podľa zákona č. 448/2008 Z. z. ľuďom, ktorí potrebujú pomoc inej osoby len časť dňa: osobám s ťažkým zdravotným postihnutím, v nepriaznivom zdravotnom stave alebo v dôchodkovom veku.

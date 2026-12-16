@@ -1,0 +1,3 @@
+<ul class="waste">{% for o in site.data.odpad %}<li data-datum="{{ o.datum | date: '%Y-%m-%d' }}"><span><strong class="wd">{{ o.druh }}</strong><small>{{ o.cast | default: "Celá obec" }}</small></span><strong>{{ o.datum | date: "%-d. %-m." }}</strong></li>{% endfor %}</ul>
+<p class="waste-empty muted" hidden>Momentálne nie sú zverejnené ďalšie termíny.</p>
+{% if site.data.obec.odpad_upozornenie and site.data.obec.odpad_upozornenie != "" %}<p class="note">{{ site.data.obec.odpad_upozornenie }}</p>{% endif %}

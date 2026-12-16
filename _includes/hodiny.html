@@ -1,0 +1,4 @@
+<ul class="hours">
+{% for h in site.data.obec.uradne_hodiny %}<li data-den="{{ forloop.index }}"{% if h.nestrankovy %} class="closed"{% endif %}><span class="d">{{ h.den }}</span><span class="t">{{ h.cas }}</span></li>{% endfor %}
+</ul>
+<p class="hours-note muted" hidden></p>
