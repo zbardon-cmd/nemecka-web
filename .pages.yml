@@ -38,6 +38,53 @@ content:
       - { name: zvesenie, label: Zvesiť dňa, type: date }
       - { name: subor, label: Dokument (PDF), type: file }
 
+  - name: stranky
+    label: Stránky (Obec, Samospráva, Ako vybaviť)
+    type: collection
+    path: _stranky
+    filename: "{primary}.md"
+    view:
+      fields: [title, sekcia, poradie]
+      default: { sort: poradie, order: asc }
+    fields:
+      - { name: title, label: Nadpis, type: string, required: true }
+      - name: sekcia
+        label: Sekcia v menu
+        type: select
+        required: true
+        options:
+          values: [Obec, Samospráva, Ako vybaviť]
+      - { name: poradie, label: Poradie v sekcii, type: number }
+      - { name: perex, label: Krátky popis, type: text }
+      - name: vlozit
+        label: Pridať pod text zoznam
+        type: select
+        options:
+          values:
+            - { value: "", label: nič }
+            - { value: urad, label: Zamestnanci úradu }
+            - { value: poslanci, label: Poslanci }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: dokumenty
+    label: Dokumenty (VZN, uznesenia, zápisnice…)
+    type: collection
+    path: _dokumenty
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, typ, datum]
+      default: { sort: datum, order: desc }
+    fields:
+      - { name: title, label: Názov, type: string, required: true }
+      - name: typ
+        label: Typ
+        type: select
+        required: true
+        options:
+          values: [VZN, Uznesenie, Zápisnica, Rozpočet, Záverečný účet, Územný plán, Výročná správa, Cenník, Iné]
+      - { name: datum, label: Dátum, type: date, required: true }
+      - { name: subor, label: Súbor (PDF), type: file }
+
   - name: podujatia
     label: Podujatia
     type: collection
@@ -62,6 +109,10 @@ content:
       - { name: adresa, label: Adresa, type: string }
       - { name: telefon, label: Telefón, type: string }
       - { name: email, label: E-mail, type: string }
+      - { name: fax, label: Fax, type: string }
+      - { name: ico, label: IČO, type: string }
+      - { name: iban, label: IBAN, type: string }
+      - { name: erb, label: Erb (obrázok v hlavičke), type: image }
       - name: uradne_hodiny
         label: Úradné hodiny
         type: object
@@ -85,3 +136,23 @@ content:
         options:
           values: [Zmesový odpad, Plasty, Papier, Sklo, Bioodpad]
       - { name: datum, label: Dátum zvozu, type: date }
+
+  - name: urad
+    label: Zamestnanci úradu
+    type: file
+    path: _data/urad.yml
+    list: true
+    fields:
+      - { name: meno, label: Meno, type: string }
+      - { name: funkcia, label: Funkcia / agenda, type: string }
+      - { name: telefon, label: Telefón, type: string }
+      - { name: email, label: E-mail, type: string }
+
+  - name: poslanci
+    label: Poslanci
+    type: file
+    path: _data/poslanci.yml
+    list: true
+    fields:
+      - { name: meno, label: Meno, type: string }
+      - { name: email, label: E-mail, type: string }

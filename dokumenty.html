@@ -1,0 +1,27 @@
+---
+layout: default
+title: Dokumenty obce
+permalink: /dokumenty/
+---
+{% assign docs = site.dokumenty | sort: "datum" | reverse %}
+{% assign typy = docs | map: "typ" | uniq | sort %}
+<div class="wrap page">
+  <h1>Dokumenty obce</h1>
+  <p class="lead-d">VZN, uznesenia, zápisnice, rozpočty a ďalšie dokumenty.</p>
+  <div class="filters" role="group" aria-label="Filtrovať podľa typu">
+    <button type="button" class="chip" aria-pressed="true" data-f="">Všetky</button>
+    {% for t in typy %}<button type="button" class="chip" aria-pressed="false" data-f="{{ t }}">{{ t }}</button>{% endfor %}
+  </div>
+  <div class="tbl"><table>
+  <thead><tr><th>Dokument</th><th>Typ</th><th>Dátum</th></tr></thead>
+  <tbody>
+  {% for d in docs %}<tr data-typ="{{ d.typ }}"><td>{% if d.subor and d.subor != "" %}<a href="{{ d.subor | relative_url }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</td><td>{{ d.typ }}</td><td>{{ d.datum | date: "%-d. %-m. %Y" }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <p class="muted">Zmluvy, faktúry a objednávky sú zatiaľ zverejnené na <a href="https://www.nemecka.info/zverejnovanie-1/zmluvy-faktury-objednavky/">súčasnom webe obce</a>.</p>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+  var f=b.dataset.f;document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  document.querySelectorAll('tr[data-typ]').forEach(function(r){r.hidden=f&&r.dataset.typ!==f});
+});});
+</script>

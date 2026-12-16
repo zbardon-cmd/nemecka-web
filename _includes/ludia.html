@@ -1,0 +1,7 @@
+<div class="people">
+{% for c in include.ludia %}
+  <div class="person"><strong>{{ c.meno }}</strong>{% if c.funkcia %}<span class="muted">{{ c.funkcia }}</span>{% endif %}
+  {% if c.telefon and c.telefon != "" %}<span>{{ c.telefon }}</span>{% endif %}
+  {% if c.email and c.email != "" %}<a href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}</div>
+{% endfor %}
+</div>

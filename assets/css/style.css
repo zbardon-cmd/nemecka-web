@@ -50,3 +50,24 @@ th,td{padding:14px 22px}tbody tr{border-top:1px solid #E8ECE7}td:not(:first-chil
 .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-top:40px;padding-bottom:40px}
 .foot-in>div,.foot-nav{display:flex;flex-direction:column;gap:6px}.foot-t{color:#fff;font-size:20px}
 @media (max-width:600px){.row{flex-direction:column;gap:6px}.tag{flex:none}}
+.erb{width:44px;height:auto}
+.nav a[aria-current]{color:var(--g);box-shadow:inset 0 -3px 0 var(--amb)}
+.crumbs{font-size:14px;color:var(--mut);margin:0 0 12px}
+.lead-d{font-size:19px;color:var(--mut);margin:0 0 24px;max-width:720px}
+.prose h2{font-size:24px;margin:32px 0 12px}
+.prose table{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0 16px;display:block;overflow-x:auto}
+.prose td,.prose th{padding:10px 16px;border-top:1px solid #E8ECE7;white-space:normal!important;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
+.prose thead:empty,.prose thead tr:has(th:empty){display:none}
+.prose li{margin:4px 0}
+.subnav{display:flex;flex-direction:column}.subnav a{padding:9px 0;border-top:1px solid #E8ECE7;text-decoration:none;color:var(--ink)}
+.subnav a:hover,.subnav a[aria-current]{color:var(--g);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.tile:hover{border-color:var(--g)}.tile strong{font-family:"Space Grotesk",sans-serif;font-size:20px}.tile span{color:var(--mut);font-size:15px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.person{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.person a{word-break:break-all}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+@media (max-width:760px){.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:20px}.nav a{white-space:nowrap}}

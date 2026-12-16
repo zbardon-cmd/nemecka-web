@@ -1,0 +1,34 @@
+---
+title: Dane a poplatky
+sekcia: Ako vybaviť
+poradie: 2
+perex: Daň z nehnuteľností, za psa, za ubytovanie a ako zaplatiť.
+---
+**Kontakt:** RNDr. Anna Marková, 048/618 29 11, [dane@nemecka.info](mailto:dane@nemecka.info) · Ružena Bartošová, 048/618 22 34, [poplatky@nemecka.info](mailto:poplatky@nemecka.info)
+
+## Ako zaplatiť
+
+- **Prevodom:** IBAN **SK10 0900 0000 0050 2756 3367** (Slovenská sporiteľňa), ako variabilný symbol uveďte číslo rozhodnutia
+- **V hotovosti:** v pokladni obecného úradu (do 300 €)
+
+## Termíny
+
+- Priznanie k dani z nehnuteľností: **do 31. januára**. Po dedičskom konaní kedykoľvek počas roka.
+- Pes: do 30 dní od vzniku povinnosti.
+- Ubytovanie: oznámenie do 30 dní, odvod štvrťročne do 10. dňa po skončení štvrťroka.
+- Verejné priestranstvo: najneskôr v deň začatia užívania.
+
+## Sadzby (výber)
+
+| Predmet dane | Sadzba |
+|---|---|
+| Stavby na bývanie | 0,140 € / m² |
+| Chaty a rekreačné stavby | 0,400 € / m² |
+| Garáže | 0,300 € / m² |
+| Byty a nebytové priestory | 0,150 € / m² |
+| Pes – rodinný dom (prvý / ďalší) | 7 € / 10 € ročne |
+| Pes – bytový dom | 14 € ročne |
+| Ubytovanie | 0,70 € / osoba a noc |
+| Verejné priestranstvo – predaj, služby | 0,50 € / m² a deň |
+
+Daň do 3,50 € sa nevyrubuje. Daňové priznanie vám pomôžeme vyplniť priamo na úrade.

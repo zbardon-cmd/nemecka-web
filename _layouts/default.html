@@ -8,6 +8,7 @@
 <meta name="description" content="{{ site.description }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="{{ '/assets/img/erb.svg' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
@@ -16,16 +17,11 @@
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="{{ '/' | relative_url }}">
-      <span class="erb" aria-hidden="true">
-        <svg viewBox="0 0 40 46" width="34" height="40"><path d="M3 3h34v20c0 11-8 18-17 21C11 41 3 34 3 23z" fill="#1E4D3A"/><path d="M8 30l8-10 5 6 4-4 7 8" fill="none" stroke="#F2C14E" stroke-width="2.5" stroke-linejoin="round"/></svg>
-      </span>
+      <img class="erb" src="{{ site.data.obec.erb | default: '/assets/img/erb.svg' | relative_url }}" alt="Erb obce Nemecká" width="44" height="53">
       <span><strong>Obec Nemecká</strong><small>Horehronie · okres Brezno</small></span>
     </a>
     <nav class="nav" aria-label="Hlavné menu">
-      <a href="{{ '/aktuality/' | relative_url }}">Aktuality</a>
-      <a href="{{ '/podujatia/' | relative_url }}">Podujatia</a>
-      <a href="{{ '/uradna-tabula/' | relative_url }}">Úradná tabuľa</a>
-      <a href="{{ '/kontakt/' | relative_url }}">Kontakt</a>
+      {% for m in site.data.menu %}<a href="{{ m.url | relative_url }}"{% if page.url == m.url or page.sekcia == m.sekcia and m.sekcia %} aria-current="page"{% endif %}>{{ m.nazov }}</a>{% endfor %}
     </nav>
   </div>
 </header>
@@ -40,13 +36,16 @@
     <div>
       <strong class="foot-t">{{ site.data.obec.nazov }}</strong>
       <span>{{ site.data.obec.adresa }}</span>
+      <span>IČO {{ site.data.obec.ico }}</span>
       <a href="tel:{{ site.data.obec.telefon | remove: ' ' }}">{{ site.data.obec.telefon }}</a>
       <a href="mailto:{{ site.data.obec.email }}">{{ site.data.obec.email }}</a>
     </div>
     <nav aria-label="Päta" class="foot-nav">
       <a href="{{ '/uradna-tabula/' | relative_url }}">Úradná tabuľa</a>
-      <a href="{{ '/kontakt/' | relative_url }}">Úradné hodiny</a>
-      <a href="https://www.nemecka.info/">Súčasný web obce</a>
+      <a href="{{ '/dokumenty/' | relative_url }}">Dokumenty, VZN, uznesenia</a>
+      <a href="https://www.nemecka.info/zverejnovanie-1/zmluvy-faktury-objednavky/">Zmluvy, faktúry, objednávky</a>
+      <a href="https://www.osobnyudaj.sk/informovanie/00313645">Ochrana osobných údajov</a>
+      <a href="{{ '/podujatia/' | relative_url }}">Podujatia</a>
     </nav>
   </div>
 </footer>

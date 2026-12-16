@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% assign sest = site.stranky | where: "sekcia", page.sekcia | sort: "poradie" %}
+{% assign sek = site.data.menu | where: "sekcia", page.sekcia | first %}
+<div class="wrap page">
+  <p class="crumbs"><a href="{{ '/' | relative_url }}">Úvod</a> / <a href="{{ sek.url | relative_url }}">{{ page.sekcia }}</a></p>
+  <div class="cols">
+    <article class="main">
+      <h1>{{ page.title }}</h1>
+      {% if page.perex %}<p class="lead-d">{{ page.perex }}</p>{% endif %}
+      <div class="prose">{{ content }}</div>
+      {% if page.vlozit == "urad" %}{% include ludia.html ludia=site.data.urad %}{% endif %}
+      {% if page.vlozit == "poslanci" %}<h2>Poslanci</h2>{% include ludia.html ludia=site.data.poslanci %}{% endif %}
+    </article>
+    <aside class="side">
+      <nav class="card subnav" aria-label="{{ page.sekcia }}">
+        <h2>{{ page.sekcia }}</h2>
+        {% for s in sest %}<a href="{{ s.url | relative_url }}"{% if s.url == page.url %} aria-current="page"{% endif %}>{{ s.title }}</a>{% endfor %}
+      </nav>
+      <section class="card soft">
+        <h2>Potrebujete pomôcť?</h2>
+        <p class="contact" style="border:0;padding:0;margin:0"><a href="tel:{{ site.data.obec.telefon | remove: ' ' }}">{{ site.data.obec.telefon }}</a><br><a href="mailto:{{ site.data.obec.email }}">{{ site.data.obec.email }}</a><br><a href="{{ '/kontakt/' | relative_url }}">Úradné hodiny</a></p>
+      </section>
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+- { nazov: Obec, url: /obec/, sekcia: Obec }
+- { nazov: Samospráva, url: /samosprava/, sekcia: Samospráva }
+- { nazov: Ako vybaviť, url: /ako-vybavit/, sekcia: Ako vybaviť }
+- { nazov: Úradná tabuľa, url: /uradna-tabula/ }
+- { nazov: Dokumenty, url: /dokumenty/ }
+- { nazov: Aktuality, url: /aktuality/ }
+- { nazov: Kontakt, url: /kontakt/ }
