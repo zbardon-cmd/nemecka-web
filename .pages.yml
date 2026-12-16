@@ -1,0 +1,87 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: aktuality
+    label: Aktuality
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, kategoria]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Nadpis, type: string, required: true }
+      - { name: date, label: Dátum, type: date, required: true }
+      - name: kategoria
+        label: Kategória
+        type: select
+        options:
+          values: [Obec, Oznam, Knižnica, Kultúra, Doprava, Polícia, Farnosť, Škola]
+      - { name: perex, label: Krátky popis (zobrazí sa v zozname), type: text }
+      - { name: obrazok, label: Obrázok, type: image }
+      - { name: priloha, label: Príloha (PDF), type: file }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: tabula
+    label: Úradná tabuľa
+    type: collection
+    path: _tabula
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, vyvesene, zvesenie]
+      default: { sort: vyvesene, order: desc }
+    fields:
+      - { name: title, label: Názov dokumentu, type: string, required: true }
+      - { name: vyvesene, label: Vyvesené dňa, type: date, required: true }
+      - { name: zvesenie, label: Zvesiť dňa, type: date }
+      - { name: subor, label: Dokument (PDF), type: file }
+
+  - name: podujatia
+    label: Podujatia
+    type: collection
+    path: _podujatia
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, datum]
+      default: { sort: datum, order: desc }
+    fields:
+      - { name: title, label: Názov podujatia, type: string, required: true }
+      - { name: datum, label: Dátum, type: date, required: true }
+      - { name: cas, label: Čas (napr. 16:00), type: string }
+      - { name: miesto, label: Miesto, type: string }
+      - { name: body, label: Popis, type: rich-text }
+
+  - name: obec
+    label: Kontakty, úradné hodiny a oznam
+    type: file
+    path: _data/obec.yml
+    fields:
+      - { name: nazov, label: Názov úradu, type: string }
+      - { name: adresa, label: Adresa, type: string }
+      - { name: telefon, label: Telefón, type: string }
+      - { name: email, label: E-mail, type: string }
+      - name: uradne_hodiny
+        label: Úradné hodiny
+        type: object
+        list: true
+        fields:
+          - { name: dni, label: Dni, type: string }
+          - { name: cas, label: Čas, type: string }
+      - { name: oznam_zobrazit, label: Zobraziť žltý oznam navrchu, type: boolean }
+      - { name: oznam_nadpis, label: Nadpis oznamu, type: string }
+      - { name: oznam_text, label: Text oznamu, type: text }
+
+  - name: odpad
+    label: Odvoz odpadu
+    type: file
+    path: _data/odpad.yml
+    list: true
+    fields:
+      - name: druh
+        label: Druh odpadu
+        type: select
+        options:
+          values: [Zmesový odpad, Plasty, Papier, Sklo, Bioodpad]
+      - { name: datum, label: Dátum zvozu, type: date }

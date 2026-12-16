@@ -1,0 +1,9 @@
+---
+layout: default
+title: Kontakt
+permalink: /kontakt/
+---
+<div class="wrap page narrow"><h1>Kontakt</h1>
+<section class="card"><h2>{{ site.data.obec.nazov }}</h2>
+<p class="contact">{{ site.data.obec.adresa }}<br><a href="tel:{{ site.data.obec.telefon | remove: ' ' }}">{{ site.data.obec.telefon }}</a><br><a href="mailto:{{ site.data.obec.email }}">{{ site.data.obec.email }}</a></p>
+<h2>Úradné hodiny</h2><dl>{% for h in site.data.obec.uradne_hodiny %}<dt>{{ h.dni }}</dt><dd>{{ h.cas }}</dd>{% endfor %}</dl></section></div>

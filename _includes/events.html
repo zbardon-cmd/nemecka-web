@@ -1,0 +1,11 @@
+{% assign now = site.time | date: "%Y-%m-%d" %}
+<div class="list">
+{% assign ev = site.podujatia | sort: "datum" %}{% assign n = 0 %}
+{% for e in ev %}{% assign d = e.datum | date: "%Y-%m-%d" %}{% if d >= now %}{% assign n = n | plus: 1 %}
+  <div class="row">
+    <span class="tag">{{ e.datum | date: "%-d. %-m." }}<br><small>{{ e.cas }}</small></span>
+    <span><strong>{{ e.title }}</strong><span class="muted">{{ e.miesto }}{% if e.content != "" %} · {{ e.content | strip_html | strip }}{% endif %}</span></span>
+  </div>
+{% endif %}{% endfor %}
+{% if n == 0 %}<div class="row"><span class="muted">Momentálne nie sú naplánované žiadne podujatia.</span></div>{% endif %}
+</div>

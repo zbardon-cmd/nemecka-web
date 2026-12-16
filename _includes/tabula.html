@@ -1,0 +1,9 @@
+{% assign docs = site.tabula | sort: "vyvesene" | reverse %}
+<div class="tbl"><table>
+<thead><tr><th>Dokument</th><th>Vyvesené</th><th>Zvesenie</th></tr></thead>
+<tbody>
+{% for d in docs limit: include.limit %}
+<tr><td>{% if d.subor and d.subor != "" %}<a href="{{ d.subor | relative_url }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</td>
+<td>{{ d.vyvesene | date: "%-d. %-m. %Y" }}</td><td>{% if d.zvesenie %}{{ d.zvesenie | date: "%-d. %-m. %Y" }}{% else %}–{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></div>

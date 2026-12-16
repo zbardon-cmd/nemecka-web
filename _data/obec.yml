@@ -1,0 +1,16 @@
+nazov: Obecný úrad Nemecká
+adresa: Hronská 37, 976 97 Nemecká
+telefon: "+421 48 6182 168"
+email: ou@nemecka.info
+uradne_hodiny:
+  - dni: Po, Ut
+    cas: 8:00–12:00, 12:30–15:00
+  - dni: Streda
+    cas: 8:00–12:00, 12:30–17:00
+  - dni: Štvrtok
+    cas: nestránkový deň
+  - dni: Piatok
+    cas: 8:00–12:00
+oznam_zobrazit: true
+oznam_nadpis: Krízová situácia
+oznam_text: Mimoriadna situácia – únik gudrónu v areáli PTChem pri Brezne (vyhlásená 7. 12. 2026).

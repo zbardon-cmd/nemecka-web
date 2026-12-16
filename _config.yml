@@ -1,0 +1,14 @@
+title: Obec Nemecká
+description: Obec pod Hradiskom na brehu Hrona. Úrad, aktuality a služby na jednom mieste.
+lang: sk
+baseurl: "/nemecka-web"
+url: "https://zbardon-cmd.github.io"
+timezone: Europe/Bratislava
+future: true
+permalink: /aktuality/:year/:month/:title/
+collections:
+  podujatia:
+    output: false
+  tabula:
+    output: false
+exclude: [README.md, .pages.yml, Gemfile, Gemfile.lock, vendor]
