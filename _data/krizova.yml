@@ -1,0 +1,16 @@
+zobrazit: true
+uroven: Mimoriadna situácia
+nadpis: Únik gudrónu v areáli PTChem pri Brezne
+vyhlasene: 2026-12-07
+zhrnutie: Pre únik gudrónu v areáli PTChem pri Brezne bola vyhlásená mimoriadna situácia. Sledujte oznamy obce a pokyny krízového štábu.
+casova_os:
+  - { datum: 2026-12-07, text: "Vyhlásenie mimoriadnej situácie (oznámenie na úradnej tabuli obce)." }
+odporucania:
+  - Sledujte oznamy obce na webe, na úradnej tabuli a v obecnom rozhlase.
+  - Pri bezprostrednom ohrození zdravia alebo života volajte 112.
+  - Riaďte sa pokynmi krízového štábu a záchranných zložiek.
+  - Postupy pri mimoriadnych udalostiach nájdete v časti Civilná ochrana.
+kontakty:
+  - { nazov: Integrovaný záchranný systém, tel: "112" }
+  - { nazov: Obecný úrad Nemecká, tel: "+421 48 6182 168" }
+  - { nazov: Starosta obce, tel: "0911 654 344" }

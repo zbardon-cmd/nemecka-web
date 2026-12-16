@@ -8,6 +8,7 @@ kontakt_telefon: 0901 701 972, 048/618 21 78
 kontakt_email: matrika@nemecka.info
 kde: Obecný úrad, Hronská 37
 tlaciva: []
+klucove_slova: "trvalý pobyt, prechodný pobyt, prihlásenie, odhlásenie, rodný list, sobáš, úmrtie, overenie podpisu, osvedčenie"
 ---
 ## Čo u nás vybavíte
 

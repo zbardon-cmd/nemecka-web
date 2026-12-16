@@ -1,11 +1,24 @@
 {% assign docs = site.tabula | sort: "vyvesene" | reverse %}
-<div class="tbl"><table class="board">
+{% if include.tools %}
+<div class="board-tools">
+  <div class="filters" role="group" aria-label="Filtrovať podľa stavu">
+    <button type="button" class="chip" data-board-f="live" aria-pressed="true">Vyvesené</button>
+    <button type="button" class="chip" data-board-f="past" aria-pressed="false">Archív</button>
+    <button type="button" class="chip" data-board-f="all" aria-pressed="false">Všetky</button>
+  </div>
+  <label class="tsearch"><span class="sr">Hľadať v úradnej tabuli</span><input type="search" data-board-q placeholder="Hľadať v názve…"></label>
+</div>
+{% endif %}
+<div class="tbl"><table class="board"{% if include.tools %} data-board{% endif %}>
 <thead><tr><th>Oznámenie</th><th>Stav</th><th>Vyvesené</th><th>Zvesenie</th></tr></thead>
 <tbody>
 {% for d in docs limit: include.limit %}
-<tr data-od="{{ d.vyvesene | date: '%Y-%m-%d' }}" data-do="{% if d.zvesenie %}{{ d.zvesenie | date: '%Y-%m-%d' }}{% endif %}">
-<td><a class="rowlink" href="{{ d.url | relative_url }}">{{ d.title }}</a>{% if d.subor and d.subor != "" %} <span class="pdf">PDF</span>{% endif %}</td>
+<tr data-od="{{ d.vyvesene | date: '%Y-%m-%d' }}" data-do="{% if d.zvesenie %}{{ d.zvesenie | date: '%Y-%m-%d' }}{% endif %}"
+  data-title="{{ d.title | escape }}" data-cislo="{{ d.cislo | escape }}" data-odbor="{{ d.odbor | escape }}" data-subor="{% if d.subor and d.subor != '' %}{{ d.subor | relative_url }}{% endif %}"
+  data-od-t="{{ d.vyvesene | date: '%-d. %-m. %Y' }}" data-do-t="{% if d.zvesenie %}{{ d.zvesenie | date: '%-d. %-m. %Y' }}{% else %}do odvolania{% endif %}" data-casti="{{ d.casti | join: ',' }}">
+<td><a class="rowlink" href="{{ d.url | relative_url }}" data-doc-open>{{ d.title }}</a>{% if d.subor and d.subor != "" %} <span class="pdf">PDF</span>{% endif %}<template>{{ d.content }}</template></td>
 <td><span class="badge" data-status>Vyvesené</span></td>
 <td>{{ d.vyvesene | date: "%-d. %-m. %Y" }}</td><td>{% if d.zvesenie %}{{ d.zvesenie | date: "%-d. %-m. %Y" }}{% else %}do odvolania{% endif %}</td></tr>
 {% endfor %}
+<tr class="board-empty" hidden><td colspan="4" class="muted">Žiadne oznámenie nezodpovedá výberu.</td></tr>
 </tbody></table></div>

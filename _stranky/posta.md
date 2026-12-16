@@ -3,6 +3,7 @@ title: Pošta
 sekcia: Ako vybaviť
 poradie: 7
 perex: Pošta Nemecká, SNP 164/32.
+klucove_slova: "balík, list, otváracie hodiny pošty"
 ---
 **Slovenská pošta, Nemecká** · SNP 164/32 · tel. 048/618 25 22
 

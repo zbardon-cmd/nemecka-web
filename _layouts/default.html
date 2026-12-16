@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="sk">
+<script>try{var f=localStorage.getItem("pismo");if(f)document.documentElement.dataset.pismo=f;}catch(e){}</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +14,23 @@
 </head>
 <body>
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
-<div class="demo">Neoficiálny návrh nového webu obce Nemecká. Oficiálna stránka obce je <a href="https://www.nemecka.info/">nemecka.info</a>.</div>
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <p class="demo-note">Moderný návrh portálu obce. Oficiálny web: <a href="https://www.nemecka.info/">nemecka.info</a></p>
+    <div class="tools">
+      <label class="part-sel"><span>Moja časť:</span>
+        <select data-cast-select aria-label="Vyberte svoju časť obce">
+          <option value="">Všetky časti</option><option>Nemecká</option><option>Dubová</option><option>Zámostie</option>
+        </select>
+      </label>
+      <div class="fontsw" role="group" aria-label="Veľkosť písma">
+        <button type="button" data-pismo="" aria-pressed="true" aria-label="Normálne písmo">A</button>
+        <button type="button" data-pismo="l" aria-pressed="false" aria-label="Väčšie písmo">A+</button>
+        <button type="button" data-pismo="xl" aria-pressed="false" aria-label="Najväčšie písmo a vyšší kontrast">A++</button>
+      </div>
+    </div>
+  </div>
+</div>
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="{{ '/' | relative_url }}">
@@ -23,6 +40,9 @@
     <nav class="nav" aria-label="Hlavné menu">
       {% for m in site.data.menu %}<a href="{{ m.url | relative_url }}"{% if m.tip %} title="{{ m.tip }}"{% endif %}{% if page.url == m.url or page.sekcia == m.sekcia and m.sekcia %} aria-current="page"{% endif %}>{{ m.nazov }}</a>{% endfor %}
     </nav>
+    <button type="button" class="searchbtn" data-search-open aria-label="Hľadať na webe (Ctrl+K)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Hľadať</span><kbd>Ctrl K</kbd>
+    </button>
     <button type="button" class="burger" aria-expanded="false" aria-controls="drawer" data-burger>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span>
     </button>
@@ -55,8 +75,25 @@
     <a class="btn ghost" href="mailto:{{ site.data.obec.email }}">{{ site.data.obec.email }}</a>
   </div>
 </aside>
-{% if site.data.obec.oznam_zobrazit %}
-<div class="alert" role="status"><div class="wrap"><strong>{{ site.data.obec.oznam_nadpis }}:</strong> {{ site.data.obec.oznam_text }}</div></div>
+{% assign k = site.data.krizova %}{% if k.zobrazit %}
+<section class="crisis" aria-label="Krízová situácia">
+  <details class="wrap">
+    <summary><span class="crisis-lvl">{{ k.uroven }}</span> <span class="crisis-t">{{ k.nadpis }}</span> <span class="crisis-more">Podrobnosti</span></summary>
+    <div class="crisis-body">
+      <div>
+        <p>{{ k.zhrnutie }}</p>
+        <h3>Odporúčania pre obyvateľov</h3>
+        <ul>{% for o in k.odporucania %}<li>{{ o }}</li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h3>Časová os</h3>
+        <ol class="timeline">{% assign os = k.casova_os | sort: "datum" | reverse %}{% for t in os %}<li><time datetime="{{ t.datum | date: '%Y-%m-%d' }}">{{ t.datum | date: "%-d. %-m. %Y" }}</time>{{ t.text }}</li>{% endfor %}</ol>
+        <h3>Dôležité kontakty</h3>
+        <ul class="crisis-tel">{% for c in k.kontakty %}<li><a href="tel:{{ c.tel | remove: ' ' | remove: '/' }}"><strong>{{ c.tel }}</strong> {{ c.nazov }}</a></li>{% endfor %}</ul>
+      </div>
+    </div>
+  </details>
+</section>
 {% endif %}
 <main id="obsah">
 {{ content }}
@@ -67,13 +104,14 @@
       <strong class="foot-t">{{ site.data.obec.nazov }}</strong>
       <span>{{ site.data.obec.adresa }}</span>
       <span>IČO {{ site.data.obec.ico }}</span>
+      <small class="credit">Letecké fotografie: © CBS, galéria obce Nemecká</small>
       <a href="tel:{{ site.data.obec.telefon | remove: ' ' }}">{{ site.data.obec.telefon }}</a>
       <a href="mailto:{{ site.data.obec.email }}">{{ site.data.obec.email }}</a>
     </div>
     <nav aria-label="Päta" class="foot-nav">
       <a href="{{ '/uradna-tabula/' | relative_url }}">Úradná tabuľa</a>
       <a href="{{ '/dokumenty/' | relative_url }}">Dokumenty, VZN, uznesenia</a>
-      <a href="https://www.nemecka.info/zverejnovanie-1/zmluvy-faktury-objednavky/">Zmluvy, faktúry, objednávky</a>
+      <a href="{{ '/dokumenty/' | relative_url }}#zverejnovanie">Zmluvy, faktúry, objednávky</a>
       <a href="https://www.osobnyudaj.sk/informovanie/00313645">Ochrana osobných údajov</a>
       <a href="{{ '/podujatia/' | relative_url }}">Podujatia</a>
     </nav>
@@ -82,8 +120,36 @@
 <nav class="quickbar" aria-label="Rýchly kontakt">
   <a href="tel:{{ site.data.obec.telefon | remove: ' ' }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Zavolať</a>
   <a href="mailto:{{ site.data.obec.email }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>E-mail</a>
-  <a href="{{ '/kontakt/' | relative_url }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hodiny</a>
+  <a href="{{ '/kontakt/' | relative_url }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-hours-short>Hodiny</span></a>
+  <button type="button" data-search-open><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Hľadať</button>
 </nav>
+<dialog class="search-dlg" data-search aria-label="Hľadať na webe">
+  <div class="search-box">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input type="search" data-search-input placeholder="Napr. daň za psa, trvalý pobyt, plasty, lekár…" aria-label="Hľadaný výraz" autocomplete="off">
+    <button type="button" class="s-clear" data-search-clear aria-label="Vymazať" hidden>×</button>
+    <button type="button" class="s-close" data-search-close>Esc</button>
+  </div>
+  <div class="search-res" data-search-results aria-live="polite"></div>
+</dialog>
+<dialog class="doc-dlg" data-doc aria-labelledby="doc-t">
+  <div class="doc-in">
+    <button type="button" class="s-close doc-x" data-doc-close aria-label="Zavrieť">×</button>
+    <p class="doc-kind">Úradná tabuľa</p>
+    <h2 id="doc-t" data-f="title"></h2>
+    <dl class="doc-meta">
+      <dt>Stav</dt><dd><span class="badge" data-f="status"></span></dd>
+      <dt>Číslo</dt><dd data-f="cislo"></dd>
+      <dt>Vyvesené</dt><dd data-f="od"></dd>
+      <dt>Zvesenie</dt><dd data-f="do"></dd>
+      <dt>Zodpovedný</dt><dd data-f="odbor"></dd>
+    </dl>
+    <div class="doc-popis" data-f="popis"></div>
+    <div class="doc-file" data-f="file"></div>
+    <p><a data-f="link" href="#">Otvoriť ako samostatnú stránku</a></p>
+  </div>
+</dialog>
+<script>window.NEMECKA={base:"{{ site.baseurl }}"};</script>
 <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </body>
 </html>

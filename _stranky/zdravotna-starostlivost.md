@@ -3,6 +3,7 @@ title: Lekári
 sekcia: Ako vybaviť
 poradie: 6
 perex: Ambulancie v zdravotnom stredisku a ordinačné hodiny.
+klucove_slova: "doktor, lekár, zubár, pediater, ambulancia, ordinačné hodiny"
 ---
 Zdravotné stredisko: **Andreja Sládkoviča 81/7, Nemecká**
 

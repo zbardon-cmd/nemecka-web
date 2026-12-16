@@ -22,6 +22,13 @@ content:
       - { name: perex, label: Krátky popis (zobrazí sa v zozname), type: text }
       - { name: obrazok, label: Obrázok, type: image }
       - { name: priloha, label: Príloha (PDF), type: file }
+      - name: casti
+        label: Týka sa časti obce (nepovinné)
+        type: select
+        options:
+          multiple: true
+          values: [Nemecká, Dubová, Zámostie]
+
       - { name: body, label: Text, type: rich-text }
 
   - name: tabula
@@ -34,9 +41,17 @@ content:
       default: { sort: vyvesene, order: desc }
     fields:
       - { name: title, label: Názov dokumentu, type: string, required: true }
+      - { name: cislo, label: Číslo / značka dokumentu, type: string }
       - { name: vyvesene, label: Vyvesené dňa, type: date, required: true }
       - { name: zvesenie, label: Zvesiť dňa, type: date }
+      - { name: odbor, label: Zodpovedný (referát / osoba), type: string }
       - { name: subor, label: Dokument (PDF), type: file }
+      - name: casti
+        label: Týka sa časti obce (nepovinné)
+        type: select
+        options:
+          multiple: true
+          values: [Nemecká, Dubová, Zámostie]
       - { name: body, label: Krátky popis (nepovinné), type: rich-text }
 
   - name: stranky
@@ -66,6 +81,8 @@ content:
             - { value: urad, label: Zamestnanci úradu }
             - { value: poslanci, label: Poslanci }
       - { name: foto, label: Fotka stránky, type: image }
+      - { name: foto_alt, label: Popis fotky (pre nevidiacich), type: string }
+      - { name: klucove_slova, label: Kľúčové slová pre vyhľadávanie, type: string }
       - { name: miestna_cast, label: Je to miestna časť obce, type: boolean }
       - { name: kontakt_osoba, label: "Kto vybaví (pre Ako vybaviť)", type: string }
       - { name: kontakt_telefon, label: "Telefón (viac oddeľte čiarkou)", type: string }
@@ -113,6 +130,8 @@ content:
       - { name: datum, label: Dátum, type: date, required: true }
       - { name: cas, label: Čas (napr. 16:00), type: string }
       - { name: miesto, label: Miesto, type: string }
+      - { name: obrazok, label: Obrázok, type: image }
+      - { name: obrazok_alt, label: Popis obrázka (pre nevidiacich), type: string }
       - { name: body, label: Popis, type: rich-text }
 
   - name: obec
@@ -137,9 +156,6 @@ content:
           - { name: den, label: Deň, type: string }
           - { name: cas, label: Čas (alebo „nestránkový deň“), type: string }
           - { name: nestrankovy, label: Nestránkový deň, type: boolean }
-      - { name: oznam_zobrazit, label: Zobraziť žltý oznam navrchu, type: boolean }
-      - { name: oznam_nadpis, label: Nadpis oznamu, type: string }
-      - { name: oznam_text, label: Text oznamu, type: text }
       - { name: odpad_upozornenie, label: Upozornenie pri odvoze odpadu (napr. sviatky), type: text }
 
   - name: odpad
@@ -179,3 +195,45 @@ content:
     fields:
       - { name: meno, label: Meno, type: string }
       - { name: email, label: E-mail, type: string }
+
+  - name: krizova
+    label: Krízová situácia (žltý pruh)
+    type: file
+    path: _data/krizova.yml
+    fields:
+      - { name: zobrazit, label: Zobraziť pruh, type: boolean }
+      - { name: uroven, label: "Úroveň (napr. Mimoriadna situácia, Výstraha)", type: string }
+      - { name: nadpis, label: Nadpis, type: string }
+      - { name: vyhlasene, label: Vyhlásené dňa, type: date }
+      - { name: zhrnutie, label: Zhrnutie, type: text }
+      - name: casova_os
+        label: Časová os aktualizácií
+        type: object
+        list: true
+        fields:
+          - { name: datum, label: Dátum, type: date }
+          - { name: text, label: Čo sa stalo, type: text }
+      - { name: odporucania, label: Odporúčania pre obyvateľov, type: string, list: true }
+      - name: kontakty
+        label: Dôležité kontakty
+        type: object
+        list: true
+        fields:
+          - { name: nazov, label: Názov, type: string }
+          - { name: tel, label: Telefón, type: string }
+
+  - name: dolezite
+    label: Dôležité čísla (tiesňové, poruchy, služby)
+    type: file
+    path: _data/dolezite.yml
+    list: true
+    fields:
+      - { name: skupina, label: Skupina, type: string }
+      - name: polozky
+        label: Položky
+        type: object
+        list: true
+        fields:
+          - { name: nazov, label: Názov, type: string }
+          - { name: tel, label: Telefón, type: string }
+          - { name: url, label: Odkaz na stránku (nepovinné), type: string }

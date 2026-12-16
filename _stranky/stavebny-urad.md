@@ -9,6 +9,7 @@ kontakt_email: stavebnyurad@nemecka.info
 kde: Obecný úrad, Hronská 37
 lehota: Podľa druhu konania, zákon č. 25/2025 Z. z.
 tlaciva: []
+klucove_slova: "stavebné povolenie, kolaudácia, drobná stavba, ohlásenie, plot, búranie, legalizácia"
 ---
 Od **1. apríla 2025** platí nový stavebný zákon č. 25/2025 Z. z. Konania začaté skôr sa dokončia podľa starých predpisov.
 

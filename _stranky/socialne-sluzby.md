@@ -10,6 +10,7 @@ kde: Obecný úrad, Hronská 37
 lehota: Rozhodnutie do 30 dní.
 tlaciva:
   - { nazov: "Žiadosť o zabezpečenie sociálnej služby", subor: "" }
+klucove_slova: "opatrovateľka, opatrovateľská služba, seniori, posudok, domov dôchodcov"
 ---
 ## O čom rozhoduje obec
 

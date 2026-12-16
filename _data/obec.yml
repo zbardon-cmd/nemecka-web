@@ -8,9 +8,6 @@ uradne_hodiny:
   - { den: Streda, cas: "8:00–12:00, 12:30–17:00", nestrankovy: false }
   - { den: Štvrtok, cas: "nestránkový deň", nestrankovy: true }
   - { den: Piatok, cas: "8:00–12:00", nestrankovy: false }
-oznam_zobrazit: true
-oznam_nadpis: Krízová situácia
-oznam_text: Mimoriadna situácia – únik gudrónu v areáli PTChem pri Brezne (vyhlásená 7. 12. 2026).
 fax: "+421 48 611 7754"
 erb: /assets/img/erb.svg
 iban: SK10 0900 0000 0050 2756 3367

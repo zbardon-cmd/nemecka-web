@@ -1,0 +1,18 @@
+- skupina: Tiesňové linky
+  polozky:
+    - { nazov: Jednotné európske číslo tiesňového volania, tel: "112" }
+    - { nazov: Hasiči, tel: "150" }
+    - { nazov: Záchranná zdravotná služba, tel: "155" }
+    - { nazov: Polícia, tel: "158" }
+- skupina: Poruchové linky
+  polozky:
+    - { nazov: "Elektrina – Stredoslovenská distribučná", tel: "0800 159 000" }
+    - { nazov: "Plyn – SPP-distribúcia", tel: "0850 111 727" }
+- skupina: Služby v obci
+  polozky:
+    - { nazov: "Pošta Nemecká", tel: "048/618 25 22", url: /posta/ }
+    - { nazov: "Všeobecný lekár – MUDr. Vojtech Kubiš", tel: "0918 123 011", url: /zdravotna-starostlivost/ }
+    - { nazov: "Detská ambulancia – MUDr. Ľubica Jurigová", tel: "0910 544 400", url: /zdravotna-starostlivost/ }
+    - { nazov: "Zubná ambulancia SIMIdent", tel: "0911 210 046", url: /zdravotna-starostlivost/ }
+    - { nazov: "Sociálne služby – PhDr. Soňa Ďalaková", tel: "0911 913 566", url: /socialne-sluzby/ }
+    - { nazov: "Denný stacionár – Mgr. Iveta Mravcová", tel: "0910 579 885", url: /denny-stacionar/ }

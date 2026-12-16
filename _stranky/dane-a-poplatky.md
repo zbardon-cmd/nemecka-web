@@ -11,10 +11,11 @@ lehota: Priznanie k dani z nehnuteľností do 31. januára.
 tlaciva:
   - { nazov: "Oznámenie – daň za užívanie verejného priestranstva (O-D1)", subor: "" }
   - { nazov: "Oznámenie – daň za ubytovanie (O-D2)", subor: "" }
+klucove_slova: "daň za psa, pes, daň z nehnuteľností, daňové priznanie, platba, IBAN, ubytovanie"
 ---
 ## Ako zaplatiť
 
-- **Prevodom:** IBAN **SK10 0900 0000 0050 2756 3367** (Slovenská sporiteľňa), ako variabilný symbol uveďte číslo rozhodnutia
+- **Prevodom:** IBAN **SK10 0900 0000 0050 2756 3367** (Slovenská sporiteľňa)
 - **V hotovosti:** v pokladni obecného úradu (do 300 €)
 
 ## Termíny

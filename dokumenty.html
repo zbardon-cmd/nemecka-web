@@ -1,27 +1,32 @@
 ---
 layout: default
-title: Dokumenty obce
+title: Dokumenty a zverejňovanie
 permalink: /dokumenty/
 ---
 {% assign docs = site.dokumenty | sort: "datum" | reverse %}
 {% assign typy = docs | map: "typ" | uniq | sort %}
 <div class="wrap page">
-  <h1>Dokumenty obce</h1>
-  <p class="lead-d"><strong>Trvalé dokumenty</strong> obce: platné VZN, rozpočet, záverečný účet, uznesenia, zápisnice a tlačivá. Oznámenia vyvesené na určitý čas sú na <a href="{{ '/uradna-tabula/' | relative_url }}">úradnej tabuli</a>.</p>
-  <div class="filters" role="group" aria-label="Filtrovať podľa typu">
-    <button type="button" class="chip" aria-pressed="true" data-f="">Všetky</button>
-    {% for t in typy %}<button type="button" class="chip" aria-pressed="false" data-f="{{ t }}">{{ t }}</button>{% endfor %}
+  <h1>Dokumenty a zverejňovanie</h1>
+  <p class="lead-d"><strong>Trvalé a povinne zverejňované dokumenty</strong>: platné VZN, rozpočet, záverečný účet, uznesenia, zápisnice, zmluvy, faktúry, objednávky a tlačivá. Oznámenia s lehotou vyvesenia sú na <a href="{{ '/uradna-tabula/' | relative_url }}">úradnej tabuli</a>.</p>
+  <div class="board-tools">
+    <div class="filters" role="group" aria-label="Filtrovať podľa typu">
+      <button type="button" class="chip" aria-pressed="true" data-f="">Všetky</button>
+      {% for t in typy %}<button type="button" class="chip" aria-pressed="false" data-f="{{ t }}">{{ t }}</button>{% endfor %}
+    </div>
+    <label class="tsearch"><span class="sr">Hľadať v dokumentoch</span><input type="search" data-docs-q placeholder="Hľadať v názve…"></label>
   </div>
-  <div class="tbl"><table>
+  <div class="tbl"><table data-docs>
   <thead><tr><th>Dokument</th><th>Typ</th><th>Dátum</th></tr></thead>
   <tbody>
-  {% for d in docs %}<tr data-typ="{{ d.typ }}"><td>{% if d.subor and d.subor != "" %}<a href="{{ d.subor | relative_url }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</td><td>{{ d.typ }}</td><td>{{ d.datum | date: "%-d. %-m. %Y" }}</td></tr>{% endfor %}
+  {% for d in docs %}<tr data-typ="{{ d.typ }}" data-title="{{ d.title | downcase | escape }}"><td>{% if d.subor and d.subor != "" %}<a href="{{ d.subor | relative_url }}">{{ d.title }}</a> <span class="pdf">PDF</span>{% else %}{{ d.title }}{% endif %}</td><td>{{ d.typ }}</td><td>{{ d.datum | date: "%-d. %-m. %Y" }}</td></tr>{% endfor %}
+  <tr class="board-empty" hidden><td colspan="3" class="muted">Žiadny dokument nezodpovedá výberu.</td></tr>
   </tbody></table></div>
-  <p class="muted">Zmluvy, faktúry a objednávky sú zatiaľ zverejnené na <a href="https://www.nemecka.info/zverejnovanie-1/zmluvy-faktury-objednavky/">súčasnom webe obce</a>.</p>
+
+  <h2 id="zverejnovanie">Povinné zverejňovanie</h2>
+  <div class="tiles">
+    <a class="tile" href="https://www.nemecka.info/zverejnovanie-1/zmluvy-faktury-objednavky/"><strong>Zmluvy, faktúry, objednávky</strong><span>Zatiaľ vedené v systéme súčasného webu obce</span></a>
+    <a class="tile" href="https://www.nemecka.info/zverejnovanie-1/verejne-obstaravanie-1/profil-verejneho-obstaravatela/"><strong>Verejné obstarávanie</strong><span>Profil verejného obstarávateľa</span></a>
+    <a class="tile" href="https://www.nemecka.info/zverejnovanie-1/prevody-vlastnictva-majetku-obce/"><strong>Prevody majetku obce</strong><span>Zámery a prevody vlastníctva</span></a>
+    <a class="tile" href="https://www.osobnyudaj.sk/informovanie/00313645"><strong>Ochrana osobných údajov</strong><span>Informovanie dotknutých osôb</span></a>
+  </div>
 </div>
-<script>
-document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
-  var f=b.dataset.f;document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-  document.querySelectorAll('tr[data-typ]').forEach(function(r){r.hidden=f&&r.dataset.typ!==f});
-});});
-</script>

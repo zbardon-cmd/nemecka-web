@@ -1,3 +1,9 @@
-<ul class="waste">{% for o in site.data.odpad %}<li data-datum="{{ o.datum | date: '%Y-%m-%d' }}"><span><strong class="wd">{{ o.druh }}</strong><small>{{ o.cast | default: "Celá obec" }}</small></span><strong>{{ o.datum | date: "%-d. %-m." }}</strong></li>{% endfor %}</ul>
-<p class="waste-empty muted" hidden>Momentálne nie sú zverejnené ďalšie termíny.</p>
+<p class="part-info" data-part-info hidden></p>
+<ul class="waste">{% for o in site.data.odpad %}{% assign dr = o.druh | slugify %}<li data-datum="{{ o.datum | date: '%Y-%m-%d' }}" data-cast="{{ o.cast | default: 'Celá obec' }}" data-druh="{{ o.druh }}" class="w-{{ dr }}">
+  <span class="wdot" aria-hidden="true"></span>
+  <span class="winfo"><strong class="wd">{{ o.druh }}</strong><small>{{ o.cast | default: "Celá obec" }}</small></span>
+  <span class="wdate"><strong>{{ o.datum | date: "%-d. %-m." }}</strong><button type="button" class="wics" data-waste-ics aria-label="Pridať zvoz {{ o.druh }} {{ o.datum | date: '%-d. %-m.' }} do kalendára">+ kalendár</button></span>
+</li>{% endfor %}</ul>
+<p class="waste-empty muted" hidden>Pre zvolenú časť nie sú zverejnené ďalšie termíny.</p>
+<button type="button" class="btn wnext" data-waste-next>Pridať najbližší zvoz do kalendára</button>
 {% if site.data.obec.odpad_upozornenie and site.data.obec.odpad_upozornenie != "" %}<p class="note">{{ site.data.obec.odpad_upozornenie }}</p>{% endif %}

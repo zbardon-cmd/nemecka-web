@@ -1,0 +1,34 @@
+---
+layout: null
+permalink: /search.json
+---
+{%- capture b -%}{{ site.baseurl }}{%- endcapture -%}
+[
+{%- for s in site.stranky -%}
+{"k":"{% if s.sekcia == 'Ako vybaviť' %}Ako vybaviť{% else %}Stránky{% endif %}","t":{{ s.title | jsonify }},"d":{{ s.perex | default: "" | jsonify }},"u":"{{ b }}{{ s.url }}","x":{{ s.klucove_slova | append: " " | append: s.sekcia | append: " " | append: s.content | strip_html | strip_newlines | truncate: 600 | jsonify }}},
+{%- endfor -%}
+{%- for p in site.posts -%}
+{"k":"Aktuality","t":{{ p.title | jsonify }},"d":{{ p.date | date: "%-d. %-m. %Y" | append: " · " | append: p.perex | jsonify }},"u":"{{ b }}{{ p.url }}","x":{{ p.kategoria | append: " " | append: p.content | strip_html | strip_newlines | truncate: 300 | jsonify }}},
+{%- endfor -%}
+{%- for e in site.podujatia -%}
+{"k":"Podujatia","t":{{ e.title | jsonify }},"d":{{ e.datum | date: "%-d. %-m. %Y" | append: " " | append: e.cas | append: " · " | append: e.miesto | jsonify }},"u":"{{ b }}/podujatia/","x":{{ e.content | strip_html | strip_newlines | jsonify }}},
+{%- endfor -%}
+{%- for d in site.tabula -%}
+{"k":"Úradná tabuľa","t":{{ d.title | jsonify }},"d":{{ d.vyvesene | date: "Vyvesené %-d. %-m. %Y" | jsonify }},"u":"{{ b }}{{ d.url }}","x":{{ d.cislo | append: " " | append: d.content | strip_html | strip_newlines | jsonify }}},
+{%- endfor -%}
+{%- for d in site.dokumenty -%}
+{"k":"Dokumenty","t":{{ d.title | jsonify }},"d":{{ d.typ | append: " · " | append: d.datum | date: "%Y" | jsonify }},"u":"{{ b }}/dokumenty/","x":{{ d.typ | jsonify }}},
+{%- endfor -%}
+{%- for o in site.data.odpad -%}
+{"k":"Odvoz odpadu","t":{{ o.druh | append: " – " | append: o.cast | jsonify }},"d":{{ o.datum | date: "%-d. %-m. %Y" | jsonify }},"u":"{{ b }}/#odpad","x":"smeti zvoz kontajner"},
+{%- endfor -%}
+{%- for c in site.data.urad -%}
+{"k":"Kontakty","t":{{ c.meno | jsonify }},"d":{{ c.funkcia | append: " · " | append: c.telefon | jsonify }},"u":"{{ b }}/kontakt/","x":{{ c.email | append: " " | append: c.telefon | jsonify }}},
+{%- endfor -%}
+{%- for g in site.data.dolezite -%}{%- for c in g.polozky -%}
+{"k":"Kontakty","t":{{ c.nazov | jsonify }},"d":{{ g.skupina | append: " · " | append: c.tel | jsonify }},"u":"{{ b }}/kontakt/#dolezite","x":{{ c.tel | jsonify }}},
+{%- endfor -%}{%- endfor -%}
+{"k":"Kontakty","t":"Úradné hodiny obecného úradu","d":"Po, Ut 8:00–15:00 · St 8:00–17:00 · Št nestránkový deň · Pi 8:00–12:00","u":"{{ b }}/kontakt/","x":"otvorené kedy úrad hodiny telefón {{ site.data.obec.telefon }} {{ site.data.obec.email }}"},
+{"k":"Stránky","t":"Úradná tabuľa","d":"Oznámenia vyvesené na určitý čas","u":"{{ b }}/uradna-tabula/","x":"oznámenia vyvesenie"},
+{"k":"Stránky","t":"Dokumenty a povinné zverejňovanie","d":"VZN, rozpočet, uznesenia, zmluvy, faktúry, objednávky, tlačivá","u":"{{ b }}/dokumenty/","x":"VZN rozpočet uznesenia zápisnice zmluvy faktúry objednávky verejné obstarávanie tlačivá"}
+]

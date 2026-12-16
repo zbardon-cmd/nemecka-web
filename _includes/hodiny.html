@@ -1,4 +1,5 @@
+<p class="open-status" data-open-status aria-live="polite"><span class="badge plan">Úradné hodiny</span></p>
 <ul class="hours">
-{% for h in site.data.obec.uradne_hodiny %}<li data-den="{{ forloop.index }}"{% if h.nestrankovy %} class="closed"{% endif %}><span class="d">{{ h.den }}</span><span class="t">{{ h.cas }}</span></li>{% endfor %}
+{% for h in site.data.obec.uradne_hodiny %}<li data-den="{{ forloop.index }}" data-cas="{% unless h.nestrankovy %}{{ h.cas }}{% endunless %}"{% if h.nestrankovy %} class="closed"{% endif %}><span class="d">{{ h.den }}</span><span class="t">{{ h.cas }}</span></li>{% endfor %}
+<li class="closed wknd"><span class="d">Sobota, nedeľa</span><span class="t">zatvorené</span></li>
 </ul>
-<p class="hours-note muted" hidden></p>

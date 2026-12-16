@@ -5,7 +5,6 @@ permalink: /uradna-tabula/
 ---
 <div class="wrap page">
   <h1>Úradná tabuľa</h1>
-  <p class="lead-d">Oznámenia vyvesené <strong>na určitý čas</strong>: návrhy VZN a rozpočtu, oznámenia o konaniach, verejné vyhlášky. Po uplynutí lehoty sa zvesia. Platné VZN, rozpočet, uznesenia a tlačivá nájdete v časti <a href="{{ '/dokumenty/' | relative_url }}">Dokumenty</a>.</p>
-  <label class="toggle"><input type="checkbox" data-archiv> Zobraziť aj zvesené oznámenia</label>
-  {% include tabula.html limit=500 %}
+  <p class="lead-d">Oznámenia vyvesené <strong>na zákonom stanovený čas</strong>: návrhy VZN a rozpočtu, oznámenia o konaniach, verejné vyhlášky. Po uplynutí lehoty prejdú do archívu. Platné VZN, rozpočet, zmluvy a tlačivá sú v časti <a href="{{ '/dokumenty/' | relative_url }}">Dokumenty a zverejňovanie</a>.</p>
+  {% include tabula.html limit=500 tools=true %}
 </div>

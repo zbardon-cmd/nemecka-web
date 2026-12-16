@@ -2,7 +2,7 @@
 layout: default
 ---
 <section class="hero{% if site.data.obec.hero_foto and site.data.obec.hero_foto != "" %} has-photo{% endif %}">
-  {% if site.data.obec.hero_foto and site.data.obec.hero_foto != "" %}<img class="hero-img" src="{{ site.data.obec.hero_foto | relative_url }}" alt="">{% else %}<img class="hero-img" src="{{ '/assets/img/krajina.svg' | relative_url }}" alt="">{% endif %}
+  {% if site.data.obec.hero_foto and site.data.obec.hero_foto != "" %}<img data-fallback decoding="async" class="hero-img" src="{{ site.data.obec.hero_foto | relative_url }}" alt="Letecký pohľad na obec Nemecká v údolí Hrona">{% else %}<img data-fallback decoding="async" class="hero-img" src="{{ '/assets/img/krajina.svg' | relative_url }}" alt="">{% endif %}
   <div class="wrap hero-in">
     <p class="kicker">Nemecká · Dubová · Zámostie</p>
     <h1>Vitajte v Nemeckej</h1>
@@ -45,6 +45,6 @@ layout: default
   <div class="places">{% for c in casti %}{% include miesto.html c=c %}{% endfor %}</div>
   <h2>Úradná tabuľa</h2>
   <p class="lead-d">Časovo obmedzené oznámenia, ktoré obec musí zverejniť (napr. návrhy VZN, rozpočtu, oznámenia o konaniach). Trvalé dokumenty sú v časti <a href="{{ '/dokumenty/' | relative_url }}">Dokumenty</a>.</p>
-  {% include tabula.html limit=5 %}
+  {% include tabula.html limit=6 %}
   <p><a class="more" href="{{ '/uradna-tabula/' | relative_url }}">Celá úradná tabuľa →</a></p>
 </div>

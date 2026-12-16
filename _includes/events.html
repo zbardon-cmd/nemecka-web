@@ -3,7 +3,7 @@
 {% for e in ev %}
   <div class="row ev" data-date="{{ e.datum | date: '%Y-%m-%d' }}" data-cas="{{ e.cas }}" data-title="{{ e.title | escape }}" data-miesto="{{ e.miesto | escape }}">
     <span class="tag">{{ e.datum | date: "%-d. %-m. %Y" }}<br><small>{{ e.cas }}</small></span>
-    <span><span class="ttl"><strong>{{ e.title }}</strong> <span class="badge" data-evstatus hidden></span></span>
+    <span>{% if e.obrazok and e.obrazok != "" %}<img data-fallback class="ev-img" src="{{ e.obrazok | relative_url }}" alt="{{ e.obrazok_alt | default: e.title }}" loading="lazy" decoding="async">{% endif %}<span class="ttl"><strong>{{ e.title }}</strong> <span class="badge" data-evstatus hidden></span></span>
       <span class="muted">{% if e.cas %}{{ e.cas }} · {% endif %}{{ e.miesto }}</span>
       {% assign txt = e.content | strip_html | strip %}{% if txt != "" %}<span class="muted">{{ txt }}</span>{% endif %}
       <button type="button" class="ics" data-ics>Pridať do kalendára</button>
