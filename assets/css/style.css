@@ -358,3 +358,5 @@ a.hx-row:hover{background:#fff}
 .mapa-src{font-size:.8125rem;color:var(--mut);margin-top:10px;margin-bottom:0}
 .mapa .leaflet-control-attribution{font-size:11px}
 @media (max-width:600px){.mapa{height:420px}}
+.mapa{height:340px;min-height:0}
+@media (max-width:600px){.mapa{height:280px}}
