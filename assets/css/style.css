@@ -253,12 +253,8 @@ tr.cast-hit td:first-child{box-shadow:inset 4px 0 0 var(--amb)}
 .search-box input::-webkit-search-cancel-button{display:none}
 body{overflow-x:clip}
 /* Slnečný banner */
-.hero.has-photo .hero-img{object-position:center 30%;filter:saturate(1.2) brightness(1.1) contrast(1.02)}
-.hero.has-photo::after{background:linear-gradient(90deg,rgba(15,40,28,.62) 0%,rgba(15,40,28,.38) 38%,rgba(15,40,28,0) 70%),linear-gradient(180deg,rgba(255,214,120,.18) 0%,rgba(255,214,120,0) 45%)}
-.hero.has-photo h1,.hero.has-photo .lead,.hero.has-photo .kicker{text-shadow:0 2px 12px rgba(0,0,0,.45)}
-@media (max-width:760px){.hero.has-photo::after{background:linear-gradient(180deg,rgba(15,40,28,.6) 0%,rgba(15,40,28,.35) 55%,rgba(15,40,28,.05) 100%)}}
-.erb-big{display:block;width:160px;height:auto;margin:8px 0 16px}
-.foot-erb{width:48px;height:auto;margin-bottom:6px}
-a.row.cast-hit{box-shadow:inset 4px 0 0 var(--amb);background:#FFFBEB}
-@media (max-width:430px){.burger span{display:none}.burger{padding:8px 10px}.brand strong{font-size:1.0625rem}.erb{width:36px}.hdr-in{gap:10px}}
-.place::after{background:linear-gradient(0deg,rgba(14,40,29,.92) 0%,rgba(14,40,29,.55) 50%,rgba(14,40,29,0) 85%)}
+.hero.has-photo .hero-img{object-position:center 40%}
+.hero.has-photo::after{background:linear-gradient(90deg,rgba(10,40,70,.45) 0%,rgba(10,40,70,.18) 40%,rgba(10,40,70,0) 65%)}
+.hero.has-photo h1,.hero.has-photo .lead{text-shadow:0 2px 14px rgba(0,20,40,.55),0 1px 3px rgba(0,20,40,.5)}
+.hero.has-photo .kicker{color:#FFE08A;text-shadow:0 1px 6px rgba(0,20,40,.6)}
+@media (max-width:760px){.hero.has-photo .hero-img{object-position:42% 30%}.hero.has-photo::after{background:linear-gradient(180deg,rgba(10,40,70,.42) 0%,rgba(10,40,70,.2) 50%,rgba(10,40,70,0) 80%)}}
