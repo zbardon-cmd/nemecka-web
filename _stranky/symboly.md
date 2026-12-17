@@ -8,6 +8,8 @@ Obec má tri symboly: **erb**, **vlajku** a **pečať**. Sú zapísané v Herald
 
 ## Erb
 
+<img class="erb-big" src="{{ site.data.obec.erb | default: '/assets/img/erb.svg' | relative_url }}" alt="Erb obce Nemecká" width="200" height="240">
+
 V striebornom štíte červené srdce, z ktorého vyrastajú tri ruže s červenými púčikmi na zelených olistených stonkách.
 
 Erb vychádza z odtlačku starej pečate obce, na ktorej bolo srdce s tromi kvetmi a nápis NEMECKA. Srdce symbolizuje vnútro a lásku. Tri ruže pripomínajú, že obec vznikla spojením troch kedysi samostatných obcí: Nemecká a Dubová sa zlúčili v roku 1960, Zámostie sa pripojilo v roku 1975.

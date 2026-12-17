@@ -120,7 +120,7 @@
       }
     }
     var when = !next ? '' : next.k === 0 ? 'dnes o ' + hm(next.at) : next.k === 1 ? 'zajtra o ' + hm(next.at) : 'v ' + DNI[next.day] + ' o ' + hm(next.at);
-    if (wd === 4) return { cls: 'past', text: 'Dnes nestránkový deň · najbližšie otvorené ' + when, short: 'Nestránkový deň' };
+    if (wd === 4) return { cls: 'past', text: 'Dnes nestránkový deň · najbližšie otvorené ' + when, short: 'Zatvorené' };
     return { cls: 'past', text: 'Zatvorené · najbližšie otvorené ' + when, short: 'Zatvorené' };
   }
   function renderHours() {

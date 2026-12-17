@@ -43,7 +43,7 @@
     <button type="button" class="searchbtn" data-search-open aria-label="Hľadať na webe (Ctrl+K)">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Hľadať</span><kbd>Ctrl K</kbd>
     </button>
-    <button type="button" class="burger" aria-expanded="false" aria-controls="drawer" data-burger>
+    <button type="button" class="burger" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="drawer" data-burger>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span>
     </button>
   </div>
@@ -101,6 +101,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
+      <img class="foot-erb" src="{{ site.data.obec.erb | default: '/assets/img/erb.svg' | relative_url }}" alt="Erb obce Nemecká" width="48" height="58" loading="lazy">
       <strong class="foot-t">{{ site.data.obec.nazov }}</strong>
       <span>{{ site.data.obec.adresa }}</span>
       <span>IČO {{ site.data.obec.ico }}</span>
@@ -146,7 +147,7 @@
     </dl>
     <div class="doc-popis" data-f="popis"></div>
     <div class="doc-file" data-f="file"></div>
-    <p><a data-f="link" href="#">Otvoriť ako samostatnú stránku</a></p>
+    <p><a data-f="link" href="{{ '/uradna-tabula/' | relative_url }}">Otvoriť ako samostatnú stránku</a></p>
   </div>
 </dialog>
 <script>window.NEMECKA={base:"{{ site.baseurl }}"};</script>

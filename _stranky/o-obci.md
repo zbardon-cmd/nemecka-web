@@ -31,3 +31,7 @@ Výstavba železnice v roku 1880 priniesla priemysel: tehelňu, vápenky, malú 
 ## SNP a Nemecká
 
 Počas vojny bola v roku 1944 bombardovaná rafinéria v Dubovej a v okolí pôsobili partizáni. Obec bola oslobodená v marci 1945. Vojna si vyžiadala aj obete z radov obyvateľov. Miestni ľudia počas vojny ukrývali židovské rodiny.
+
+### Pamätník SNP – Vápenka
+
+V januári 1945 (4. – 11. 1.) pri vápenke v Nemeckej príslušníci Einsatzkommanda 14 a Pohotovostných oddielov Hlinkovej gardy zavraždili a v peci spálili podľa odhadov historikov okolo 900 ľudí, najmä Židov, Rómov a účastníkov povstania. Ide o najväčšiu masovú popravu na Slovensku počas 2. svetovej vojny. Na mieste stojí **Pamätník SNP**, kde sa každoročne konajú pietne spomienky.

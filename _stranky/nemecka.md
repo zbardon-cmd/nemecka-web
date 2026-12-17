@@ -15,6 +15,8 @@ Nemecká je centrom obce. Nachádza sa tu väčšina úradov a služieb.
 - **Zdravotné stredisko** – Andreja Sládkoviča 81/7 ([lekári](../zdravotna-starostlivost/))
 - **Pošta** – SNP 164/32 ([otváracie hodiny](../posta/))
 - **Železničná stanica Nemecká**
+- **Pamätník SNP – Vápenka** – miesto masovej popravy z januára 1945 ([história](../o-obci/))
+- **Dobrovoľný hasičský zbor Nemecká**
 
 ## Odvoz odpadu
 
