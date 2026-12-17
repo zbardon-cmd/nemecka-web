@@ -370,4 +370,32 @@
     var kedy = diff === 0 ? 'dnes' : diff === 1 ? 'zajtra' : nd.toLocaleDateString('sk-SK', { weekday: 'long', day: 'numeric', month: 'numeric' });
     w.textContent = n.t + ' – ' + kedy;
   }
+
+  /* ---------- Satelitná mapa územia ---------- */
+  (function () {
+    var el = document.getElementById('mapa');
+    if (!el) return;
+    function init() {
+      var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = el.dataset.leafletCss; document.head.appendChild(css);
+      var js = document.createElement('script'); js.src = el.dataset.leafletJs;
+      js.onload = function () {
+        var L = window.L;
+        var map = L.map(el, { scrollWheelZoom: false, attributionControl: true, zoomControl: true });
+        map.attributionControl.setPrefix(false);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Snímky © Esri' }).addTo(map);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, opacity: .9 }).addTo(map);
+        fetch(el.dataset.geo).then(function (r) { return r.json(); }).then(function (g) {
+          var hr = L.geoJSON(g, { style: { color: '#E3121B', weight: 4, opacity: .95, fillColor: '#E3121B', fillOpacity: .06 } }).addTo(map);
+          map.fitBounds(hr.getBounds(), { padding: [24, 24] });
+        });
+        el.addEventListener('click', function () { map.scrollWheelZoom.enable(); });
+        el.addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
+      };
+      document.body.appendChild(js);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); init(); } }, { rootMargin: '400px' });
+      io.observe(el);
+    } else init();
+  })();
 })();

@@ -9,7 +9,7 @@ uradne_hodiny:
   - { den: Štvrtok, cas: "nestránkový deň", nestrankovy: true }
   - { den: Piatok, cas: "8:00–12:00", nestrankovy: false }
 fax: "+421 48 611 7754"
-erb: /assets/img/erb.svg
+erb: /assets/img/erb.png
 iban: SK10 0900 0000 0050 2756 3367
 ico: "00313645"
 odpad_upozornenie: "Počas vianočných sviatkov sa termíny zvozu môžu posunúť. Zmeny zverejníme v aktualitách a na tejto stránke."

@@ -8,7 +8,7 @@ Obec má tri symboly: **erb**, **vlajku** a **pečať**. Sú zapísané v Herald
 
 ## Erb
 
-<img class="erb-big" src="{{ site.data.obec.erb | default: '/assets/img/erb.svg' | relative_url }}" alt="Erb obce Nemecká" width="200" height="240">
+<img class="erb-big" src="{{ site.data.obec.erb | default: '/assets/img/erb.png' | relative_url }}" alt="Erb obce Nemecká" width="121" height="140">
 
 V striebornom štíte červené srdce, z ktorého vyrastajú tri ruže s červenými púčikmi na zelených olistených stonkách.
 

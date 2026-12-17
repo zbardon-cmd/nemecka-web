@@ -352,3 +352,9 @@ a.hx-row:hover{background:#fff}
 .home-odpad{margin-top:28px}
 @media (min-width:981px){.home-odpad .waste{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.home-odpad .wnext{margin-top:12px}}
 @media (min-width:1700px){.hx-in{padding-top:64px;padding-bottom:120px}}
+/* satelitná mapa územia */
+.mapa-sec{margin-top:48px;padding-top:8px}
+.mapa{height:min(70vh,560px);min-height:360px;background:#2a3a30;margin-top:8px}
+.mapa-src{font-size:.8125rem;color:var(--mut);margin-top:10px;margin-bottom:0}
+.mapa .leaflet-control-attribution{font-size:11px}
+@media (max-width:600px){.mapa{height:420px}}

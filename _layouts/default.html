@@ -9,7 +9,7 @@
 <meta name="description" content="{{ site.description }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="{{ '/assets/img/erb.svg' | relative_url }}">
+<link rel="icon" href="{{ '/assets/img/erb.png' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
@@ -34,7 +34,7 @@
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="{{ '/' | relative_url }}">
-      <img class="erb" src="{{ site.data.obec.erb | default: '/assets/img/erb.svg' | relative_url }}" alt="Erb obce Nemecká" width="44" height="53">
+      <img class="erb" src="{{ site.data.obec.erb | default: '/assets/img/erb.png' | relative_url }}" alt="Erb obce Nemecká" width="44" height="53">
       <span><strong>Obec Nemecká</strong><small>Horehronie · okres Brezno</small></span>
     </a>
     <nav class="nav" aria-label="Hlavné menu">
@@ -110,7 +110,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <img class="foot-erb" src="{{ site.data.obec.erb | default: '/assets/img/erb.svg' | relative_url }}" alt="Erb obce Nemecká" width="48" height="58" loading="lazy">
+      <img class="foot-erb" src="{{ site.data.obec.erb | default: '/assets/img/erb.png' | relative_url }}" alt="Erb obce Nemecká" width="48" height="58" loading="lazy">
       <strong class="foot-t">{{ site.data.obec.nazov }}</strong>
       <span>{{ site.data.obec.adresa }}</span>
       <span>IČO {{ site.data.obec.ico }}</span>
