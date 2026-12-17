@@ -171,7 +171,7 @@
     apply();
     $$('tbody tr[data-od]', tb).forEach(function (tr) {
       tr.addEventListener('click', function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.target.closest('.cms-btn')) return;
         e.preventDefault(); openDoc(tr);
       });
     });
@@ -217,6 +217,31 @@
     });
     var di = $('[data-docs-q]'); if (di) di.addEventListener('input', function () { dq = norm(di.value.trim()); applyDocs(); });
   }
+
+  /* ---------- Aktuality: filter podľa kategórie ---------- */
+  var katF = $$('[data-kat-f]');
+  if (katF.length) {
+    katF.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.dataset.katF, shown = 0;
+        katF.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        $$('.news [data-kat]').forEach(function (r) { var ok = !k || r.dataset.kat === k; r.hidden = !ok; if (ok) shown++; });
+        var em = $('.news-empty'); if (em) em.hidden = shown > 0;
+      });
+    });
+  }
+
+  /* ---------- Režim úprav pre pracovníkov úradu ---------- */
+  function cmsState() {
+    var on = store.get('cms') === '1';
+    document.documentElement.classList.toggle('cms-on', on);
+    $$('[data-cms-state]').forEach(function (p) {
+      p.innerHTML = on ? '<span class="badge ok">Zapnutý</span> Tlačidlá na úpravu sa zobrazujú na celom webe.' : '<span class="badge">Vypnutý</span> Web vyzerá tak, ako ho vidia obyvatelia.';
+    });
+  }
+  $$('[data-cms-on]').forEach(function (b) { b.addEventListener('click', function () { store.set('cms', '1'); cmsState(); }); });
+  $$('[data-cms-off]').forEach(function (b) { b.addEventListener('click', function () { store.set('cms', '0'); cmsState(); }); });
+  cmsState();
 
   /* ---------- Aktuality: štítok Nové ---------- */
   $$('[data-pub]').forEach(function (el) {

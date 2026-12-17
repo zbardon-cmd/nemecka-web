@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="sk">
-<script>try{var f=localStorage.getItem("pismo");if(f)document.documentElement.dataset.pismo=f;}catch(e){}</script>
+<script>try{var f=localStorage.getItem("pismo");if(f)document.documentElement.dataset.pismo=f;if(localStorage.getItem("cms")==="1")document.documentElement.classList.add("cms-on");}catch(e){}</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -82,6 +82,7 @@
     <div class="crisis-body">
       <div>
         <p>{{ k.zhrnutie }}</p>
+        {% include cms.html subor="krizova" text="Upraviť krízový pruh" %}
         <h3>Odporúčania pre obyvateľov</h3>
         <ul>{% for o in k.odporucania %}<li>{{ o }}</li>{% endfor %}</ul>
       </div>
@@ -95,6 +96,14 @@
   </details>
 </section>
 {% endif %}
+<div class="cms-bar" role="region" aria-label="Režim úprav pre pracovníkov úradu">
+  <div class="wrap cms-bar-in">
+    <strong>Režim úprav</strong>
+    <span class="cms-bar-add">{% include cms.html pridat="aktuality" text="Aktualita" %}{% include cms.html pridat="tabula" text="Na tabuľu" %}{% include cms.html pridat="podujatia" text="Podujatie" %}{% include cms.html pridat="dokumenty" text="Dokument" %}{% include cms.html pridat="stranky" text="Stránka" %}</span>
+    <details class="cms-more"><summary>Ďalšie nastavenia</summary><div>{% include cms.html subor="obec" text="Kontakty a úradné hodiny" %}{% include cms.html subor="odpad" text="Odvoz odpadu" %}{% include cms.html subor="krizova" text="Krízový pruh" %}{% include cms.html subor="menu" text="Hlavné menu" %}{% include cms.html zoznam="kategorie" text="Kategórie aktualít" %}{% include cms.html zoznam="typy_dokumentov" text="Typy dokumentov" %}{% include cms.html subor="urad" text="Zamestnanci" %}{% include cms.html subor="poslanci" text="Poslanci" %}{% include cms.html subor="dolezite" text="Dôležité čísla" %}</div></details>
+    <span class="cms-bar-end"><a class="cms-btn" href="{{ site.cms }}" target="cms" rel="noopener">Otvoriť editor</a><button type="button" class="cms-off" data-cms-off>Vypnúť</button></span>
+  </div>
+</div>
 <main id="obsah">
 {{ content }}
 </main>
@@ -115,6 +124,7 @@
       <a href="{{ '/dokumenty/' | relative_url }}#zverejnovanie">Zmluvy, faktúry, objednávky</a>
       <a href="https://www.osobnyudaj.sk/informovanie/00313645">Ochrana osobných údajov</a>
       <a href="{{ '/podujatia/' | relative_url }}">Podujatia</a>
+      <a href="{{ '/sprava/' | relative_url }}" class="foot-admin">Správa webu (pre úrad)</a>
     </nav>
   </div>
 </footer>

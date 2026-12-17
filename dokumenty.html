@@ -4,9 +4,9 @@ title: Dokumenty a zverejňovanie
 permalink: /dokumenty/
 ---
 {% assign docs = site.dokumenty | sort: "datum" | reverse %}
-{% assign typy = docs | map: "typ" | uniq | sort %}
+{% assign pouzite = docs | map: "typ" | uniq %}{% assign typy_c = site.typy_dokumentov | sort: "poradie" | map: "title" %}{% assign typy = "" | split: "" %}{% for t in typy_c %}{% if pouzite contains t %}{% assign typy = typy | push: t %}{% endif %}{% endfor %}{% for t in pouzite %}{% unless typy contains t %}{% assign typy = typy | push: t %}{% endunless %}{% endfor %}
 <div class="wrap page">
-  <h1>Dokumenty a zverejňovanie</h1>
+  <div class="h-row"><h1>Dokumenty a zverejňovanie</h1>{% include cms.html pridat="dokumenty" text="Pridať dokument" %}{% include cms.html zoznam="typy_dokumentov" text="Typy dokumentov" %}</div>
   <p class="lead-d"><strong>Trvalé a povinne zverejňované dokumenty</strong>: platné VZN, rozpočet, záverečný účet, uznesenia, zápisnice, zmluvy, faktúry, objednávky a tlačivá. Oznámenia s lehotou vyvesenia sú na <a href="{{ '/uradna-tabula/' | relative_url }}">úradnej tabuli</a>.</p>
   <div class="board-tools">
     <div class="filters" role="group" aria-label="Filtrovať podľa typu">
@@ -18,7 +18,7 @@ permalink: /dokumenty/
   <div class="tbl"><table data-docs>
   <thead><tr><th>Dokument</th><th>Typ</th><th>Dátum</th></tr></thead>
   <tbody>
-  {% for d in docs %}<tr data-typ="{{ d.typ }}" data-title="{{ d.title | downcase | escape }}"><td>{% if d.subor and d.subor != "" %}<a href="{{ d.subor | relative_url }}">{{ d.title }}</a> <span class="pdf">PDF</span>{% else %}{{ d.title }}{% endif %}</td><td>{{ d.typ }}</td><td>{{ d.datum | date: "%-d. %-m. %Y" }}</td></tr>{% endfor %}
+  {% for d in docs %}<tr data-typ="{{ d.typ }}" data-title="{{ d.title | downcase | escape }}"><td>{% if d.subor and d.subor != "" %}<a href="{{ d.subor | relative_url }}">{{ d.title }}</a> <span class="pdf">PDF</span>{% else %}{{ d.title }}{% endif %} {% include cms.html kolekcia="dokumenty" upravit=d.path %}</td><td>{{ d.typ }}</td><td>{{ d.datum | date: "%-d. %-m. %Y" }}</td></tr>{% endfor %}
   <tr class="board-empty" hidden><td colspan="3" class="muted">Žiadny dokument nezodpovedá výberu.</td></tr>
   </tbody></table></div>
 

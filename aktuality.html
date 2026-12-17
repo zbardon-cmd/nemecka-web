@@ -3,4 +3,14 @@ layout: default
 title: Aktuality
 permalink: /aktuality/
 ---
-<div class="wrap page narrow"><h1>Aktuality</h1>{% include news.html posts=site.posts %}</div>
+{% assign pouzite = site.posts | map: "kategoria" | uniq %}{% assign kats = site.kategorie | sort: "poradie" %}
+<div class="wrap page narrow">
+  <div class="h-row"><h1>Aktuality</h1>{% include cms.html pridat="aktuality" text="Pridať aktualitu" %}{% include cms.html zoznam="kategorie" text="Kategórie" %}</div>
+  <div class="filters news-f" role="group" aria-label="Filtrovať podľa kategórie">
+    <button type="button" class="chip" aria-pressed="true" data-kat-f="">Všetky</button>
+    {% for k in kats %}{% if pouzite contains k.title %}<button type="button" class="chip" aria-pressed="false" data-kat-f="{{ k.title | escape }}">{{ k.title }}</button>{% endif %}{% endfor %}
+    {% assign kat_t = kats | map: "title" %}{% for t in pouzite %}{% if t and t != "" %}{% unless kat_t contains t %}<button type="button" class="chip" aria-pressed="false" data-kat-f="{{ t | escape }}">{{ t }}</button>{% endunless %}{% endif %}{% endfor %}
+  </div>
+  {% include news.html posts=site.posts %}
+  <p class="muted news-empty" hidden>V tejto kategórii zatiaľ nie sú žiadne aktuality.</p>
+</div>
