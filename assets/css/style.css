@@ -342,3 +342,13 @@ a.hx-row:hover{background:#fff}
 .news-feat .nrow:not(:first-child)>span:last-child{padding:6px 20px 0}
 .news-feat .nrow:first-child .thumb{font-size:6rem;width:36%}
 }
+/* oprava 17.12.: nižší a ostrý banner, bez zväčšovania */
+.hx{min-height:0}
+.hx-img{animation:none;transform:none;object-position:center 62%;filter:saturate(1.08) brightness(1.05)}
+.hx-in{padding-top:48px;padding-bottom:104px;gap:40px}
+.hx h1{font-size:clamp(2.2rem,3.6vw,3.4rem)}
+.hx-today{padding:18px}.hx-row{padding:11px 12px;margin-bottom:8px}
+.home-ev{margin-top:8px}
+.home-odpad{margin-top:28px}
+@media (min-width:981px){.home-odpad .waste{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.home-odpad .wnext{margin-top:12px}}
+@media (min-width:1700px){.hx-in{padding-top:64px;padding-bottom:120px}}

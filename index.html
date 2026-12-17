@@ -5,7 +5,6 @@ layout: default
   <img class="hx-img" src="{{ '/uploads/obec/nemecka-slnecna-panorama.jpg' | relative_url }}" alt="Letecký pohľad na Nemeckú a údolie Hrona" decoding="async" fetchpriority="high">
   <div class="wrap hx-in">
     <div class="hx-l">
-      <img class="hx-erb" src="{{ site.data.obec.erb | default: '/assets/img/erb.svg' | relative_url }}" alt="Erb obce Nemecká" width="96" height="114">
       <p class="kicker">Horehronie · Nemecká, Dubová, Zámostie</p>
       <h1>Obec pod Hradiskom<br>na brehu Hrona</h1>
       <p class="lead">Úrad, aktuality a služby pre Nemeckú, Dubovú a Zámostie na jednom mieste.</p>
@@ -38,9 +37,6 @@ layout: default
       <div class="h-row"><h2>Aktuality</h2>{% include cms.html pridat="aktuality" text="Pridať aktualitu" %}</div>
       {% assign latest = site.posts | slice: 0, 4 %}<div class="news-feat">{% include news.html posts=latest %}</div>
       <p><a class="more" href="{{ '/aktuality/' | relative_url }}">Všetky aktuality →</a></p>
-      <div class="h-row"><h2>Najbližšie podujatia</h2>{% include cms.html pridat="podujatia" text="Pridať podujatie" %}</div>
-      {% include events.html upcoming=true %}
-      <p><a class="more" href="{{ '/podujatia/' | relative_url }}">Všetky podujatia →</a></p>
     </div>
     <aside class="side">
       <section class="card">
@@ -48,12 +44,17 @@ layout: default
         {% include hodiny.html %}
         <p class="contact">{{ site.data.obec.adresa }}<br><a href="tel:{{ site.data.obec.telefon | remove: ' ' }}">{{ site.data.obec.telefon }}</a><br><a href="mailto:{{ site.data.obec.email }}">{{ site.data.obec.email }}</a></p>
       </section>
-      <section class="card soft" id="odpad">
+    </aside>
+  </div>
+  <section class="home-ev">
+      <div class="h-row"><h2>Najbližšie podujatia</h2>{% include cms.html pridat="podujatia" text="Pridať podujatie" %}</div>
+      {% include events.html upcoming=true %}
+      <p><a class="more" href="{{ '/podujatia/' | relative_url }}">Všetky podujatia →</a></p>
+  </section>
+      <section class="card soft home-odpad" id="odpad">
         <div class="h-row"><h2>Odvoz odpadu</h2>{% include cms.html subor="odpad" %}</div>
         {% include odpad.html %}
       </section>
-    </aside>
-  </div>
   {% assign casti = site.stranky | where: "miestna_cast", true | sort: "poradie" %}
   <div class="h-row"><h2>Tri časti, jedna obec</h2></div>
   <div class="places places-x">{% for c in casti %}{% include miesto.html c=c %}{% endfor %}</div>
