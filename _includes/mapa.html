@@ -1,10 +1,8 @@
 <section class="mapa-sec" aria-labelledby="mapa-h">
   <div class="wrap">
     <div class="h-row"><h2 id="mapa-h">Územie obce</h2></div>
-    <p class="lead-d">Satelitná mapa s hranicou územia obce Nemecká vrátane miestnych častí Dubová a Zámostie.</p>
+    <p class="lead-d">Satelitná mapa Google s hranicou územia obce Nemecká vrátane miestnych častí Dubová a Zámostie.</p>
   </div>
-  <div class="mapa" id="mapa" data-geo="{{ '/assets/geo/hranica-obce.geojson' | relative_url }}" data-leaflet-js="{{ '/assets/lib/leaflet/leaflet.js' | relative_url }}" data-leaflet-css="{{ '/assets/lib/leaflet/leaflet.css' | relative_url }}" role="region" aria-label="Satelitná mapa územia obce Nemecká">
-    <noscript><p class="wrap">Mapa potrebuje zapnutý JavaScript.</p></noscript>
-  </div>
-  <p class="wrap mapa-src">Hranica: © prispievatelia <a href="https://www.openstreetmap.org/relation/2265949" rel="noopener">OpenStreetMap</a> (ODbL), orientačná. Snímky: Esri, Maxar, Earthstar Geographics. Presnú hranicu katastra nájdete na <a href="https://zbgis.skgeodesy.sk/" rel="noopener">ZBGIS</a>.</p>
+  <iframe class="mapa" title="Mapa Google – územie obce Nemecká" src="https://maps.google.com/maps?q=Nemeck%C3%A1%2C%20976%2097&amp;t=k&amp;z=12&amp;hl=sk&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <p class="wrap mapa-src">Mapa: © Google. Presnú hranicu katastra nájdete na <a href="https://zbgis.skgeodesy.sk/" rel="noopener">ZBGIS</a>. <a href="https://www.google.com/maps/place/Nemeck%C3%A1" rel="noopener">Otvoriť v Mapách Google</a></p>
 </section>

@@ -392,3 +392,4 @@ a.hx-row:hover{background:#fff}
 .hx-wx strong{font-size:1rem}
 .hx-wx-i{display:grid;place-items:center;width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){.hx[data-wx="slnko"] .hx-sun{animation:none}}
+.mapa{display:block;width:100%;border:0;height:380px}@media (max-width:600px){.mapa{height:320px}}
