@@ -258,3 +258,4 @@ body{overflow-x:clip}
 .hero.has-photo h1,.hero.has-photo .lead{text-shadow:0 2px 14px rgba(0,20,40,.55),0 1px 3px rgba(0,20,40,.5)}
 .hero.has-photo .kicker{color:#FFE08A;text-shadow:0 1px 6px rgba(0,20,40,.6)}
 @media (max-width:760px){.hero.has-photo .hero-img{object-position:62% 50%}.hero.has-photo::after{background:linear-gradient(180deg,rgba(10,40,70,.42) 0%,rgba(10,40,70,.2) 50%,rgba(10,40,70,0) 80%)}}
+.place-k{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FFE08A}

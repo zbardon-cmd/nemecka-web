@@ -1,5 +1,5 @@
 ---
-title: Nemecká
+title: Miestna časť Nemecká
 sekcia: Obec
 poradie: 2
 miestna_cast: true

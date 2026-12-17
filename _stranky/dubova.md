@@ -1,5 +1,5 @@
 ---
-title: Dubová
+title: Miestna časť Dubová
 sekcia: Obec
 poradie: 3
 miestna_cast: true

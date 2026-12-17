@@ -1,5 +1,5 @@
 ---
-title: Zámostie
+title: Miestna časť Zámostie
 sekcia: Obec
 poradie: 4
 miestna_cast: true
