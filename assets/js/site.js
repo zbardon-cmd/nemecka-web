@@ -54,6 +54,7 @@
     store.set(CAST_KEY, c || '');
     $$('[data-cast-select]').forEach(function (s) { s.value = c || ''; });
     document.documentElement.dataset.cast = c || '';
+    todayPanel(c);
     // odpad
     $$('.waste').forEach(function (ul) {
       var first = null, shown = 0;
@@ -349,4 +350,24 @@
     var fail = function () { img.classList.add('img-failed'); img.removeAttribute('src'); };
     if (img.complete && !img.naturalWidth) fail(); else img.addEventListener('error', fail);
   });
+
+  /* ---------- Dnes v obci (úvod) ---------- */
+  function todayPanel(c) {
+    var w = $('[data-today-waste]'), src = document.getElementById('odpad-data');
+    if (!w || !src) return;
+    var d = new Date(), iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var dt = $('[data-today-date]');
+    if (dt) { var t = d.toLocaleDateString('sk-SK', { weekday: 'long', day: 'numeric', month: 'long' }); dt.textContent = 'Dnes je ' + t; }
+    var list = []; try { list = JSON.parse(src.textContent); } catch (e) {}
+    var n = list.filter(function (o) { return o.d >= iso && (!c || o.c === 'Celá obec' || o.c.indexOf(c) !== -1); }).sort(function (a, b) { return a.d < b.d ? -1 : 1; })[0];
+    var evEl = $('[data-today-ev]'), evSrc = document.getElementById('podujatia-data');
+    if (evEl && evSrc) { var evs = []; try { evs = JSON.parse(evSrc.textContent); } catch (e) {}
+      var ev = evs.filter(function (o) { return o.d >= iso; })[0];
+      if (ev) { var ed = new Date(ev.d + 'T00:00:00'); $('[data-ev-when]', evEl).textContent = 'Najbližšie podujatie · ' + ed.toLocaleDateString('sk-SK', { weekday: 'short', day: 'numeric', month: 'numeric' }) + (ev.c ? ' o ' + ev.c : ''); $('[data-ev-title]', evEl).textContent = ev.t; evEl.hidden = false; } }
+    var lab = $('[data-today-cast]'); if (lab) lab.textContent = c ? '· ' + c : '';
+    if (!n) { w.textContent = 'termíny zatiaľ nie sú zverejnené'; return; }
+    var nd = new Date(n.d + 'T00:00:00'), diff = Math.round((nd - new Date(iso + 'T00:00:00')) / 864e5);
+    var kedy = diff === 0 ? 'dnes' : diff === 1 ? 'zajtra' : nd.toLocaleDateString('sk-SK', { weekday: 'long', day: 'numeric', month: 'numeric' });
+    w.textContent = n.t + ' – ' + kedy;
+  }
 })();
