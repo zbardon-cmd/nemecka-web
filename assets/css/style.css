@@ -468,4 +468,6 @@ a.hx-row:hover{background:#fff}
 /* 9 položiek menu: na menších PC len lupa, menšie medzery */
 @media (max-width:1560px){.searchbtn kbd{display:none}.brand small{display:none}.nav{gap:4px 18px}}
 @media (max-width:1440px){.searchbtn span{display:none}.searchbtn{padding:8px 12px}.nav{gap:4px 15px;font-size:.9375rem}}
-@media (max-width:1240px){.nav{display:none}.burger{display:inline-flex}.searchbtn span{display:inline}.searchbtn{margin-left:auto}}
+@media (max-width:1240px){.nav{display:none}.burger{display:inline-flex}.searchbtn{margin-left:auto}}
+@media (min-width:901px) and (max-width:1240px){.searchbtn span{display:inline}}
+@media (max-width:900px){.brand{flex-shrink:1;min-width:0}.brand strong{white-space:normal}}
