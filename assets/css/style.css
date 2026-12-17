@@ -393,3 +393,15 @@ a.hx-row:hover{background:#fff}
 .hx-wx-i{display:grid;place-items:center;width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){.hx[data-wx="slnko"] .hx-sun{animation:none}}
 .mapa{display:block;width:100%;border:0;height:380px}@media (max-width:600px){.mapa{height:320px}}
+/* aktuality – obrázok cez celú šírku karty s prechodom do bielej */
+.news-feat img.thumb{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+@media (min-width:981px){.news-feat .nrow:first-child img.thumb{-webkit-mask-image:linear-gradient(90deg,#000 60%,transparent 100%);mask-image:linear-gradient(90deg,#000 60%,transparent 100%)}}
+@media (max-width:980px){
+.news-feat .list{display:flex;flex-direction:column;gap:14px;background:none;border:0;overflow:visible}
+.news-feat .nrow{flex-direction:column!important;gap:0;padding:0 0 18px;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.news-feat .nrow+.nrow{border-top:1px solid var(--line)}
+.news-feat img.thumb{flex:none;width:100%;height:auto;aspect-ratio:16/9;border-radius:0;object-fit:cover}
+.news-feat .thumb.ph{flex:none;width:100%;height:10px;border-radius:0;font-size:0}
+.news-feat .nrow>span:last-child{padding:0 18px;margin-top:-28px;position:relative}
+.news-feat .nrow:has(.thumb.ph)>span:last-child{margin-top:14px}
+}
