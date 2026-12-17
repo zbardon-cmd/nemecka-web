@@ -362,3 +362,7 @@ a.hx-row:hover{background:#fff}
 @media (max-width:600px){.mapa{height:280px}}
 .quick a{border:2px solid #1E4D3A}
 .quick a:hover,.quick a:focus-visible{border-color:#1E4D3A;background:#F1F7F3;box-shadow:0 8px 28px rgba(18,52,38,.18)}
+@media (min-width:981px){
+.news-feat .nrow:not(:first-child) img.thumb{height:160px;object-fit:cover}
+.news-feat .nrow:first-child img.thumb{object-fit:cover;min-height:220px}
+}
