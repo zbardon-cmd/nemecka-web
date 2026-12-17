@@ -366,3 +366,4 @@ a.hx-row:hover{background:#fff}
 .news-feat .nrow:not(:first-child) img.thumb{height:160px;object-fit:cover}
 .news-feat .nrow:first-child img.thumb{object-fit:cover;min-height:220px}
 }
+.quick a{border-width:1px}
