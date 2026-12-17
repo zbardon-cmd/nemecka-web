@@ -322,3 +322,23 @@ a.hx-row:hover{background:#fff}
 .places-x .place:hover strong,.places-x .place:focus-visible strong{color:#fff}
 @media (max-width:980px){.hx-search{text-align:left;font-size:1rem}.hx-search kbd{display:none}.hx::after{background:linear-gradient(180deg,rgba(8,32,24,.55),rgba(8,32,24,.3))}}
 .hx-today{background:rgba(10,40,30,.38)}.hx-date{text-shadow:0 1px 6px rgba(0,0,0,.4)}
+/* aktuality na úvode – karty na PC */
+@media (min-width:981px){
+.news-feat .list{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:none;border:0;overflow:visible}
+.news-feat .nrow{flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 0 18px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.news-feat .nrow:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(18,52,38,.12)}
+.news-feat .nrow>span:last-child{padding:0 20px}
+.news-feat .thumb{flex:none;width:100%;height:150px;border-radius:0;font-size:4.5rem;background-image:linear-gradient(135deg,rgba(255,255,255,.18),rgba(0,0,0,.18))!important;background-blend-mode:overlay}
+.news-feat .nrow:first-child{grid-column:1/-1;flex-direction:row;padding:0}
+.news-feat .nrow:first-child .thumb{width:42%;height:auto;min-height:200px}
+.news-feat .nrow:first-child>span:last-child{padding:26px 26px 26px 6px;align-self:center}
+.news-feat .nrow:first-child strong{font-size:1.5rem}
+.crisis details{padding-top:6px;padding-bottom:6px}
+}
+@media (min-width:981px){
+.news-feat .list{grid-template-columns:repeat(3,1fr)}
+.news-feat .nrow:not(:first-child) .thumb{height:8px;font-size:0;color:transparent}
+.news-feat .nrow:not(:first-child){padding-bottom:20px}
+.news-feat .nrow:not(:first-child)>span:last-child{padding:6px 20px 0}
+.news-feat .nrow:first-child .thumb{font-size:6rem;width:36%}
+}
