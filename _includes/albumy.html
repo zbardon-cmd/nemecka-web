@@ -1,0 +1,6 @@
+<div class="albums">{% for a in include.albumy %}{% assign pocet = a.fotky | size %}
+  <a class="album-card" href="{{ a.url | relative_url }}" data-rok="{{ a.datum | date: '%Y' }}">
+    <span class="album-img"><img loading="lazy" decoding="async" src="{% include foto-url.html u=a.obal nahlad=true %}" alt="">{% if a.video %}<span class="album-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>{% endif %}</span>
+    <span class="album-t"><strong>{{ a.title }}</strong><small>{{ a.datum | date: "%-d. %-m. %Y" }} · {% if a.video %}video{% else %}{{ pocet }} {% if pocet == 1 %}fotka{% elsif pocet < 5 %}fotky{% else %}fotiek{% endif %}{% endif %}</small></span>
+  </a>{% endfor %}
+</div>

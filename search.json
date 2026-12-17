@@ -7,6 +7,9 @@ permalink: /search.json
 {%- for s in site.stranky -%}
 {"k":"{% if s.sekcia == 'Ako vybaviť' %}Ako vybaviť{% else %}Stránky{% endif %}","t":{{ s.title | jsonify }},"d":{{ s.perex | default: "" | jsonify }},"u":"{{ b }}{{ s.url }}","x":{{ s.klucove_slova | append: " " | append: s.sekcia | append: " " | append: s.content | strip_html | strip_newlines | truncate: 600 | jsonify }}},
 {%- endfor -%}
+{%- for g in site.galeria -%}
+{"k":"Fotogaléria","t":{{ g.title | jsonify }},"d":{{ g.datum | date: "%-d. %-m. %Y" | append: " · album" | jsonify }},"u":"{{ b }}{{ g.url }}","x":{{ g.content | strip_html | strip_newlines | append: " fotky foto video galéria" | jsonify }}},
+{%- endfor -%}
 {%- for p in site.posts -%}
 {"k":"Aktuality","t":{{ p.title | jsonify }},"d":{{ p.date | date: "%-d. %-m. %Y" | append: " · " | append: p.perex | jsonify }},"u":"{{ b }}{{ p.url }}","x":{{ p.kategoria | append: " " | append: p.content | strip_html | strip_newlines | truncate: 300 | jsonify }}},
 {%- endfor -%}
@@ -29,6 +32,7 @@ permalink: /search.json
 {"k":"Kontakty","t":{{ c.nazov | jsonify }},"d":{{ g.skupina | append: " · " | append: c.tel | jsonify }},"u":"{{ b }}/kontakt/#dolezite","x":{{ c.tel | jsonify }}},
 {%- endfor -%}{%- endfor -%}
 {"k":"Kontakty","t":"Úradné hodiny obecného úradu","d":"Po, Ut 8:00–15:00 · St 8:00–17:00 · Št nestránkový deň · Pi 8:00–12:00","u":"{{ b }}/kontakt/","x":"otvorené kedy úrad hodiny telefón {{ site.data.obec.telefon }} {{ site.data.obec.email }}"},
+{"k":"Stránky","t":"Fotogaléria","d":"Fotky a videá z podujatí v obci","u":"{{ b }}/fotogaleria/","x":"fotky foto galéria album video dni obce"},
 {"k":"Stránky","t":"Úradná tabuľa","d":"Oznámenia vyvesené na určitý čas","u":"{{ b }}/uradna-tabula/","x":"oznámenia vyvesenie"},
 {"k":"Stránky","t":"Dokumenty a povinné zverejňovanie","d":"VZN, rozpočet, uznesenia, zmluvy, faktúry, objednávky, tlačivá","u":"{{ b }}/dokumenty/","x":"VZN rozpočet uznesenia zápisnice zmluvy faktúry objednávky verejné obstarávanie tlačivá"}
 ]

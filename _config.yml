@@ -20,6 +20,9 @@ collections:
     output: false
   typy_dokumentov:
     output: false
+  galeria:
+    output: true
+    permalink: /fotogaleria/:name/
   stranky:
     output: true
     permalink: /:slug/
@@ -28,6 +31,8 @@ defaults:
     values: { layout: post }
   - scope: { path: "", type: stranky }
     values: { layout: stranka }
+  - scope: { path: "", type: galeria }
+    values: { layout: album }
   - scope: { path: "", type: tabula }
     values: { layout: oznam }
 exclude: [README.md, .pages.yml, Gemfile, Gemfile.lock, vendor]

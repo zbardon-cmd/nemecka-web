@@ -1,7 +1,7 @@
 ---
 title: Pošta
-sekcia: Ako vybaviť
-poradie: 7
+sekcia: Život v obci
+poradie: 6
 perex: Pošta Nemecká, SNP 164/32.
 klucove_slova: "balík, list, otváracie hodiny pošty"
 ---

@@ -1,7 +1,7 @@
 ---
 title: Lekári
-sekcia: Ako vybaviť
-poradie: 6
+sekcia: Život v obci
+poradie: 4
 perex: Ambulancie v zdravotnom stredisku a ordinačné hodiny.
 klucove_slova: "doktor, lekár, zubár, pediater, ambulancia, ordinačné hodiny"
 ---

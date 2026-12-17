@@ -1,0 +1,2 @@
+{%- comment -%}Vráti adresu fotky; nahľad=true → zmenšenina (pre fotky z pôvodného webu cez evt_image.php).{%- endcomment -%}
+{%- if include.u contains "evt_image.php" -%}{{ include.u }}{%- if include.nahlad -%}&amp;width=540&amp;height=540&amp;box=2{%- endif -%}{%- else -%}{{ include.u | relative_url }}{%- endif -%}

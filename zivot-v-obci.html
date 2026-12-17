@@ -1,0 +1,16 @@
+---
+layout: default
+title: Život v obci
+permalink: /zivot-v-obci/
+perex: Fotogaléria, obchody, lekári, doprava, ubytovanie a spolky v Nemeckej, Dubovej a Zámostí.
+---
+{% assign albumy = site.galeria | sort: "datum" | reverse %}{% assign nove = albumy | slice: 0, 4 %}
+<div class="wrap page" style="padding-bottom:0">
+  <h1>Život v obci</h1>
+  <p class="lead-d">{{ page.perex }}</p>
+  <div class="h-row" style="margin-top:8px"><h2 style="margin:0">Fotogaléria</h2><a class="more" href="{{ '/fotogaleria/' | relative_url }}">Všetkých {{ albumy | size }} albumov →</a></div>
+  {% include albumy.html albumy=nove %}
+  <h2>Služby a spolky</h2>
+</div>
+{% capture extra %}<a class="tile" href="{{ '/podujatia/' | relative_url }}"><strong>Podujatia</strong><span>Kalendár akcií v obci</span></a><a class="tile" href="{{ '/obecna-kniznica/' | relative_url }}"><strong>Obecná knižnica</strong><span>Požičiavanie kníh a výpožičné hodiny</span></a>{% endcapture %}
+{% include sekcia.html sekcia="Život v obci" extra=extra notitle=true %}

@@ -494,3 +494,58 @@
     }, 7000);
   })();
 })();
+
+/* Fotogaléria: filter rokov + prehliadač fotiek na celú obrazovku */
+(function () {
+  var chips = document.querySelectorAll('[data-rok-f]');
+  if (chips.length) {
+    var cards = document.querySelectorAll('.album-card[data-rok]'), empty = document.querySelector('.alb-empty');
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var r = c.getAttribute('data-rok-f'), n = 0;
+        chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+        cards.forEach(function (a) { var ok = !r || a.getAttribute('data-rok') === r; a.hidden = !ok; if (ok) n++; });
+        if (empty) empty.hidden = n > 0;
+      });
+    });
+  }
+  var box = document.querySelector('[data-lb]');
+  if (!box) return;
+  var links = Array.prototype.slice.call(box.querySelectorAll('a'));
+  var ico = function (d) { return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  var lb = document.createElement('div');
+  lb.className = 'lb'; lb.hidden = true;
+  lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Prehliadač fotiek');
+  lb.innerHTML = '<img alt=""><p class="lb-c" aria-live="polite"></p>' +
+    '<button type="button" class="lb-p" aria-label="Predchádzajúca fotka">' + ico('M15 6l-6 6 6 6') + '</button>' +
+    '<button type="button" class="lb-n" aria-label="Ďalšia fotka">' + ico('M9 6l6 6-6 6') + '</button>' +
+    '<button type="button" class="lb-x" aria-label="Zavrieť">' + ico('M6 6l12 12M18 6L6 18') + '</button>';
+  document.body.appendChild(lb);
+  var img = lb.querySelector('img'), cap = lb.querySelector('.lb-c'), i = 0, last = null;
+  function show(k) {
+    i = (k + links.length) % links.length;
+    img.src = links[i].href; img.alt = links[i].querySelector('img').alt;
+    cap.textContent = (i + 1) + ' / ' + links.length;
+    [i + 1, i - 1].forEach(function (j) { var a = links[(j + links.length) % links.length]; if (a) { var p = new Image(); p.src = a.href; } });
+  }
+  function open(k) { last = document.activeElement; lb.hidden = false; document.body.style.overflow = 'hidden'; show(k); lb.querySelector('.lb-x').focus(); }
+  function close() { lb.hidden = true; img.src = ''; document.body.style.overflow = ''; if (last) last.focus(); }
+  links.forEach(function (a, k) { a.addEventListener('click', function (e) { e.preventDefault(); open(k); }); });
+  lb.querySelector('.lb-p').addEventListener('click', function () { show(i - 1); });
+  lb.querySelector('.lb-n').addEventListener('click', function () { show(i + 1); });
+  lb.querySelector('.lb-x').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
+  });
+  var x0 = null;
+  lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+  });
+})();

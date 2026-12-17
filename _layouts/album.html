@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{% assign vid = page.video | split: "v=" | last | split: "youtu.be/" | last | split: "embed/" | last | split: "?" | first | split: "&" | first %}
+<div class="wrap page">
+  <p class="crumbs"><a href="{{ '/' | relative_url }}">Úvod</a> / <a href="{{ '/zivot-v-obci/' | relative_url }}">Život v obci</a> / <a href="{{ '/fotogaleria/' | relative_url }}">Fotogaléria</a></p>
+  <div class="h-row"><h1>{{ page.title }}</h1>{% include cms.html kolekcia="galeria" upravit=page.path text="Upraviť album" %}</div>
+  <p class="meta">{{ page.datum | date: "%-d. %-m. %Y" }}{% if page.fotky %} · {{ page.fotky | size }} fotiek{% endif %}{% if page.autor %} · Foto: {{ page.autor }}{% endif %}</p>
+  {% if page.content != "" %}<div class="prose narrow-p">{{ content }}</div>{% endif %}
+  {% if vid and vid != "" %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ vid }}?rel=0" title="{{ page.title }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>{% endif %}
+  {% if page.fotky %}<div class="photos" data-lb>{% for f in page.fotky %}<a href="{% include foto-url.html u=f %}" data-i="{{ forloop.index0 }}"><img loading="lazy" decoding="async" src="{% include foto-url.html u=f nahlad=true %}" alt="{{ page.title }} – fotka {{ forloop.index }}"></a>{% endfor %}</div>{% endif %}
+  {% assign ostatne = site.galeria | sort: "datum" | reverse | where_exp: "a", "a.url != page.url" %}
+  <h2 style="margin-top:48px">Ďalšie albumy</h2>
+  {% assign dalsie = ostatne | slice: 0, 4 %}{% include albumy.html albumy=dalsie %}
+  <p><a href="{{ '/fotogaleria/' | relative_url }}">← Celá fotogaléria</a></p>
+</div>

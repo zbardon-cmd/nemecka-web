@@ -1,7 +1,7 @@
 ---
 title: Miestne organizácie
-sekcia: Obec
-poradie: 8
+sekcia: Život v obci
+poradie: 7
 perex: Spolky, kluby, farnosť a škola.
 ---
 - **Spojená škola Nemecká (ZŠ a MŠ)** – [zsnemecka.edupage.org](https://zsnemecka.edupage.org/)

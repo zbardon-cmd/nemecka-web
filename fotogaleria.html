@@ -1,0 +1,18 @@
+---
+layout: default
+title: Fotogaléria
+permalink: /fotogaleria/
+perex: Fotky a videá z podujatí v obci – Dni obce, MDD, koncerty, športové turnaje.
+---
+{% assign albumy = site.galeria | sort: "datum" | reverse %}
+<div class="wrap page">
+  <p class="crumbs"><a href="{{ '/' | relative_url }}">Úvod</a> / <a href="{{ '/zivot-v-obci/' | relative_url }}">Život v obci</a></p>
+  <div class="h-row"><h1>Fotogaléria</h1>{% include cms.html pridat="galeria" text="Nový album" %}{% include cms.html zoznam="galeria" text="Všetky albumy" %}</div>
+  <p class="lead-d">{{ page.perex }}</p>
+  <div class="filters" role="group" aria-label="Filtrovať podľa roku">
+    <button type="button" class="chip" aria-pressed="true" data-rok-f="">Všetky</button>
+    {% assign rr = "" %}{% for a in albumy %}{% assign r = a.datum | date: "%Y" %}{% unless rr contains r %}{% assign rr = rr | append: r | append: "," %}<button type="button" class="chip" aria-pressed="false" data-rok-f="{{ r }}">{{ r }}</button>{% endunless %}{% endfor %}
+  </div>
+  {% include albumy.html albumy=albumy %}
+  <p class="muted alb-empty" hidden>V tomto roku nie sú žiadne albumy.</p>
+</div>

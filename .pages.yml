@@ -58,7 +58,7 @@ content:
       - { name: body, label: Krátky popis (nepovinné), type: rich-text }
 
   - name: stranky
-    label: Stránky (Obec, Samospráva, Ako vybaviť)
+    label: Stránky (Obec, Samospráva, Ako vybaviť, Život v obci)
     type: collection
     path: _stranky
     filename: "{primary}.md"
@@ -72,7 +72,7 @@ content:
         type: select
         required: true
         options:
-          values: [Obec, Samospráva, Ako vybaviť]
+          values: [Obec, Samospráva, Ako vybaviť, Život v obci]
       - { name: poradie, label: Poradie v sekcii, type: number }
       - { name: perex, label: Krátky popis, type: text }
       - name: vlozit
@@ -100,6 +100,23 @@ content:
           - { name: nazov, label: Názov tlačiva, type: string }
           - { name: subor, label: Súbor, type: file }
       - { name: body, label: Text, type: rich-text }
+
+  - name: galeria
+    label: Fotogaléria
+    type: collection
+    path: _galeria
+    filename: "{primary}.md"
+    view:
+      fields: [title, datum]
+      default: { sort: datum, order: desc }
+    fields:
+      - { name: title, label: Názov albumu, type: string, required: true }
+      - { name: datum, label: Dátum podujatia, type: date, required: true }
+      - { name: autor, label: Autor fotiek, type: string }
+      - { name: obal, label: Titulná fotka albumu, type: image }
+      - { name: fotky, label: Fotky (môžete vybrať viac naraz), type: image, list: true }
+      - { name: video, label: "Video z YouTube (kód alebo celý odkaz)", type: string }
+      - { name: body, label: Popis, type: rich-text }
 
   - name: dokumenty
     label: Dokumenty (VZN, uznesenia, zápisnice…)
@@ -178,7 +195,7 @@ content:
         label: Rozbaľovacia sekcia so stránkami (nepovinné)
         type: select
         options:
-          values: [Obec, Samospráva, Ako vybaviť]
+          values: [Obec, Samospráva, Ako vybaviť, Život v obci]
 
   - name: obec
     label: Kontakty, úradné hodiny a oznam
