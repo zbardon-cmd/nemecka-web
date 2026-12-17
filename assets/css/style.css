@@ -411,3 +411,7 @@ a.hx-row:hover{background:#fff}
 .news-feat .kat-foto{display:block;position:absolute;top:14px;left:16px;z-index:1;color:#fff;font:700 .75rem/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.35)}
 .news-feat .kat-txt{display:none}.kat-sep{font-style:normal}
 .news-feat .kat-foto{font:800 1rem/1 Inter,sans-serif;letter-spacing:.1em;top:16px;left:18px;text-shadow:0 1px 4px rgba(0,0,0,.75),0 0 16px rgba(0,0,0,.45)}.news-feat .nrow:first-child .kat-foto{font-size:1.125rem}
+/* Google mapa bez bielej karty vľavo hore a prepínača vrstiev vľavo dole (orezanie, logo a podmienky Google ostávajú) */
+.mapa-wrap{position:relative;overflow:hidden;height:380px;margin-top:8px}
+.mapa-wrap .mapa{position:absolute;top:-130px;left:-64px;width:calc(100% + 64px);height:calc(100% + 130px);margin:0}
+@media (max-width:600px){.mapa-wrap{height:320px}}
