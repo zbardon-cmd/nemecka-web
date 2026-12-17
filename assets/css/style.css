@@ -405,3 +405,8 @@ a.hx-row:hover{background:#fff}
 .news-feat .nrow>span:last-child{padding:0 18px;margin-top:-28px;position:relative}
 .news-feat .nrow:has(.thumb.ph)>span:last-child{margin-top:14px}
 }
+/* kategória bielym písmom na fotke (karty aktualít) */
+.kat-foto{display:none}
+.news-feat .nrow{position:relative}
+.news-feat .kat-foto{display:block;position:absolute;top:14px;left:16px;z-index:1;color:#fff;font:700 .75rem/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.35)}
+.news-feat .kat-txt{display:none}.kat-sep{font-style:normal}
