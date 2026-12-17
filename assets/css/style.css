@@ -367,3 +367,4 @@ a.hx-row:hover{background:#fff}
 .news-feat .nrow:first-child img.thumb{object-fit:cover;min-height:220px}
 }
 .quick a{border-width:1px}
+.foot-in{padding-top:72px;padding-bottom:72px;gap:40px}.foot-in>div,.foot-nav{gap:10px}@media (max-width:600px){.foot-in{padding-top:48px;padding-bottom:96px}}
