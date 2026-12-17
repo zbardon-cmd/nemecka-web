@@ -368,3 +368,17 @@ a.hx-row:hover{background:#fff}
 }
 .quick a{border-width:1px}
 .foot-in{padding-top:72px;padding-bottom:72px;gap:40px}.foot-in>div,.foot-nav{gap:10px}@media (max-width:600px){.foot-in{padding-top:48px;padding-bottom:96px}}
+.hx h1{font-size:clamp(2.6rem,5vw,4.6rem);margin-bottom:.12em}
+.hx-sub{font:600 clamp(1.05rem,1.6vw,1.35rem)/1.35 "Space Grotesk",sans-serif;color:#FFE08A;margin:0 0 14px;text-shadow:0 1px 8px rgba(0,20,40,.6)}
+.hx .lead{font-size:1.125rem}
+/* striedanie fotiek v banneri (PC) */
+.hx-slides{display:none}
+@media (min-width:981px){
+.hx-slides{display:block;position:absolute;inset:0}
+.hx-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;opacity:0;animation:hxfade 21s infinite;animation-delay:calc(var(--i) * 7s)}
+.hx-slides img:first-child{opacity:1}
+.hx-img{display:none}
+}
+@keyframes hxfade{0%{opacity:0}5%{opacity:1}33%{opacity:1}38%{opacity:0}100%{opacity:0}}
+@media (min-width:981px) and (prefers-reduced-motion:reduce){.hx-slides img{animation:none;opacity:0}.hx-slides img:first-child{opacity:1}}
+@media (min-width:1700px){.hx-in{padding-top:36px;padding-bottom:96px}}

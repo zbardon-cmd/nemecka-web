@@ -3,11 +3,13 @@ layout: default
 ---
 <section class="hx">
   <img class="hx-img" src="{{ '/uploads/obec/nemecka-slnecna-panorama.jpg' | relative_url }}" alt="Letecký pohľad na Nemeckú a údolie Hrona" decoding="async" fetchpriority="high">
+  <div class="hx-slides" aria-hidden="true">{% for f in site.data.obec.banner_fotky %}<img src="{{ f | relative_url }}" alt="" decoding="async"{% unless forloop.first %} loading="lazy"{% endunless %} style="--i:{{ forloop.index0 }}">{% endfor %}</div>
   <div class="wrap hx-in">
     <div class="hx-l">
-      <p class="kicker">Horehronie · Nemecká, Dubová, Zámostie</p>
-      <h1>Obec pod Hradiskom<br>na brehu Hrona</h1>
-      <p class="lead">Úrad, aktuality a služby pre Nemeckú, Dubovú a Zámostie na jednom mieste.</p>
+      <p class="kicker">Horehronie · okres Brezno</p>
+      <h1>Obec Nemecká</h1>
+      <p class="hx-sub">pod Hradiskom na brehu Hrona · miestne časti Dubová a Zámostie</p>
+      <p class="lead">Úrad, aktuality a služby na jednom mieste.</p>
       <div class="hx-cta"><button type="button" class="hx-search" data-search-open><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Čo potrebujete vybaviť? <kbd>Ctrl K</kbd></button></div>
     </div>
     {% assign evs = site.podujatia | sort: "datum" %}

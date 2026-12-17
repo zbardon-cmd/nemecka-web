@@ -194,6 +194,7 @@ content:
       - { name: iban, label: IBAN, type: string }
       - { name: erb, label: Erb (obrázok v hlavičke), type: image }
       - { name: hero_foto, label: Hlavná fotka na úvodnej stránke (široká, na šírku), type: image }
+      - { name: banner_fotky, label: "Fotky striedajúce sa v banneri na počítači (ideálne 1920 × 480 px)", type: image, list: true }
       - name: uradne_hodiny
         label: Úradné hodiny
         type: object

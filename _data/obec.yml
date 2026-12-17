@@ -14,3 +14,8 @@ iban: SK10 0900 0000 0050 2756 3367
 ico: "00313645"
 odpad_upozornenie: "Počas vianočných sviatkov sa termíny zvozu môžu posunúť. Zmeny zverejníme v aktualitách a na tejto stránke."
 hero_foto: /uploads/obec/nemecka-banner-leto.jpg
+# Fotky, ktoré sa striedajú v hlavnom banneri na počítači (ideálne 1920 × 480 px a viac)
+banner_fotky:
+  - /uploads/obec/banner-1.jpg
+  - /uploads/obec/banner-2.jpg
+  - /uploads/obec/banner-3.jpg
