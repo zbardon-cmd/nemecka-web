@@ -3,6 +3,9 @@ title: Starosta obce
 sekcia: Samospráva
 poradie: 1
 perex: Branislav Čižmárik, starosta od roku 2014.
+miesta:
+  - nazov: "Obecný úrad Nemecká"
+    adresa: "Hronská 37, 976 97 Nemecká"
 ---
 **Branislav Čižmárik** je starostom obce od roku 2014, v súčasnosti tretie volebné obdobie.
 

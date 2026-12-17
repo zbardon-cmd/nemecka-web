@@ -4,6 +4,9 @@ sekcia: Život v obci
 poradie: 4
 perex: Ambulancie v zdravotnom stredisku a ordinačné hodiny.
 klucove_slova: "doktor, lekár, zubár, pediater, ambulancia, ordinačné hodiny"
+miesta:
+  - nazov: "Zdravotné stredisko Nemecká"
+    adresa: "Andreja Sládkoviča 81/7, 976 97 Nemecká"
 ---
 Zdravotné stredisko: **Andreja Sládkoviča 81/7, Nemecká**
 

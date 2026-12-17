@@ -7,6 +7,9 @@ klucove_slova: "veterinár, zviera, pes, mačka, očkovanie, MVDr. Citarová"
 kontakt_osoba: MVDr. Alexandra Citarová
 kontakt_telefon: 0904 978 564
 kde: Dom služieb Dubová, Janka Kráľa 35
+miesta:
+  - nazov: "Veterinárna ošetrovňa – Dom služieb Dubová"
+    adresa: "Janka Kráľa 35, 976 97 Nemecká"
 ---
 | Deň | Ordinuje |
 |---|---|

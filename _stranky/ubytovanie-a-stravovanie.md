@@ -4,6 +4,15 @@ sekcia: Život v obci
 poradie: 3
 perex: Penzióny, reštaurácie a splav Hrona.
 klucove_slova: "ubytovanie, penzión, reštaurácia, motorest, koliba, oslava, svadba, splav, lode, Hradisko"
+miesta:
+  - nazov: "Motorest Nemecká"
+    adresa: "Hronská 2, 976 97 Nemecká"
+  - nazov: "Penzión Hradisko"
+    adresa: "Nemecká 28, 976 97 Nemecká"
+  - nazov: "UVZ STU – školiace stredisko"
+    adresa: "Pod Hrbkom 1, 976 97 Nemecká"
+  - nazov: "Koliba Rusticana"
+    adresa: "Zámostského 84, 976 97 Nemecká"
 ---
 ## Motorest Nemecká
 Motorest, reštaurácia, bar · Hronská 2 · [motorestnemecka.sk](http://www.motorestnemecka.sk/)

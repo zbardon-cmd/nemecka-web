@@ -99,6 +99,14 @@ content:
         fields:
           - { name: nazov, label: Názov tlačiva, type: string }
           - { name: subor, label: Súbor, type: file }
+      - name: miesta
+        label: Mapky – kde sa to nachádza
+        type: object
+        list: true
+        fields:
+          - { name: nazov, label: Názov (napr. Pošta Nemecká), type: string }
+          - { name: adresa, label: Adresa, type: string }
+          - { name: gps, label: "GPS súradnice (nepovinné, napr. 48.8155,19.4267)", type: string }
       - { name: body, label: Text, type: rich-text }
 
   - name: galeria

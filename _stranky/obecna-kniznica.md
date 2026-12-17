@@ -4,6 +4,9 @@ sekcia: Obec
 poradie: 6
 perex: Každý utorok 16:00–18:00 v Dome služieb v Dubovej.
 klucove_slova: "knihy, výpožička, čitateľ"
+miesta:
+  - nazov: "Obecná knižnica – Dom služieb Dubová"
+    adresa: "Janka Kráľa 35, 976 97 Nemecká"
 ---
 - **Adresa:** Janka Kráľa 35, Dubová, 1. poschodie (Dom služieb)
 - **Výpožičný čas:** utorok 16:00–18:00

@@ -4,6 +4,18 @@ sekcia: Život v obci
 poradie: 2
 perex: Potraviny v Nemeckej, Dubovej a Zámostí s otváracími hodinami.
 klucove_slova: "potraviny, obchod, Jednota, COOP, Terno, otváracie hodiny, nákup"
+miesta:
+  - nazov: "COOP Jednota Nemecká"
+    adresa: "Sama Chalupku, 976 97 Nemecká"
+  - nazov: "Univerzál – O. Koríneková"
+    adresa: "Hronská 34, 976 97 Nemecká"
+  - nazov: "Môj obchod – Kiosk Dubová"
+    adresa: "Janka Kráľa 35, 976 97 Nemecká"
+    gps: "48.815509,19.426749"
+  - nazov: "TERNO potraviny Dubová"
+    adresa: "Štvrť Kapitána Nálepku 752/1, 976 97 Nemecká"
+  - nazov: "Potraviny Zámostie"
+    adresa: "Zámostského 918/68, 976 97 Nemecká"
 ---
 ## COOP Jednota Brezno – prevádzka Nemecká
 Potraviny, rozličný tovar, mäso a údeniny · Ul. Sama Chalupku · tel. [048/618 21 70](tel:0486182170)

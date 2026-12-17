@@ -451,3 +451,17 @@ a.hx-row:hover{background:#fff}
 /* kategória na fotke aktuality – 2× väčšia */
 .news-feat .kat-foto{font-size:2rem;letter-spacing:.06em;top:20px;left:22px}.news-feat .nrow:first-child .kat-foto{font-size:2.25rem}
 @media (max-width:600px){.news-feat .kat-foto,.news-feat .nrow:first-child .kat-foto{font-size:1.75rem;top:16px;left:18px}}
+/* Mapky inštitúcií + Navigovať */
+.miesta{margin:40px 0 8px}
+.miesta-g{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.miesta-g.jedno{grid-template-columns:1fr}
+.miesto-m{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.miesto-map{position:relative;height:280px;overflow:hidden;background:var(--soft)}
+.jedno .miesto-map{height:340px}
+.miesto-map iframe{position:absolute;top:-110px;left:0;width:100%;height:calc(100% + 110px);border:0}
+.miesto-i{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:14px 16px}
+.miesto-i strong{font-family:"Space Grotesk",sans-serif;font-size:1.0625rem;flex-basis:100%}
+.miesto-i span{color:var(--mut);font-size:.9375rem;margin-right:auto}
+.btn-nav{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:10px 18px;min-height:44px}
+.btn-nav:hover{background:var(--gd);color:#fff}
+@media (max-width:760px){.miesta-g{grid-template-columns:1fr}}

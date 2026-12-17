@@ -25,6 +25,7 @@ layout: default
       <h2>Tlačivá</h2>
       <ul class="files">{% for t in page.tlaciva %}<li>{% if t.subor and t.subor != "" %}<a href="{{ t.subor | relative_url }}">{{ t.nazov }}</a>{% else %}{{ t.nazov }} <span class="muted">(na úrade, súbor bude doplnený)</span>{% endif %}</li>{% endfor %}</ul>
       {% endif %}
+      {% include miesta.html miesta=page.miesta %}
       {% if page.vlozit == "urad" %}{% include ludia.html ludia=site.data.urad %}{% include cms.html subor="urad" text="Upraviť zamestnancov" %}{% endif %}
       {% if page.vlozit == "poslanci" %}<h2>Poslanci</h2>{% include ludia.html ludia=site.data.poslanci %}{% include cms.html subor="poslanci" text="Upraviť poslancov" %}{% endif %}
     </article>

@@ -7,6 +7,9 @@ klucove_slova: "dôchodcovia, seniori, JDS, jednota dôchodcov, posedenie, výle
 kontakt_osoba: Ján Sojak, predseda
 kontakt_email: jds.nemecka@centrum.sk
 kde: Janka Kráľa 532/32, Dubová
+miesta:
+  - nazov: "ZO JDS Nemecká"
+    adresa: "Janka Kráľa 532/32, 976 97 Nemecká"
 ---
 Základná organizácia Jednoty dôchodcov Slovenska v Nemeckej vznikla v roku **1995**. Prvým predsedom bol Pavol Kohút a organizácia postupne združovala vyše 200 členov. Spolu s obcou zriadila klubovňu v budove pošty. Najväčšou udalosťou bol v roku 2012 **XII. okresný turistický zraz seniorov** s asi 300 účastníkmi.
 
