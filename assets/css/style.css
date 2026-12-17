@@ -253,8 +253,8 @@ tr.cast-hit td:first-child{box-shadow:inset 4px 0 0 var(--amb)}
 .search-box input::-webkit-search-cancel-button{display:none}
 body{overflow-x:clip}
 /* Slnečný banner */
-.hero.has-photo .hero-img{object-position:center 40%}
+.hero.has-photo .hero-img{object-position:center 60%}
 .hero.has-photo::after{background:linear-gradient(90deg,rgba(10,40,70,.45) 0%,rgba(10,40,70,.18) 40%,rgba(10,40,70,0) 65%)}
 .hero.has-photo h1,.hero.has-photo .lead{text-shadow:0 2px 14px rgba(0,20,40,.55),0 1px 3px rgba(0,20,40,.5)}
 .hero.has-photo .kicker{color:#FFE08A;text-shadow:0 1px 6px rgba(0,20,40,.6)}
-@media (max-width:760px){.hero.has-photo .hero-img{object-position:42% 30%}.hero.has-photo::after{background:linear-gradient(180deg,rgba(10,40,70,.42) 0%,rgba(10,40,70,.2) 50%,rgba(10,40,70,0) 80%)}}
+@media (max-width:760px){.hero.has-photo .hero-img{object-position:62% 50%}.hero.has-photo::after{background:linear-gradient(180deg,rgba(10,40,70,.42) 0%,rgba(10,40,70,.2) 50%,rgba(10,40,70,0) 80%)}}
