@@ -38,7 +38,7 @@
       <span><strong>Obec Nemecká</strong><small>Horehronie · okres Brezno</small></span>
     </a>
     <nav class="nav" aria-label="Hlavné menu">
-      {% for m in site.data.menu %}<a href="{{ m.url | relative_url }}"{% if m.tip %} title="{{ m.tip }}"{% endif %}{% if page.url == m.url or page.sekcia == m.sekcia and m.sekcia %} aria-current="page"{% endif %}>{{ m.nazov }}</a>{% endfor %}
+      {% for m in site.data.menu %}<a href="{{ m.url | relative_url }}"{% if m.tip %} title="{{ m.tip }}"{% endif %}{% if page.url == m.url or page.sekcia == m.sekcia and m.sekcia or page.collection == 'galeria' and m.url == '/fotogaleria/' %} aria-current="page"{% endif %}>{{ m.nazov }}</a>{% endfor %}
     </nav>
     <button type="button" class="searchbtn" data-search-open aria-label="Hľadať na webe (Ctrl+K)">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Hľadať</span><kbd>Ctrl K</kbd>
