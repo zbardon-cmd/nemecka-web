@@ -4,6 +4,7 @@ layout: default
 <article class="wrap page narrow">
   <p class="crumbs"><a href="{{ '/' | relative_url }}">Úvod</a> / <a href="{{ '/uradna-tabula/' | relative_url }}">Úradná tabuľa</a></p>
   <h1>{{ page.title }}</h1>
+  <p class="cms-row">{% include cms.html kolekcia="tabula" upravit=page.path text="Upraviť oznam" %}</p>
   <div class="card docmeta" data-od="{{ page.vyvesene | date: '%Y-%m-%d' }}" data-do="{% if page.zvesenie %}{{ page.zvesenie | date: '%Y-%m-%d' }}{% endif %}">
     <dl>
       <dt>Stav</dt><dd><span class="badge" data-status>Vyvesené</span></dd>

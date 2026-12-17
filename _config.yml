@@ -5,6 +5,8 @@ baseurl: "/nemecka-web"
 url: "https://zbardon-cmd.github.io"
 timezone: Europe/Bratislava
 future: true
+# Adresa editora (Pages CMS) – tlačidlá „Upraviť“ na webe vedú sem
+cms: "https://app.pagescms.org/github/zbardon-cmd/nemecka-web/main"
 permalink: /aktuality/:year/:month/:title/
 collections:
   podujatia:
@@ -14,10 +16,16 @@ collections:
     permalink: /uradna-tabula/:name/
   dokumenty:
     output: false
+  kategorie:
+    output: false
+  typy_dokumentov:
+    output: false
   stranky:
     output: true
     permalink: /:slug/
 defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
   - scope: { path: "", type: stranky }
     values: { layout: stranka }
   - scope: { path: "", type: tabula }

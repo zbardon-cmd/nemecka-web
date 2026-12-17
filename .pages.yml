@@ -15,10 +15,13 @@ content:
       - { name: title, label: Nadpis, type: string, required: true }
       - { name: date, label: Dátum, type: date, required: true }
       - name: kategoria
-        label: Kategória
-        type: select
+        label: Kategória (nové pridáte v „Kategórie aktualít“)
+        type: reference
         options:
-          values: [Obec, Oznam, Knižnica, Kultúra, Doprava, Polícia, Farnosť, Škola]
+          collection: kategorie
+          value: "{fields.title}"
+          label: "{fields.title}"
+          search: title
       - { name: perex, label: Krátky popis (zobrazí sa v zozname), type: text }
       - { name: obrazok, label: Obrázok, type: image }
       - { name: priloha, label: Príloha (PDF), type: file }
@@ -109,11 +112,14 @@ content:
     fields:
       - { name: title, label: Názov, type: string, required: true }
       - name: typ
-        label: Typ
-        type: select
+        label: Typ (nové pridáte v „Typy dokumentov“)
+        type: reference
         required: true
         options:
-          values: [VZN, Uznesenie, Zápisnica, Rozpočet, Záverečný účet, Územný plán, Výročná správa, Cenník, Tlačivo, Zmluva, Iné]
+          collection: typy_dokumentov
+          value: "{fields.title}"
+          label: "{fields.title}"
+          search: title
       - { name: datum, label: Dátum, type: date, required: true }
       - { name: subor, label: Súbor (PDF), type: file }
 
@@ -133,6 +139,46 @@ content:
       - { name: obrazok, label: Obrázok, type: image }
       - { name: obrazok_alt, label: Popis obrázka (pre nevidiacich), type: string }
       - { name: body, label: Popis, type: rich-text }
+
+  - name: kategorie
+    label: Kategórie aktualít
+    type: collection
+    path: _kategorie
+    filename: "{primary}.md"
+    view:
+      fields: [title, poradie]
+      default: { sort: poradie, order: asc }
+    fields:
+      - { name: title, label: Názov kategórie, type: string, required: true }
+      - { name: farba, label: "Farba štítku (napr. #1E4D3A, nepovinné)", type: string }
+      - { name: poradie, label: Poradie vo filtri, type: number }
+
+  - name: typy_dokumentov
+    label: Typy dokumentov
+    type: collection
+    path: _typy_dokumentov
+    filename: "{primary}.md"
+    view:
+      fields: [title, poradie]
+      default: { sort: poradie, order: asc }
+    fields:
+      - { name: title, label: Názov typu, type: string, required: true }
+      - { name: poradie, label: Poradie vo filtri, type: number }
+
+  - name: menu
+    label: Hlavné menu
+    type: file
+    path: _data/menu.yml
+    list: true
+    fields:
+      - { name: nazov, label: Text v menu, type: string, required: true }
+      - { name: url, label: "Adresa (napr. /aktuality/ alebo celý odkaz)", type: string, required: true }
+      - { name: tip, label: Popis pri prejdení myšou (nepovinné), type: string }
+      - name: sekcia
+        label: Rozbaľovacia sekcia so stránkami (nepovinné)
+        type: select
+        options:
+          values: [Obec, Samospráva, Ako vybaviť]
 
   - name: obec
     label: Kontakty, úradné hodiny a oznam

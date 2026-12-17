@@ -4,6 +4,7 @@ layout: default
 <article class="wrap page narrow">
   <p class="meta"><span class="tag">{{ page.kategoria }}</span> {{ page.date | date: "%-d. %-m. %Y" }}</p>
   <h1>{{ page.title }}</h1>
+  <p class="cms-row">{% include cms.html kolekcia="aktuality" upravit=page.path text="Upraviť článok" %}{% include cms.html pridat="aktuality" text="Nová aktualita" %}</p>
   {% if page.obrazok %}<img data-fallback decoding="async" class="cover" src="{{ page.obrazok | relative_url }}" alt="">{% endif %}
   <div class="prose">{{ content }}</div>
   {% if page.priloha %}<p><a class="btn" href="{{ page.priloha | relative_url }}">Stiahnuť prílohu</a></p>{% endif %}

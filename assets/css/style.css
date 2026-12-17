@@ -131,7 +131,7 @@ body.no-scroll{overflow:hidden}
 .nrow{align-items:flex-start}
 .thumb{flex:0 0 96px;width:96px;height:72px;border-radius:10px;object-fit:cover}
 .thumb.ph{display:flex;align-items:center;justify-content:center;font-family:"Space Grotesk",sans-serif;font-size:1.875rem;font-weight:700;color:#fff;background:#2F6A4E}
-.k-policia{background:#1E3A5F!important}.k-doprava{background:#8A5A00!important}.k-farnost{background:#7A2E4A!important}.k-kniznica{background:#4E5BA6!important}.k-kultura{background:#B4472F!important}.k-skola{background:#2F6A4E!important}
+.thumb.ph.k-policia{background:#1E3A5F}.thumb.ph.k-doprava{background:#8A5A00}.thumb.ph.k-farnost{background:#7A2E4A}.thumb.ph.k-kniznica{background:#4E5BA6}.thumb.ph.k-kultura{background:#B4472F}.thumb.ph.k-skola{background:#2F6A4E}
 .meta-s{font-size:0.8125rem;color:var(--mut)}.meta-s b{color:var(--g);text-transform:uppercase;letter-spacing:.04em;font-size:0.75rem}
 .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .place{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/3;color:#fff;text-decoration:none;background:#1E4D3A}
@@ -259,3 +259,25 @@ body{overflow-x:clip}
 .hero.has-photo .kicker{color:#FFE08A;text-shadow:0 1px 6px rgba(0,20,40,.6)}
 @media (max-width:760px){.hero.has-photo .hero-img{object-position:62% 50%}.hero.has-photo::after{background:linear-gradient(180deg,rgba(10,40,70,.42) 0%,rgba(10,40,70,.2) 50%,rgba(10,40,70,0) 80%)}}
 .place-k{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FFE08A}
+/* ---------- Režim úprav (pracovníci úradu) ---------- */
+.cms-btn,.cms-bar{display:none}
+html.cms-on .cms-btn{display:inline-flex;align-items:center;gap:6px;font:600 .8125rem/1 Inter,sans-serif;color:#7A3B00;background:#FFF4D6;border:1.5px dashed #C98A00;border-radius:8px;padding:7px 10px;text-decoration:none;vertical-align:middle;white-space:nowrap;margin:2px 6px 2px 0}
+html.cms-on .cms-btn:hover,html.cms-on .cms-btn:focus-visible{background:#FCE8B2;border-style:solid;color:#5A2B00}
+html.cms-on .cms-bar{display:block;background:#FFF8E6;border-bottom:2px solid #C98A00;font-size:.875rem}
+.cms-bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0}
+.cms-bar-in>strong{color:#7A3B00}
+.cms-bar-add{display:flex;flex-wrap:wrap}
+.cms-bar-end{margin-left:auto;display:flex;align-items:center;gap:6px}
+.cms-more{position:relative}
+.cms-more summary{cursor:pointer;font-weight:600;color:#7A3B00;padding:7px 4px}
+.cms-more[open]>div{position:absolute;z-index:30;top:100%;left:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:10px;display:grid;gap:4px;min-width:240px}
+.cms-off{font:inherit;font-size:.8125rem;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+.cms-row{margin:-4px 0 14px}
+.h-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.h-row>h1,.h-row>h2{margin-right:auto}
+.news-f{margin:0 0 16px}
+.badge.ok{background:#D7EBDD;color:#14532D}
+.cms-state{margin:0 0 12px}
+.steps li{margin-bottom:8px}
+.foot-admin{opacity:.75;font-size:.875rem}
+@media print{.cms-btn,.cms-bar{display:none!important}}

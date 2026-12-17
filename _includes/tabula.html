@@ -16,7 +16,7 @@
 <tr data-od="{{ d.vyvesene | date: '%Y-%m-%d' }}" data-do="{% if d.zvesenie %}{{ d.zvesenie | date: '%Y-%m-%d' }}{% endif %}"
   data-title="{{ d.title | escape }}" data-cislo="{{ d.cislo | escape }}" data-odbor="{{ d.odbor | escape }}" data-subor="{% if d.subor and d.subor != '' %}{{ d.subor | relative_url }}{% endif %}"
   data-od-t="{{ d.vyvesene | date: '%-d. %-m. %Y' }}" data-do-t="{% if d.zvesenie %}{{ d.zvesenie | date: '%-d. %-m. %Y' }}{% else %}do odvolania{% endif %}" data-casti="{{ d.casti | join: ',' }}">
-<td><a class="rowlink" href="{{ d.url | relative_url }}" data-doc-open>{{ d.title }}</a>{% if d.subor and d.subor != "" %} <span class="pdf">PDF</span>{% endif %}<template>{{ d.content }}</template></td>
+<td><a class="rowlink" href="{{ d.url | relative_url }}" data-doc-open>{{ d.title }}</a>{% if d.subor and d.subor != "" %} <span class="pdf">PDF</span>{% endif %} {% include cms.html kolekcia="tabula" upravit=d.path %}<template>{{ d.content }}</template></td>
 <td><span class="badge" data-status>Vyvesené</span></td>
 <td>{{ d.vyvesene | date: "%-d. %-m. %Y" }}</td><td>{% if d.zvesenie %}{{ d.zvesenie | date: "%-d. %-m. %Y" }}{% else %}do odvolania{% endif %}</td></tr>
 {% endfor %}

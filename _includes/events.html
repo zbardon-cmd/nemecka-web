@@ -6,7 +6,7 @@
     <span>{% if e.obrazok and e.obrazok != "" %}<img data-fallback class="ev-img" src="{{ e.obrazok | relative_url }}" alt="{{ e.obrazok_alt | default: e.title }}" loading="lazy" decoding="async">{% endif %}<span class="ttl"><strong>{{ e.title }}</strong> <span class="badge" data-evstatus hidden></span></span>
       <span class="muted">{% if e.cas %}{{ e.cas }} · {% endif %}{{ e.miesto }}</span>
       {% assign txt = e.content | strip_html | strip %}{% if txt != "" %}<span class="muted">{{ txt }}</span>{% endif %}
-      <button type="button" class="ics" data-ics>Pridať do kalendára</button>
+      <button type="button" class="ics" data-ics>Pridať do kalendára</button>{% include cms.html kolekcia="podujatia" upravit=e.path %}
     </span>
   </div>
 {% endfor %}

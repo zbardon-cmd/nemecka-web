@@ -7,14 +7,14 @@ permalink: /kontakt/
   <h1>Kontakt</h1>
   <div class="cols">
     <div class="main">
-      <h2 style="margin-top:0" id="dolezite">Dôležité čísla</h2>
+      <div class="h-row"><h2 style="margin-top:0" id="dolezite">Dôležité čísla</h2>{% include cms.html subor="dolezite" %}</div>
       {% for g in site.data.dolezite %}<h3 class="grp">{{ g.skupina }}</h3>
       <ul class="telgrid">{% for c in g.polozky %}<li><a class="telcard{% if g.skupina == 'Tiesňové linky' %} sos{% endif %}" href="tel:{{ c.tel | remove: ' ' | remove: '/' }}"><strong>{{ c.tel }}</strong><span>{{ c.nazov }}</span></a>{% if c.url %}<a class="more-s" href="{{ c.url | relative_url }}">Viac</a>{% endif %}</li>{% endfor %}</ul>{% endfor %}
-      <h2>Zamestnanci úradu</h2>
+      <div class="h-row"><h2>Zamestnanci úradu</h2>{% include cms.html subor="urad" %}</div>
       {% include ludia.html ludia=site.data.urad %}
     </div>
     <aside class="side" style="padding-top:0">
-      <section class="card"><h2>{{ site.data.obec.nazov }}</h2>
+      <section class="card"><h2>{{ site.data.obec.nazov }}</h2>{% include cms.html subor="obec" %}
       <p style="margin:0">{{ site.data.obec.adresa }}<br>Tel.: <a href="tel:{{ site.data.obec.telefon | remove: ' ' }}">{{ site.data.obec.telefon }}</a><br>Fax: {{ site.data.obec.fax }}<br><a href="mailto:{{ site.data.obec.email }}">{{ site.data.obec.email }}</a><br>IČO: {{ site.data.obec.ico }}<br>IBAN: {{ site.data.obec.iban }}</p></section>
       <section class="card"><h2>Úradné hodiny</h2>{% include hodiny.html %}</section>
     </aside>
