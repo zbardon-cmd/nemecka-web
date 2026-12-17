@@ -398,4 +398,99 @@
       io.observe(el);
     } else init();
   })();
+
+  /* ---------- Živé počasie v banneri (Open-Meteo, bez kľúča) ---------- */
+  (function () {
+    var hx = $('.hx'), box = $('[data-wx]');
+    if (!hx || !box) return;
+    var IC = {
+      slnko: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C98A00" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#FFC83D"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+      mesiac: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#7A8AA8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+      oblacno: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#9AA7B2"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18z"/></svg>',
+      hmla: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7D8A94" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M3 13h18M5 17h14"/></svg>',
+      dazd: '<svg width="20" height="20" viewBox="0 0 24 24"><path fill="#9AA7B2" d="M7 14a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 6.5 3.8 3.8 0 0 1 16.5 14z"/><path stroke="#2F7FD1" stroke-width="2" stroke-linecap="round" d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/></svg>',
+      sneh: '<svg width="20" height="20" viewBox="0 0 24 24"><path fill="#9AA7B2" d="M7 13a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 5.5 3.8 3.8 0 0 1 16.5 13z"/><g fill="#5B9BD5"><circle cx="8" cy="17" r="1.4"/><circle cx="12" cy="20" r="1.4"/><circle cx="16" cy="17" r="1.4"/></g></svg>',
+      burka: '<svg width="20" height="20" viewBox="0 0 24 24"><path fill="#7D8A94" d="M7 13a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 5.5 3.8 3.8 0 0 1 16.5 13z"/><path fill="#FFC83D" d="M12 13l-3 5h3l-1 4 4-6h-3l1-3z"/></svg>'
+    };
+    function druh(c, day) {
+      if (c === 0 || c === 1) return day ? ['slnko', c ? 'prevažne jasno' : 'jasno'] : ['mesiac', 'jasno'];
+      if (c === 2) return [day ? 'slnko' : 'oblacno', 'polooblačno'];
+      if (c === 3) return ['oblacno', 'zamračené'];
+      if (c === 45 || c === 48) return ['hmla', 'hmla'];
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ['sneh', c === 71 || c === 85 ? 'slabé sneženie' : 'sneženie'];
+      if (c >= 95) return ['burka', 'búrka'];
+      if (c === 56 || c === 57 || c === 66 || c === 67) return ['dazd', 'mrznúci dážď'];
+      if (c >= 51 && c <= 55) return ['dazd', 'mrholenie'];
+      if (c >= 61 && c <= 82) return ['dazd', c === 61 || c === 80 ? 'slabý dážď' : 'dážď'];
+      return ['oblacno', ''];
+    }
+    function show(t, c, day) {
+      var d = druh(c, day), k = d[0];
+      $('[data-wx-icon]').innerHTML = IC[k];
+      $('[data-wx-t]').textContent = Math.round(t).toLocaleString('sk-SK').replace('-', '−') + ' °C';
+      $('[data-wx-d]').textContent = d[1];
+      box.title = 'Aktuálne počasie v Nemeckej (Open-Meteo)';
+      box.hidden = false;
+      var fx = k === 'sneh' ? 'sneh' : (k === 'dazd' || k === 'burka') ? 'dazd' : k === 'hmla' ? 'hmla' : (k === 'slnko' && day) ? 'slnko' : '';
+      hx.dataset.wx = fx;
+      if (fx === 'sneh' || fx === 'dazd') particles(fx, c);
+    }
+    function particles(kind, c) {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var cv = $('.hx-fx', hx); if (!cv || !cv.getContext) return;
+      var ctx = cv.getContext('2d'), W, H, P = [], run = true, vis = true;
+      var heavy = kind === 'sneh' ? (c === 75 || c === 86) : (c === 65 || c === 82 || c >= 95);
+      var mobile = innerWidth < 760, n = (kind === 'sneh' ? 70 : 90) * (mobile ? .45 : 1) * (heavy ? 1.6 : 1);
+      function size() { var r = Math.min(devicePixelRatio || 1, 2); W = hx.clientWidth; H = hx.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+      function mk(y) { return kind === 'sneh'
+        ? { x: Math.random() * W, y: y == null ? Math.random() * H : y, r: 1.4 + Math.random() * 3, v: .35 + Math.random() * .9, s: Math.random() * 6.28, a: .55 + Math.random() * .4 }
+        : { x: Math.random() * W, y: y == null ? Math.random() * H : y, l: 10 + Math.random() * 14, v: 7 + Math.random() * 6, a: .18 + Math.random() * .25 }; }
+      size(); for (var i = 0; i < n; i++) P.push(mk());
+      addEventListener('resize', size);
+      document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run && vis) loop(); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis && run) loop(); }).observe(hx);
+      var going = false;
+      function loop() { if (going) return; going = true; requestAnimationFrame(step); }
+      function step() {
+        if (!run || !vis) { going = false; return; }
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < P.length; i++) { var p = P[i];
+          if (kind === 'sneh') { p.s += .012; p.y += p.v; p.x += Math.sin(p.s) * .45 + .15;
+            ctx.globalAlpha = p.a; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+          else { p.y += p.v; p.x -= p.v * .18;
+            ctx.globalAlpha = p.a; ctx.strokeStyle = '#DCE9F5'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.l * .18, p.y - p.l); ctx.stroke(); }
+          if (p.y > H + 10 || p.x > W + 10 || p.x < -10) P[i] = mk(-10);
+        }
+        ctx.globalAlpha = 1; requestAnimationFrame(step);
+      }
+      loop();
+    }
+    var test = (location.search.match(/[?&]pocasie=(\w+)/) || [])[1];
+    if (test) { var T = { sneh: [-3, 73, 1], dazd: [6, 63, 1], slnko: [12, 0, 1], hmla: [1, 45, 1], burka: [18, 95, 1] }[test]; if (T) return show(T[0], T[1], T[2]); }
+    try { var c0 = JSON.parse(sessionStorage.getItem('wx') || 'null'); if (c0 && Date.now() - c0.ts < 15 * 60 * 1000) return show(c0.t, c0.c, c0.d); } catch (e) {}
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=48.81&longitude=19.42&current=temperature_2m,weather_code,is_day&timezone=Europe%2FBratislava')
+      .then(function (r) { return r.json(); })
+      .then(function (j) { var cu = j.current; if (!cu) return;
+        try { sessionStorage.setItem('wx', JSON.stringify({ ts: Date.now(), t: cu.temperature_2m, c: cu.weather_code, d: cu.is_day })); } catch (e) {}
+        show(cu.temperature_2m, cu.weather_code, cu.is_day); })
+      .catch(function () {});
+  })();
+
+  /* ---------- Striedanie fotiek v banneri ---------- */
+  (function () {
+    var all = $$('.hx-slides img'), zima = all.filter(function (i) { return i.hasAttribute('data-zima'); });
+    var mes = new Date().getMonth(), jeZima = mes === 11 || mes <= 1;
+    var im = all;
+    if (zima.length) {
+      if (jeZima) { all.forEach(function (i) { i.classList.toggle('on', false); if (!i.hasAttribute('data-zima')) i.hidden = true; });
+        zima.forEach(function (i) { i.src = i.dataset.src; }); zima[0].classList.toggle('on', true); im = zima; }
+      else { zima.forEach(function (i) { i.hidden = true; }); im = all.filter(function (i) { return !i.hasAttribute('data-zima'); }); }
+    }
+    if (im.length < 2 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var k = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      im[k].classList.toggle('on', false); k = (k + 1) % im.length; im[k].classList.toggle('on', true);
+    }, 7000);
+  })();
 })();

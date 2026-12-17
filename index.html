@@ -3,7 +3,8 @@ layout: default
 ---
 <section class="hx">
   <img class="hx-img" src="{{ '/uploads/obec/nemecka-slnecna-panorama.jpg' | relative_url }}" alt="Letecký pohľad na Nemeckú a údolie Hrona" decoding="async" fetchpriority="high">
-  <div class="hx-slides" aria-hidden="true">{% for f in site.data.obec.banner_fotky %}<img src="{{ f | relative_url }}" alt="" decoding="async"{% unless forloop.first %} loading="lazy"{% endunless %} style="--i:{{ forloop.index0 }}">{% endfor %}</div>
+  <div class="hx-slides" aria-hidden="true">{% for f in site.data.obec.banner_fotky %}<img src="{{ f | relative_url }}" alt="" decoding="async"{% if forloop.first %} class="on"{% endif %}>{% endfor %}{% for f in site.data.obec.banner_zima %}<img data-src="{{ f | relative_url }}" alt="" decoding="async" data-zima>{% endfor %}</div>
+  <canvas class="hx-fx" aria-hidden="true"></canvas><div class="hx-sun" aria-hidden="true"></div>
   <div class="wrap hx-in">
     <div class="hx-l">
       <p class="kicker">Horehronie · okres Brezno</p>
@@ -14,7 +15,7 @@ layout: default
     </div>
     {% assign evs = site.podujatia | sort: "datum" %}
     <aside class="hx-today" aria-label="Dnes v obci">
-      <p class="hx-date" data-today-date>Dnes v obci</p>
+      <div class="hx-head"><p class="hx-date" data-today-date>Dnes v obci</p><p class="hx-wx" data-wx hidden><span class="hx-wx-i" data-wx-icon aria-hidden="true"></span><strong data-wx-t></strong><span data-wx-d></span></p></div>
       <div class="hx-row"><span class="hx-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Obecný úrad</small><p class="open-status" data-open-status><span class="badge plan">Úradné hodiny</span></p></div></div>
       <div class="hx-row"><span class="hx-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><div><small>Najbližší odvoz <span data-today-cast></span></small><strong data-today-waste>pozrite harmonogram</strong></div></div>
       <a class="hx-row" href="{{ '/podujatia/' | relative_url }}" data-today-ev hidden><span class="hx-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><small data-ev-when>Najbližšie podujatie</small><strong data-ev-title></strong></div></a>

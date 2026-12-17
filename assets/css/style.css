@@ -375,10 +375,20 @@ a.hx-row:hover{background:#fff}
 .hx-slides{display:none}
 @media (min-width:981px){
 .hx-slides{display:block;position:absolute;inset:0}
-.hx-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;opacity:0;animation:hxfade 21s infinite;animation-delay:calc(var(--i) * 7s)}
-.hx-slides img:first-child{opacity:1}
+.hx-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;opacity:0;transition:opacity 1.6s ease}
+.hx-slides img.on{opacity:1}
 .hx-img{display:none}
 }
-@keyframes hxfade{0%{opacity:0}5%{opacity:1}33%{opacity:1}38%{opacity:0}100%{opacity:0}}
-@media (min-width:981px) and (prefers-reduced-motion:reduce){.hx-slides img{animation:none;opacity:0}.hx-slides img:first-child{opacity:1}}
 @media (min-width:1700px){.hx-in{padding-top:36px;padding-bottom:96px}}
+/* živé počasie v banneri */
+.hx-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hx-sun{position:absolute;right:-12%;top:-40%;width:70vw;height:70vw;max-width:1100px;max-height:1100px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity 2s;background:radial-gradient(circle,rgba(255,236,170,.55) 0%,rgba(255,220,130,.22) 30%,rgba(255,220,130,0) 62%);z-index:0}
+.hx[data-wx="slnko"] .hx-sun{opacity:1;animation:hxsun 9s ease-in-out infinite alternate}
+@keyframes hxsun{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hx[data-wx="hmla"]::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08));z-index:0;pointer-events:none}
+.hx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.hx-head .hx-date{margin:0}
+.hx-wx{display:flex;align-items:center;gap:6px;margin:0;background:rgba(255,255,255,.92);color:#123426;border-radius:999px;padding:5px 12px 5px 8px;font-size:.875rem;white-space:nowrap}
+.hx-wx strong{font-size:1rem}
+.hx-wx-i{display:grid;place-items:center;width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){.hx[data-wx="slnko"] .hx-sun{animation:none}}

@@ -19,3 +19,5 @@ banner_fotky:
   - /uploads/obec/banner-1.jpg
   - /uploads/obec/banner-2.jpg
   - /uploads/obec/banner-3.jpg
+# Zimné fotky do bannera (december – február). Ak je zoznam prázdny, ostávajú celoročné fotky.
+banner_zima: []
