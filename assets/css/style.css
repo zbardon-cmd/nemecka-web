@@ -471,3 +471,12 @@ a.hx-row:hover{background:#fff}
 @media (max-width:1240px){.nav{display:none}.burger{display:inline-flex}.searchbtn{margin-left:auto}}
 @media (min-width:901px) and (max-width:1240px){.searchbtn span{display:inline}}
 @media (max-width:900px){.brand{flex-shrink:1;min-width:0}.brand strong{white-space:normal}}
+/* rozbaľovacie návody (Stavebný úrad) */
+.prose details{background:#fff;border:1px solid var(--line);border-radius:14px;margin:12px 0;padding:0 20px}
+.prose details[open]{padding-bottom:16px;box-shadow:0 6px 20px rgba(18,52,38,.08)}
+.prose summary{cursor:pointer;list-style:none;padding:18px 32px 18px 0;font-size:1.0625rem;position:relative}
+.prose summary::-webkit-details-marker{display:none}
+.prose summary::after{content:"+";position:absolute;right:0;top:12px;font:600 1.6rem/1 Inter,sans-serif;color:var(--g)}
+.prose details[open] summary::after{content:"–"}
+.prose summary strong{color:var(--g)}
+.prose details table{font-size:.9375rem}
