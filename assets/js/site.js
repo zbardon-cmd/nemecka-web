@@ -218,8 +218,8 @@
     });
     var di = $('[data-docs-q]'); if (di) di.addEventListener('input', function () { dq = norm(di.value.trim()); applyDocs(); });
     var dr = $('[data-docs-rok]'); if (dr) dr.addEventListener('change', function () { rok = dr.value; applyDocs(); });
-    var h0 = decodeURIComponent(location.hash.slice(1));
-    if (h0) $$('.chip[data-f]').forEach(function (b) { if (b.dataset.f === h0) b.click(); });
+    var fromHash = function () { var h0 = decodeURIComponent(location.hash.slice(1)); if (h0) $$('.chip[data-f]').forEach(function (b) { if (b.dataset.f === h0) { b.click(); docsT.scrollIntoView({ behavior: 'smooth' }); } }); };
+    fromHash(); window.addEventListener('hashchange', fromHash);
   }
 
   /* ---------- Aktuality: filter podľa kategórie ---------- */
