@@ -147,6 +147,13 @@ content:
           search: title
       - { name: datum, label: Dátum, type: date, required: true }
       - { name: subor, label: Súbor (PDF), type: file }
+      - name: prilohy
+        label: Ďalšie prílohy (nepovinné)
+        type: object
+        list: true
+        fields:
+          - { name: nazov, label: Názov prílohy, type: string }
+          - { name: subor, label: Súbor, type: file }
 
   - name: podujatia
     label: Podujatia

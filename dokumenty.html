@@ -13,12 +13,13 @@ permalink: /dokumenty/
       <button type="button" class="chip" aria-pressed="true" data-f="">Všetky</button>
       {% for t in typy %}<button type="button" class="chip" aria-pressed="false" data-f="{{ t }}">{{ t }}</button>{% endfor %}
     </div>
+    <label class="tsel"><span class="sr">Rok</span><select data-docs-rok><option value="">Všetky roky</option>{% assign rr = "" | split: "" %}{% for d in docs %}{% assign y = d.datum | date: "%Y" %}{% unless rr contains y %}{% assign rr = rr | push: y %}<option>{{ y }}</option>{% endunless %}{% endfor %}</select></label>
     <label class="tsearch"><span class="sr">Hľadať v dokumentoch</span><input type="search" data-docs-q placeholder="Hľadať v názve…"></label>
   </div>
   <div class="tbl"><table data-docs>
   <thead><tr><th>Dokument</th><th>Typ</th><th>Dátum</th></tr></thead>
   <tbody>
-  {% for d in docs %}<tr data-typ="{{ d.typ }}" data-title="{{ d.title | downcase | escape }}"><td>{% if d.subor and d.subor != "" %}<a href="{{ d.subor | relative_url }}">{{ d.title }}</a> <span class="pdf">PDF</span>{% else %}{{ d.title }}{% endif %} {% include cms.html kolekcia="dokumenty" upravit=d.path %}</td><td>{{ d.typ }}</td><td>{{ d.datum | date: "%-d. %-m. %Y" }}</td></tr>{% endfor %}
+  {% for d in docs %}<tr data-typ="{{ d.typ }}" data-rok="{{ d.datum | date: '%Y' }}" data-title="{{ d.title | downcase | escape }}"><td>{% if d.subor and d.subor != "" %}<a href="{{ d.subor | relative_url }}">{{ d.title }}</a> <span class="pdf">PDF</span>{% else %}{{ d.title }}{% endif %}{% if d.prilohy %}<span class="prilohy">{% for p in d.prilohy %}<a href="{{ p.subor | relative_url }}">{{ p.nazov }}</a>{% endfor %}</span>{% endif %} {% include cms.html kolekcia="dokumenty" upravit=d.path %}</td><td>{{ d.typ }}</td><td>{{ d.datum | date: "%-d. %-m. %Y" }}</td></tr>{% endfor %}
   <tr class="board-empty" hidden><td colspan="3" class="muted">Žiadny dokument nezodpovedá výberu.</td></tr>
   </tbody></table></div>
 

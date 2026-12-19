@@ -1,0 +1,6 @@
+---
+title: "Zápisnica OZ zo dňa 25. 9. 2015"
+typ: Zápisnica
+datum: 2015-09-25
+subor: "https://www.nemecka.info/modules/file_storage/download.php?file=91d0bfc5%7C30"
+---

@@ -202,11 +202,11 @@
   /* ---------- Dokumenty: filter + hľadanie ---------- */
   var docsT = $('table[data-docs]');
   if (docsT) {
-    var typ = '', dq = '';
+    var typ = '', dq = '', rok = '';
     var applyDocs = function () {
       var shown = 0;
       $$('tbody tr[data-typ]', docsT).forEach(function (r) {
-        var ok = (!typ || r.dataset.typ === typ) && (!dq || norm(r.dataset.title).indexOf(dq) !== -1);
+        var ok = (!typ || r.dataset.typ === typ) && (!rok || r.dataset.rok === rok) && (!dq || norm(r.dataset.title).indexOf(dq) !== -1);
         r.hidden = !ok; if (ok) shown++;
       });
       $('.board-empty', docsT).hidden = shown > 0;
@@ -217,6 +217,9 @@
       });
     });
     var di = $('[data-docs-q]'); if (di) di.addEventListener('input', function () { dq = norm(di.value.trim()); applyDocs(); });
+    var dr = $('[data-docs-rok]'); if (dr) dr.addEventListener('change', function () { rok = dr.value; applyDocs(); });
+    var h0 = decodeURIComponent(location.hash.slice(1));
+    if (h0) $$('.chip[data-f]').forEach(function (b) { if (b.dataset.f === h0) b.click(); });
   }
 
   /* ---------- Aktuality: filter podľa kategórie ---------- */

@@ -502,3 +502,16 @@ a.hx-row:hover{background:#fff}
 .app-qr img{width:140px;height:140px;border-radius:8px}
 .app-qr small{font-weight:400;color:var(--mut)}
 .prose .kriz-cisla table{width:100%}
+.tsel select{font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:#fff}
+.prilohy{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:.85rem}
+.prilohy a{color:var(--mut)}
+.prilohy a::before{content:"+ "}
+/* Zasadnutia OZ */
+.zas-rok{margin:1.75rem 0 .5rem}
+.zas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.zas-item{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.zas-item strong{margin-right:auto;font-family:"Space Grotesk",sans-serif;font-size:1.05rem}
+.zas-item small{display:block;font-weight:400;color:var(--mut);font-family:Inter,sans-serif;font-size:.75rem}
+.zas-item a{display:inline-block;padding:5px 10px;border-radius:8px;background:#eef3ef;color:var(--g);font-weight:600;font-size:.8rem;text-decoration:none}
+.zas-item a:hover{background:var(--g);color:#fff}
+.zas-item strong{white-space:nowrap}
