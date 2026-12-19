@@ -515,3 +515,12 @@ a.hx-row:hover{background:#fff}
 .zas-item a{display:inline-block;padding:5px 10px;border-radius:8px;background:#eef3ef;color:var(--g);font-weight:600;font-size:.8rem;text-decoration:none}
 .zas-item a:hover{background:var(--g);color:#fff}
 .zas-item strong{white-space:nowrap}
+.msg-form{display:grid;gap:14px;max-width:640px;margin:8px 0 28px}
+.msg-form label{display:grid;gap:6px;font-weight:600}
+.msg-form input,.msg-form select,.msg-form textarea{font:inherit;font-weight:400;padding:11px 13px;border:1.5px solid #c9d3cd;border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
+.msg-form input:focus,.msg-form select:focus,.msg-form textarea:focus{outline:3px solid #f2c14e;border-color:#1E4D3A}
+.msg-form .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.msg-form .f2{grid-template-columns:1fr}}
+.msg-form .btn{justify-self:start}
+.f-err{color:#9b1c1c;font-weight:600;margin:0}
+.msg-form .btn{border:0;cursor:pointer;font:inherit;font-weight:600}

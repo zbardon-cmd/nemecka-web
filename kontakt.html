@@ -2,6 +2,7 @@
 layout: default
 title: Kontakt
 permalink: /kontakt/
+sekcia: Kontakt
 ---
 <div class="wrap page">
   <h1>Kontakt</h1>
@@ -17,6 +18,7 @@ permalink: /kontakt/
       <section class="card"><h2>{{ site.data.obec.nazov }}</h2>{% include cms.html subor="obec" %}
       <p style="margin:0">{{ site.data.obec.adresa }}<br>Tel.: <a href="tel:{{ site.data.obec.telefon | remove: ' ' }}">{{ site.data.obec.telefon }}</a><br>Fax: {{ site.data.obec.fax }}<br><a href="mailto:{{ site.data.obec.email }}">{{ site.data.obec.email }}</a><br>IČO: {{ site.data.obec.ico }}<br>IBAN: {{ site.data.obec.iban }}</p></section>
       <section class="card"><h2>Úradné hodiny</h2>{% include hodiny.html %}</section>
+      <nav class="card subnav" aria-label="Kontakt"><h2>Ďalej</h2>{% assign ks = site.stranky | where: "sekcia", "Kontakt" | sort: "poradie" %}{% for s in ks %}<a href="{{ s.url | relative_url }}">{{ s.title }}</a>{% endfor %}<a href="{{ '/obecne-zastupitelstvo/' | relative_url }}">Poslanci obecného zastupiteľstva</a></nav>
     </aside>
   </div>
 </div>

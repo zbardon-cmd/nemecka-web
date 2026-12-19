@@ -552,3 +552,18 @@
     if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
   });
 })();
+
+/* Napíšte nám – pripraví e-mail (statický web nemá server) */
+(function () {
+  var f = document.querySelector('[data-mailform]');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (n) { return (f.elements[n].value || '').trim(); };
+    var err = f.querySelector('.f-err');
+    if (!v('meno') || !v('sprava')) { err.hidden = false; return; }
+    err.hidden = true;
+    var body = v('sprava') + '\n\n--\n' + v('meno') + (v('adresa') ? '\n' + v('adresa') : '') + (v('telefon') ? '\nTel.: ' + v('telefon') : '');
+    location.href = 'mailto:' + f.getAttribute('data-mailform') + '?subject=' + encodeURIComponent('[Web] ' + v('predmet')) + '&body=' + encodeURIComponent(body);
+  });
+})();

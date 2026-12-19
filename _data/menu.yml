@@ -6,4 +6,4 @@
 - { nazov: Úradná tabuľa, url: /uradna-tabula/, tip: "Oznámenia vyvesené na určitý čas" }
 - { nazov: Dokumenty, url: /dokumenty/, tip: "Platné VZN, rozpočet, uznesenia, tlačivá" }
 - { nazov: Aktuality, url: /aktuality/ }
-- { nazov: Kontakt, url: /kontakt/ }
+- { nazov: Kontakt, url: /kontakt/, sekcia: Kontakt }
