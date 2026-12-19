@@ -260,6 +260,18 @@ content:
       - { name: telefon, label: Telefón, type: string }
       - { name: email, label: E-mail, type: string }
 
+  - name: noviny
+    label: Novinky spod Hradiska (noviny)
+    type: file
+    path: _data/noviny.yml
+    list: true
+    fields:
+      - { name: rok, label: Rok, type: number }
+      - { name: cislo, label: "Číslo (napr. č. 1)", type: string }
+      - { name: mesiac, label: Mesiac vydania, type: string }
+      - { name: obalka, label: Titulná strana (obrázok, nepovinné), type: image }
+      - { name: subor, label: PDF novín, type: file }
+
   - name: poslanci
     label: Poslanci
     type: file
