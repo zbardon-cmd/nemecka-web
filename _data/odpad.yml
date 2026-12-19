@@ -1,6 +1,16 @@
-# Ukážkové termíny – nahradiť podľa harmonogramu zvozovej spoločnosti
-- { druh: Zmesový odpad, cast: Nemecká, datum: 2026-12-21 }
+# Termíny zvozu. Zmesový odpad: 14-dňový cyklus podľa kalendára nemecka.info
+# (Nemecká – pondelok, Dubová + Zámostie – streda). Termíny od januára 2027 sú odvodené
+# z cyklu – PRED SPUSTENÍM potvrdiť s Technickými službami (sviatky môžu termín posunúť).
 - { druh: Zmesový odpad, cast: "Dubová, Zámostie", datum: 2026-12-23 }
+- { druh: Zmesový odpad, cast: Nemecká, datum: 2026-12-28 }
 - { druh: Plasty, cast: Celá obec, datum: 2026-12-29 }
-- { druh: Zmesový odpad, cast: Nemecká, datum: 2027-01-04 }
 - { druh: Zmesový odpad, cast: "Dubová, Zámostie", datum: 2027-01-06 }
+- { druh: Zmesový odpad, cast: Nemecká, datum: 2027-01-11 }
+- { druh: Zmesový odpad, cast: "Dubová, Zámostie", datum: 2027-01-20 }
+- { druh: Zmesový odpad, cast: Nemecká, datum: 2027-01-25 }
+- { druh: Zmesový odpad, cast: "Dubová, Zámostie", datum: 2027-02-03 }
+- { druh: Zmesový odpad, cast: Nemecká, datum: 2027-02-08 }
+- { druh: Zmesový odpad, cast: "Dubová, Zámostie", datum: 2027-02-17 }
+- { druh: Zmesový odpad, cast: Nemecká, datum: 2027-02-22 }
+- { druh: Zmesový odpad, cast: "Dubová, Zámostie", datum: 2027-03-03 }
+- { druh: Zmesový odpad, cast: Nemecká, datum: 2027-03-08 }

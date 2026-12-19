@@ -3,8 +3,7 @@ title: Miestna časť Dubová
 sekcia: Obec
 poradie: 3
 miestna_cast: true
-foto: /uploads/obec/dubova-kostol-sv-mikulasa.jpg
-foto_alt: "Ilustrácia: Kostol sv. Mikuláša v Dubovej"
+foto: ""
 perex: Súčasť obce od roku 1960. Knižnica, Dom služieb a železničná zastávka.
 ---
 Dubová sa s Nemeckou zlúčila v roku 1960. Historicky tu bolo centrum spoločnej rímskokatolíckej farnosti. Po výstavbe železnice tu vznikla rafinéria, ktorú v roku 1944 bombardovali.

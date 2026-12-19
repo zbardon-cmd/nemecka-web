@@ -1,4 +1,5 @@
 ---
+casti: [Zámostie]
 title: "Otvorenie Rozprávkového sveta v \"Hornej škole\" v Zámostí"
 date: 2024-01-04 08:00:00 +0100
 kategoria: Kultúra

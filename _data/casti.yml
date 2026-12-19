@@ -1,0 +1,22 @@
+# Miestne časti – obsah panela „Moja časť“ na úvodnej stránke
+- nazov: Nemecká
+  url: /nemecka/
+  veta: Sídlo úradu, školy, pošty a zdravotného strediska.
+  tipy:
+    - { text: "Obecný úrad – Hronská 37", url: /kontakt/ }
+    - { text: "Zdravotné stredisko – A. Sládkoviča 81/7 (od októbra 2026 aj ambulancia MUDr. Kubiša)", url: /zdravotna-starostlivost/ }
+    - { text: "Pošta – SNP 164/32", url: /posta/ }
+    - { text: "Spojená škola (ZŠ a MŠ) – Školská 35", url: "" }
+- nazov: Dubová
+  url: /dubova/
+  veta: Knižnica, Dom služieb, gotický Kostol sv. Mikuláša a vlaková zastávka.
+  tipy:
+    - { text: "Obecná knižnica – Dom služieb, Janka Kráľa 35", url: /obecna-kniznica/ }
+    - { text: "Samoobslužný box na zásielky pri predajni Môj obchod (Janka Kráľa)", url: "" }
+    - { text: "Železničná zastávka Dubová – cestovný poriadok", url: /doprava/ }
+- nazov: Zámostie
+  url: /zamostie/
+  veta: Rozprávkový svet v bývalej Hornej škole a most cez Hron.
+  tipy:
+    - { text: "Rozprávkový svet – bývalá Horná škola (rezervácie cez TIC Dolné Horehronie)", url: "" }
+    - { text: "URBÁR – pozemkové spoločenstvo Zámostie", url: /zamostie/ }

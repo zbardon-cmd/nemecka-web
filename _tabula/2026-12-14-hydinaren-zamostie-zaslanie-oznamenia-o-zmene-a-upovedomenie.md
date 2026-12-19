@@ -1,4 +1,5 @@
 ---
+casti: [Zámostie]
 title: "Hydináreň Zámostie - zaslanie oznámenia o zmene a upovedomenie o začatí konania"
 vyvesene: 2026-12-14
 zvesenie: 2027-01-04

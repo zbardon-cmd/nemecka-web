@@ -10,7 +10,7 @@ layout: default
       <h1>{{ page.title }}</h1>
       <p class="cms-row">{% include cms.html kolekcia="stranky" upravit=page.path text="Upraviť stránku" %}{% include cms.html pridat="stranky" text="Nová stránka" %}</p>
       {% if page.perex %}<p class="lead-d">{{ page.perex }}</p>{% endif %}
-      {% if page.foto and page.foto != "" %}<img data-fallback decoding="async" class="cover" src="{{ page.foto | relative_url }}" alt="{{ page.foto_alt | default: page.title }}">{% elsif page.miestna_cast %}<img data-fallback decoding="async" class="cover ill v-{{ page.poradie }}" src="{{ '/assets/img/krajina.svg' | relative_url }}" alt="">{% endif %}
+      {% if page.foto and page.foto != "" %}<img data-fallback decoding="async" class="cover" src="{{ page.foto | relative_url }}" alt="{{ page.foto_alt | default: page.title }}">{% elsif page.miestna_cast %}<img data-fallback decoding="async" class="cover ill v-{{ page.poradie }}" src="{{ '/assets/img/krajina.svg' | relative_url }}" alt=""><p class="cms-note">📷 Sem patrí reálna fotografia časti {{ page.title | remove: "Miestna časť " }} (ideálne na šírku, aspoň 1600 px). Nahrajte ju v editore stránky do poľa „Foto“.</p>{% endif %}
       {% if page.kontakt_osoba or page.kontakt_telefon or page.kde %}
       <section class="howto" aria-label="Kto vybaví">
         {% if page.kontakt_osoba %}<div><span class="lbl">Kto vybaví</span><strong>{{ page.kontakt_osoba }}</strong></div>{% endif %}

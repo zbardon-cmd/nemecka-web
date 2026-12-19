@@ -1,4 +1,5 @@
 ---
+casti: [Dubová]
 title: "Ďalšie samoobslužné miesto pre zásielky v našej obci"
 date: 2025-03-14 08:00:00 +0100
 kategoria: Doprava

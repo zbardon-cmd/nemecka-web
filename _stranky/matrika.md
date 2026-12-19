@@ -10,6 +10,8 @@ kde: Obecný úrad, Hronská 37
 tlaciva: []
 klucove_slova: "sobášny list, úmrtný list, otcovstvo, osobitná matrika, narodenie, sobášna sieň, apostila, trvalý pobyt, prechodný pobyt, prihlásenie, odhlásenie, rodný list, sobáš, úmrtie, overenie podpisu, osvedčenie"
 ---
+<p class="sg-cta"><a class="btn" href="{{ '/sprievodca/' | relative_url }}">Interaktívny sprievodca: čo si priniesť →</a> <span>Odškrtávací zoznam, poplatok a najčastejšie chyby pre vašu situáciu.</span></p>
+
 **Vyberte, čo potrebujete vybaviť:**
 [Pobyt](#pobyt) · [Overenie podpisu a kópie](#overovanie) · [Výpisy a potvrdenia](#vypisy) · [Narodenie dieťaťa](#narodenie) · [Sobáš](#sobas) · [Úmrtie](#umrtie) · [Udalosť v zahraničí](#zahranicie)
 

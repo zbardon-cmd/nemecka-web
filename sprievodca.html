@@ -1,0 +1,67 @@
+---
+layout: default
+title: Sprievodca – čo potrebujem na úrad?
+permalink: /sprievodca/
+sekcia: Ako vybaviť
+description: Vyberte životnú situáciu a zistite, čo priniesť, čo nemusíte nosiť, koľko to stojí a na čo si dať pozor.
+---
+{% assign S = site.data.situacie %}{% assign mat = site.data.urad | where_exp: "u", "u.email == 'matrika@nemecka.info'" | first %}
+<div class="wrap page sg">
+  <p class="crumbs"><a href="{{ '/' | relative_url }}">Úvod</a> / <a href="{{ '/ako-vybavit/' | relative_url }}">Ako vybaviť</a></p>
+  <div class="h-row"><h1>Čo potrebujem na úrad?</h1>{% include cms.html subor="situacie" text="Upraviť sprievodcu" %}</div>
+  <p class="lead-d">Vyberte svoju situáciu. Ukážeme vám, čo priniesť, čo <strong>nemusíte</strong> nosiť, koľko to stojí a na čom ľudia najčastejšie stroskotajú. Zoznam si môžete odškrtávať – web si ho zapamätá.</p>
+
+  <div class="sg-pick" role="group" aria-label="Životné situácie">
+    {% assign skupiny = S.situacie | map: "skupina" | uniq %}
+    {% for g in skupiny %}
+    <div class="sg-grp">
+      <h2 class="sg-gh">{{ g }}</h2>
+      <div class="sg-opts">{% for s in S.situacie %}{% if s.skupina == g %}<a class="sg-opt" href="#{{ s.id }}" data-sg="{{ s.id }}"><strong>{{ s.nazov }}</strong><span>{{ s.kratko }}</span></a>{% endif %}{% endfor %}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% for s in S.situacie %}
+  <section class="sg-res" id="{{ s.id }}" data-sg-res="{{ s.id }}" aria-labelledby="h-{{ s.id }}" tabindex="-1">
+    <div class="sg-top">
+      <p class="sg-kicker">{{ s.skupina }}</p>
+      <h2 id="h-{{ s.id }}">{{ s.nazov }}</h2>
+      <p class="muted">{{ s.kratko }}</p>
+      {% unless s.overene %}<p class="cms-note">⚠ Neoverené s matrikou – pred spustením skontrolovať poplatok a postup.</p>{% endunless %}
+    </div>
+    <dl class="sg-facts">
+      <div><dt>Kde</dt><dd>{{ s.kde }}</dd></div>
+      <div><dt>Poplatok</dt><dd><strong>{{ s.poplatok }}</strong></dd></div>
+      <div><dt>Ako dlho</dt><dd>{{ s.trvanie }}</dd></div>
+    </dl>
+    <div class="sg-cols">
+      <div class="sg-box sg-must">
+        <h3>Čo si musíte priniesť <span class="sg-count" data-sg-count></span></h3>
+        <ul class="sg-check">{% for m in s.musite %}<li><label><input type="checkbox" data-sg-item="{{ s.id }}-{{ forloop.index }}"><span>{{ m }}</span></label></li>{% endfor %}</ul>
+      </div>
+      <div class="sg-box sg-not">
+        <h3>Čo NEMUSÍTE nosiť ani riešiť</h3>
+        <ul>{% for m in s.nemusite %}<li>{{ m }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    <div class="sg-warn" role="note"><strong>Najčastejšia chyba, pre ktorú sa ľudia vracajú domov</strong><p>{{ s.chyba }}</p></div>
+    {% if s.pravidla %}{% for r in s.pravidla %}{% assign R = S.pravidla_texty[r] %}
+    <details class="sg-law"><summary>{{ R.nadpis }}</summary><ul>{% for b in R.body %}<li>{{ b }}</li>{% endfor %}</ul></details>
+    {% endfor %}{% endif %}
+    {% if s.po and s.po.size > 0 %}
+    <div class="sg-after"><h3>Po vybavení nezabudnite</h3><ul>{% for k in s.po %}{% assign P = S.po_texty[k] %}<li>{% if P.url and P.url != "" %}<a href="{{ P.url | relative_url }}">{{ P.text }}</a>{% else %}{{ P.text }}{% endif %}</li>{% endfor %}</ul></div>
+    {% endif %}
+    <div class="sg-actions">
+      {% if s.tlacivo.url and s.tlacivo.url != "" %}<a class="btn" href="{{ s.tlacivo.url }}" rel="noopener">{{ s.tlacivo.nazov }}</a>{% endif %}
+      <a class="btn btn-o" href="{{ '/rezervacia/' | relative_url }}?ukon={{ s.rezervacia | default: s.id }}">Rezervovať termín</a>
+      <button type="button" class="btn btn-o" data-sg-copy>Kopírovať zhrnutie</button>
+      <button type="button" class="btn btn-o" data-sg-print>Vytlačiť</button>
+      <a class="btn btn-o" href="tel:{{ mat.telefon | split: ',' | first | remove: ' ' | remove: '/' }}">Zavolať matriku</a>
+    </div>
+    <p class="sg-status muted" data-sg-msg aria-live="polite"></p>
+  </section>
+  {% endfor %}
+
+  <p class="muted sg-foot">Informácie zodpovedajú predpisom platným k decembru 2026 (zákony č. 253/1998, 78/2026, 154/1994 a 70/2026 Z. z.). Ak si nie ste istí, zavolajte matriku: <a href="tel:{{ mat.telefon | split: ',' | first | remove: ' ' | remove: '/' }}">{{ mat.telefon }}</a>. Podrobnosti nájdete aj na stránke <a href="{{ '/matrika/' | relative_url }}">Matrika a pobyt</a>.</p>
+</div>
+<script src="{{ '/assets/js/sprievodca.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

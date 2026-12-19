@@ -4,4 +4,5 @@ title: Ako vybaviť
 permalink: /ako-vybavit/
 perex: Praktické návody k úradným veciam a služby v obci.
 ---
-{% include sekcia.html sekcia="Ako vybaviť" %}
+{% capture ex %}<a class="tile tile-x" href="{{ '/sprievodca/' | relative_url }}"><strong>Sprievodca: čo potrebujem na úrad?</strong><span>Pobyt, overovanie, narodenie, sobáš, úmrtie – odškrtávací zoznam, poplatky a najčastejšie chyby.</span></a><a class="tile tile-x" href="{{ '/rezervacia/' | relative_url }}"><strong>Rezervovať termín na úrade</strong><span>Vyberte úkon, deň a čas – ušetríte čakanie.</span></a>{% endcapture %}
+{% include sekcia.html sekcia="Ako vybaviť" extra=ex %}

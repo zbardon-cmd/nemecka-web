@@ -1,0 +1,247 @@
+# Sprievodca životnými situáciami (stránka /sprievodca/)
+# Texty vychádzajú z matriky obce a zákonov platných k 19. 12. 2026
+# (253/1998 o pobyte, 78/2026 o osvedčovaní, 154/1994 o matrikách v znení 70/2026).
+# PRED OSTRÝM SPUSTENÍM: poplatky a postupy potvrdí matrika (pole overene: true).
+situacie:
+  - id: trvaly-vlastnik
+    skupina: Pobyt
+    nazov: Trvalý pobyt – som vlastník domu/bytu
+    kratko: Sťahujete sa do vlastnej nehnuteľnosti v Nemeckej, Dubovej alebo Zámostí.
+    kde: Ohlasovňa pobytu, Obecný úrad, Hronská 37
+    poplatok: Prihlásenie je bez poplatku
+    trvanie: cca 10 minút, na počkanie
+    musite:
+      - Platný občiansky preukaz (alebo pas, ak OP nemáte)
+      - Ak prihlasujete aj deti – nič navyše, rodné listy si úrad overí sám
+    nemusite:
+      - List vlastníctva – obec si ho overí v katastri sama
+      - Odhlásenie zo starej adresy – stane sa automaticky
+    chyba: Prídete bez platného občianskeho preukazu – s prepadnutým OP vás prihlásiť nemôžeme.
+    tlacivo: { nazov: "Prihlásenie elektronicky cez slovensko.sk", url: "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_trvaly-pobyt-stahovanie" }
+    pravidla: [pobyt]
+    po: [odpad, dan, kompost]
+    overene: false
+  - id: trvaly-nevlastnik
+    skupina: Pobyt
+    nazov: Trvalý pobyt – nie som vlastník
+    kratko: Bývate u rodičov, partnera alebo v podnájme.
+    kde: Ohlasovňa pobytu, Obecný úrad, Hronská 37
+    poplatok: Prihlásenie je bez poplatku (úradné overenie podpisu vlastníka 2 €)
+    trvanie: cca 10 minút
+    musite:
+      - Platný občiansky preukaz
+      - Súhlas vlastníka – buď príde osobne a podpíše prihlasovací lístok na úrade, alebo písomný súhlas s úradne overeným podpisom
+      - Pri viacerých spoluvlastníkoch súhlas všetkých
+    nemusite:
+      - List vlastníctva – úrad vidí, kto je vlastník
+      - Súhlas, ak ste manžel/manželka vlastníka, jeho nezaopatrené dieťa alebo máte vecné bremeno doživotného užívania
+    chyba: Chýba súhlas jedného zo spoluvlastníkov (napr. súrodenca rodiča). Bez neho prihlásenie neurobíme.
+    tlacivo: { nazov: "Prihlásenie elektronicky cez slovensko.sk", url: "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_trvaly-pobyt-stahovanie" }
+    pravidla: [pobyt]
+    po: [odpad, kompost]
+    overene: false
+  - id: trvaly-dieta
+    skupina: Pobyt
+    nazov: Trvalý pobyt – prihlásenie dieťaťa
+    kratko: Sťahujete sa s dieťaťom alebo ho prihlasujete k inému rodičovi.
+    kde: Ohlasovňa pobytu, Obecný úrad, Hronská 37
+    poplatok: Bez poplatku
+    trvanie: cca 10 minút
+    musite:
+      - Váš platný občiansky preukaz
+      - Občiansky preukaz dieťaťa, ak ho má
+      - Súhlas vlastníka, ak nie ste vlastník (rovnako ako pri dospelom)
+    nemusite:
+      - Rodný list dieťaťa – od 2022 si ho úrad overí elektronicky
+      - Prihlasovať novorodenca – dostane trvalý pobyt matky automaticky
+    chyba: Rodičia sa nedohodnú – dieťa prihlasuje zákonný zástupca; pri spore rozhoduje súd, nie obec.
+    tlacivo: { nazov: "", url: "" }
+    pravidla: [pobyt]
+    po: [odpad]
+    overene: false
+  - id: prechodny
+    skupina: Pobyt
+    nazov: Prechodný pobyt
+    kratko: Budete sa v obci zdržiavať dlhšie ako 90 dní, ale trvalý pobyt máte inde.
+    kde: Ohlasovňa pobytu, Obecný úrad, Hronská 37
+    poplatok: Bez poplatku
+    trvanie: cca 10 minút
+    musite:
+      - Platný občiansky preukaz
+      - Adresu a predpokladanú dobu pobytu (najviac 5 rokov, potom sa dá ohlásiť znova)
+    nemusite:
+      - Rušiť trvalý pobyt – ostáva vám
+    chyba: Pobyt skončí skôr a neohlásite to. Predčasné ukončenie treba ohlásiť; vlastník ho môže dať zrušiť aj sám.
+    tlacivo: { nazov: "Prechodný pobyt cez slovensko.sk", url: "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_prechodny-pobyt1" }
+    pravidla: [pobyt]
+    po: [odpad]
+    overene: false
+  - id: zahranicie
+    skupina: Pobyt
+    nazov: Odchod do zahraničia
+    kratko: Idete pracovať či študovať von na viac ako 90 dní, alebo sa sťahujete natrvalo.
+    kde: Ohlasovňa pobytu, Obecný úrad, Hronská 37
+    poplatok: Ohlásenie bez poplatku, potvrdenie o pobyte 7 €
+    trvanie: cca 10 minút
+    musite:
+      - Platný občiansky preukaz
+      - Štát a dátum odchodu
+      - Pri trvalom vysťahovaní – vyplnený odhlasovací lístok; OP odovzdáte, ak si nebudete vybavovať nový
+    nemusite:
+      - Ohlasovať krátke pobyty do 90 dní
+      - Pri dočasnom odchode rušiť trvalý pobyt – ohlásenie je vaše právo, nie povinnosť
+    chyba: Zrušíte trvalý pobyt, hoci idete von len na sezónu – prídete o adresu v SR (napr. pre poistenie a voľby).
+    tlacivo: { nazov: "", url: "" }
+    pravidla: [pobyt]
+    po: [odpad]
+    overene: false
+  - id: podpis
+    skupina: Overovanie
+    nazov: Overenie podpisu
+    kratko: Potrebujete úradne overený podpis na zmluve, splnomocnení či súhlase.
+    kde: Matrika, Obecný úrad, Hronská 37 (imobilným po dohode aj doma)
+    poplatok: 2 € za každý podpis
+    trvanie: na počkanie
+    musite:
+      - Platný občiansky preukaz alebo pas (povolenie na pobyt už nestačí)
+      - Listinu vyplnenú – NEPODPÍSANÚ, podpíšete ju pred nami
+    nemusite:
+      - Kopírovať listinu – overujeme na origináli
+    chyba: Listinu podpíšete vopred doma. Musíte sa podpísať pred úradníčkou alebo podpis pred ňou uznať za vlastný.
+    tlacivo: { nazov: "", url: "" }
+    pravidla: [neoveri_podpis]
+    po: []
+    overene: false
+  - id: listina
+    skupina: Overovanie
+    nazov: Overenie kópie listiny
+    kratko: Potrebujete overenú kópiu (vidimáciu) dokladu.
+    kde: Matrika, Obecný úrad, Hronská 37
+    poplatok: 2 € za každú aj začatú stranu
+    trvanie: na počkanie
+    musite:
+      - Originál listiny (alebo už overenú kópiu)
+      - Kópiu – alebo ju urobíme na úrade
+      - Platný občiansky preukaz
+    nemusite:
+      - Nosiť kópiu z kópie – tú neoverujeme
+    chyba: Prinesiete diplom s hologramom, cudzojazyčnú listinu alebo vodičský preukaz – od 1. 9. 2026 ich obec neoverí, treba ísť k notárovi.
+    tlacivo: { nazov: "", url: "" }
+    pravidla: [neoveri_listinu]
+    po: []
+    overene: false
+  - id: narodenie-manzelia
+    skupina: Matrika
+    nazov: Narodenie dieťaťa – rodičia sú manželia
+    kratko: Gratulujeme! Väčšinu vybaví nemocnica.
+    kde: Matrika podľa miesta narodenia (pri pôrode v Brezne či B. Bystrici tamojšia)
+    poplatok: Prvý rodný list zadarmo
+    trvanie: rodný list zvyčajne do niekoľkých dní
+    musite:
+      - V pôrodnici podpísať dohodu o mene (od 2026 aj elektronicky občianskym preukazom s čipom)
+    nemusite:
+      - Ísť na matriku – nemocnica pošle údaje sama
+      - Prihlasovať dieťa k pobytu – dostane trvalý pobyt matky
+    chyba: Pri elektronickom podpise dohody neuvediete telefón a e-mail – matrika vás potom nevie kontaktovať.
+    tlacivo: { nazov: "", url: "" }
+    pravidla: [narodenie]
+    po: [odpad]
+    overene: false
+  - id: narodenie-nemanzelia
+    skupina: Matrika
+    nazov: Narodenie dieťaťa – rodičia nie sú manželia
+    kratko: Otcovstvo je dobré určiť ešte pred pôrodom.
+    kde: Matrika, Obecný úrad, Hronská 37 (ktorákoľvek matrika)
+    poplatok: Určenie otcovstva bez poplatku
+    trvanie: cca 20 minút
+    musite:
+      - Prísť na matriku obaja rodičia s platnými OP – ešte pred pôrodom
+      - Lekárske potvrdenie o tehotenstve
+    nemusite:
+      - Čakať na narodenie – súhlasné vyhlásenie sa dá urobiť už počas tehotenstva
+    chyba: Otcovstvo nie je určené pred pôrodom – otec potom v nemocnici nepodpíše dohodu o mene a dieťa sa zapíše s priezviskom matky.
+    tlacivo: { nazov: "", url: "" }
+    pravidla: [narodenie]
+    po: [odpad]
+    overene: false
+  - id: sobas
+    skupina: Matrika
+    nazov: Sobáš
+    kratko: Civilný alebo cirkevný – žiadosť podávate na matrike.
+    kde: Matrika, Obecný úrad, Hronská 37
+    poplatok: Bez poplatku v obradnej miestnosti v sobášny deň; mimo úradu 100 €, mimo sobášneho dňa 30 €
+    trvanie: žiadosť najneskôr 7 dní pred sobášom (cudzinec 14 dní)
+    musite:
+      - Platné občianske preukazy oboch snúbencov
+      - Rodné listy oboch
+      - Pri ďalšom manželstve úmrtný list alebo právoplatný rozsudok o rozvode
+      - Dátumy a miesta narodenia a rodné priezviská rodičov
+      - Dohodu o priezvisku (aj bez koncovky -ová – treba výslovne požiadať)
+    nemusite:
+      - Riešiť cirkevný sobáš dvakrát – potvrdenie z matriky odovzdáte farnosti a sobášny list vydáme my
+    chyba: Žiadosť podáte neskoro alebo chýba doklad o rozvode. Pri cudzincovi treba doklady s apostilou a prekladom.
+    tlacivo: { nazov: "", url: "" }
+    rezervacia: sobas
+    po: [odpad]
+    overene: false
+  - id: umrtie
+    skupina: Matrika
+    nazov: Úmrtie blízkeho
+    kratko: Úprimnú sústrasť. Tu je, čo treba vybaviť na úrade.
+    kde: Matrika podľa miesta úmrtia
+    poplatok: Prvý úmrtný list zadarmo
+    trvanie: úmrtný list zvyčajne do niekoľkých dní
+    musite:
+      - Občiansky preukaz zosnulého
+      - Váš doklad totožnosti (alebo pohrebná služba so splnomocnením)
+    nemusite:
+      - Oznamovať úmrtie matrike – urobí to lekár elektronicky
+      - Odhlasovať zosnulého z pobytu – stane sa automaticky
+    chyba: Zabudnete na hrobové miesto a poplatok za odpad – zmluvu o hrobe a odpad vybavíte na obecnom úrade.
+    tlacivo: { nazov: "", url: "" }
+    po: [odpad, dan, hrob]
+    overene: false
+
+# Rozbaľovacie bloky s presnými pravidlami (odkazy z poľa pravidla)
+pravidla_texty:
+  neoveri_podpis:
+    nadpis: Kedy úrad podpis NEOVERÍ (zákon č. 78/2026 Z. z.)
+    body:
+      - Podpis na prázdnom papieri alebo nevyplnenom tlačive
+      - Podpis vytlačený, pečiatkou alebo skenovaný
+      - Listina je v rozpore so zákonom alebo dobrými mravmi
+      - "Výnimka: potvrdenie o žití pre českú sociálnu poisťovňu podpis overíme"
+      - Ľudia, ktorí nevedia čítať alebo písať, môžu podpis overiť, ak im obsah tlmočí iná osoba
+  neoveri_listinu:
+    nadpis: Kedy úrad kópiu NEOVERÍ (zákon č. 78/2026 Z. z., od 1. 9. 2026)
+    body:
+      - Listina má ochranný prvok, ktorý kópia znehodnotí (vodoznak, hologram, suchá pečať) – napr. diplomy, vysvedčenia
+      - Občiansky preukaz, pas, vodičský preukaz, technický preukaz, zbrojný a poľovný lístok
+      - Preukaz poistenca a zdravotná dokumentácia
+      - Cudzojazyčné listiny (okrem češtiny) a listiny určené do zahraničia
+      - Kópia z kópie
+      - Výpisy z listu vlastníctva a katastra, geometrické plány a mapy
+      - Cenné papiere
+  narodenie:
+    nadpis: Narodenie dieťaťa – pravidlá
+    body:
+      - Novorodenec má trvalý pobyt matky (zákon č. 253/1998 Z. z., § 3) – prihlasovať ho netreba
+      - Dohodu o mene a priezvisku podpisujú rodičia v pôrodnici; od roku 2026 ju možno autorizovať občianskym preukazom s čipom (zákon č. 70/2026 Z. z.)
+      - Pri elektronickej dohode uvádzajú rodičia telefón a e-mail pre matriku
+      - Ak to v pôrodnici technicky nejde, do 31. 12. 2026 sa dá dohoda podpísať papierovo
+      - Pri pôrode mimo nemocnice oznámi narodenie rodič matrike do 3 pracovných dní
+  pobyt:
+    nadpis: Trvalý pobyt – čo hovorí zákon č. 253/1998 Z. z.
+    body:
+      - Prihlásenie má len evidenčný charakter – nezakladá žiadne právo k domu či bytu
+      - Súhlas vlastníka netreba vlastníkovi, spoluvlastníkovi, manželovi a nezaopatrenému dieťaťu vlastníka a pri vecnom bremene doživotného užívania
+      - Prihlásiť sa dá len do budovy so súpisným číslom určenej na bývanie, ubytovanie alebo individuálnu rekreáciu
+      - Prechodný pobyt je pobyt nad 90 dní mimo trvalého, ohlasuje sa najviac na 5 rokov
+      - Pobyt v zahraničí nad 90 dní máte právo ohlásiť; trvalé vysťahovanie treba ohlásiť vopred
+
+# Čo nezabudnúť po vybavení (odkazy z poľa po)
+po_texty:
+  odpad: { text: "Nahlásiť zmenu pre poplatok za komunálny odpad", url: /komunalny-odpad/ }
+  dan: { text: "Podať priznanie k dani z nehnuteľnosti (do 31. januára nasledujúceho roka)", url: /dane-a-poplatky/ }
+  kompost: { text: "Vyžiadať si kompostér na bioodpad (bezplatná výpožička)", url: /komunalny-odpad/ }
+  hrob: { text: "Prepísať nájom hrobového miesta", url: /cintoriny-a-hrobove-miesta/ }

@@ -1,4 +1,5 @@
 ---
+casti: [Zámostie]
 title: "Rozprávkový svet v \"Hornej škole\" v Zámostí"
 date: 2023-12-19 08:00:00 +0100
 kategoria: Kultúra

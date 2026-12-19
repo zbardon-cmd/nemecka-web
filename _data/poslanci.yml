@@ -1,10 +1,11 @@
+# overene: false = pred ostrým spustením overiť meno, telefón a e-mail s obecným úradom
 # Volebné obdobie 2026 – 2030
-- { meno: Mgr. Ivan Haľak, email: "" }
-- { meno: Bc. Veronika Koštialová, email: "" }
-- { meno: "Mgr. Zuzana Kováčová Švecová, PhD.", email: kovacova.oznemecka@gmail.com }
-- { meno: Ing. Ľubomír Kubuš, email: "" }
-- { meno: Mgr. Pavel Marčok, email: "" }
-- { meno: Peter Marčok, email: marcok.oznemecka@gmail.com }
-- { meno: Ing. Pavel Oller, email: "" }
-- { meno: Mgr. Branislav Píši, email: pisi.oznemecka@gmail.com }
-- { meno: "Ing. Ján Turčan, PhD.", email: "" }
+- { meno: Mgr. Ivan Haľak, email: "", overene: false }
+- { meno: Bc. Veronika Koštialová, email: "", overene: false }
+- { meno: "Mgr. Zuzana Kováčová Švecová, PhD.", email: kovacova.oznemecka@gmail.com, overene: false }
+- { meno: Ing. Ľubomír Kubuš, email: "", overene: false }
+- { meno: Mgr. Pavel Marčok, email: "", overene: false }
+- { meno: Peter Marčok, email: marcok.oznemecka@gmail.com, overene: false }
+- { meno: Ing. Pavel Oller, email: "", overene: false }
+- { meno: Mgr. Branislav Píši, email: pisi.oznemecka@gmail.com, overene: false }
+- { meno: "Ing. Ján Turčan, PhD.", email: "", overene: false }

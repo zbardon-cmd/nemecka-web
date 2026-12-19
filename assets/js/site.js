@@ -76,8 +76,61 @@
       var cs = el.dataset.casti || '';
       el.classList.toggle('cast-hit', !!c && cs.indexOf(c) !== -1);
     });
+    $$('[data-mc-label]').forEach(function (l) { l.textContent = c || 'Moja časť'; });
+    try { document.dispatchEvent(new CustomEvent('mojacast', { detail: c || '' })); } catch (e) {}
   }
   $$('[data-cast-select]').forEach(function (s) { s.addEventListener('change', function () { applyCast(s.value); }); });
+  /* ---------- Panel „Moja časť“ na úvode + hub ---------- */
+  var MC_NEWS = [];
+  try { MC_NEWS = (JSON.parse(($('#casti-news') || {}).textContent || '[]') || []).filter(Boolean); } catch (e) { MC_NEWS = []; }
+  var WASTE = [];
+  try { WASTE = JSON.parse(($('#odpad-data') || {}).textContent || '[]') || []; } catch (e) { WASTE = []; }
+  var DN = ['nedeľa', 'pondelok', 'utorok', 'streda', 'štvrtok', 'piatok', 'sobota'];
+  function dlabel(ds) {
+    var n = days(ds, today), d = new Date(ds);
+    var txt = d.getDate() + '. ' + (d.getMonth() + 1) + '.';
+    return n === 0 ? 'dnes' : n === 1 ? 'zajtra' : DN[d.getDay()] + ' ' + txt;
+  }
+  function wasteFor(c) {
+    return WASTE.filter(function (w) { return w.d >= today && (!c || w.c === 'Celá obec' || w.c.indexOf(c) !== -1); });
+  }
+  document.addEventListener('mojacast', function (ev) {
+    var c = ev.detail;
+    var pick = $('[data-mc-pick]');
+    if (pick) pick.hidden = !!c;
+    $$('[data-mc-panel]').forEach(function (p) {
+      var on = p.getAttribute('data-mc-panel') === c; p.hidden = !on;
+      if (!on) return;
+      var ul = $('[data-mc-waste]', p), seen = {};
+      ul.innerHTML = '';
+      wasteFor(c).forEach(function (w) {
+        if (seen[w.t]) return; seen[w.t] = 1;
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="mc-wd"></span><strong></strong>';
+        li.firstChild.textContent = w.t; li.lastChild.textContent = dlabel(w.d);
+        ul.appendChild(li);
+      });
+      if (!ul.children.length) ul.innerHTML = '<li>Ďalšie termíny zatiaľ nie sú zverejnené.</li>';
+      var nl = $('[data-mc-news]', p);
+      var items = MC_NEWS.filter(function (n) { return n.c.indexOf(c) !== -1 && (!n.z || n.z >= today); }).sort(function (a, b) { return a.d < b.d ? 1 : -1; }).slice(0, 4);
+      nl.innerHTML = '';
+      items.forEach(function (n) {
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = n.u; a.textContent = n.t;
+        var sm = document.createElement('small'); sm.textContent = n.k + ' · ' + new Date(n.d).toLocaleDateString('sk-SK');
+        li.appendChild(a); li.appendChild(sm); nl.appendChild(li);
+      });
+      if (!items.length) nl.innerHTML = '<li class="muted">Momentálne žiadne oznamy len pre túto časť. Všetko ostatné platí pre celú obec.</li>';
+    });
+    var ho = $('[data-hub-odpad]');
+    if (ho) {
+      var w = wasteFor(c).filter(function (x) { return /zmes/i.test(x.t); })[0];
+      ho.textContent = w ? 'Najbližší zvoz' + (c ? ' (' + c + ')' : '') + ': ' + dlabel(w.d) : 'Termíny zvozu podľa vašej časti';
+    }
+  });
+  $$('[data-set-cast]').forEach(function (b) { b.addEventListener('click', function () { applyCast(b.getAttribute('data-set-cast')); var p = $('[data-mc-panel="' + b.getAttribute('data-set-cast') + '"] h2'); if (p) { p.setAttribute('tabindex', '-1'); p.focus(); } }); });
+  $$('[data-mc-change]').forEach(function (b) { b.addEventListener('click', function () { applyCast(''); var h = $('#mc-h'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } }); });
+
   applyCast(store.get(CAST_KEY) || '');
 
   $$('[data-waste-ics]').forEach(function (b) {
@@ -94,33 +147,49 @@
 
   /* ---------- Úradné hodiny: živý stav ---------- */
   var DNI = ['nedeľa', 'pondelok', 'utorok', 'streda', 'štvrtok', 'piatok', 'sobota'];
+  var OB = {};
+  try { OB = JSON.parse((document.getElementById('obec-data') || {}).textContent || '{}'); } catch (e) { OB = {}; }
+  /* Ukážka „Rýchla správa“ (/sprava/) – prepisy uložené len v tomto prehliadači */
+  var DEMO = {};
+  try { DEMO = JSON.parse(localStorage.getItem('rychlaSprava') || '{}') || {}; } catch (e) { DEMO = {}; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function parseHours() {
-    var map = {};
-    $$('.hours li[data-den]').forEach(function (li) {
-      var wd = +li.dataset.den; // 1 = pondelok
-      var iv = [], re = /(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/g, m;
-      while ((m = re.exec(li.dataset.cas || ''))) iv.push([+m[1] * 60 + +m[2], +m[3] * 60 + +m[4]]);
-      map[wd] = iv;
+    var map = {}, re = /(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/g;
+    (OB.hodiny || []).forEach(function (cas, i) {
+      var iv = [], m; re.lastIndex = 0;
+      while ((m = re.exec(cas || ''))) iv.push([+m[1] * 60 + +m[2], +m[3] * 60 + +m[4]]);
+      map[i + 1] = iv;
     });
     return map;
   }
+  function closedInfo(d) {
+    var k = ymd(d), st = OB.stav || {};
+    if (DEMO.stav && DEMO.stav.zatvorene && k === ymd(new Date())) return { why: DEMO.stav.dovod || 'mimoriadne zatvorené' };
+    if (OB.sviatky && OB.sviatky[k]) return { why: OB.sviatky[k], holiday: true };
+    if (st.od && k >= st.od && (!st.do || k <= st.do)) return { why: st.dovod || 'mimoriadne zatvorené' };
+    return null;
+  }
+  window.nemecka = { closedInfo: closedInfo, parseHours: parseHours, ymd: ymd, obec: OB };
   function hm(min) { return Math.floor(min / 60) + ':' + pad(min % 60); }
   function openStatus() {
     var map = parseHours(); if (!Object.keys(map).length) return null;
     var d = new Date(), wd = d.getDay(), m = d.getHours() * 60 + d.getMinutes(), iv = map[wd] || [];
-    for (var i = 0; i < iv.length; i++) {
+    var cl = closedInfo(d);
+    if (!cl) for (var i = 0; i < iv.length; i++) {
       if (m >= iv[i][0] && m < iv[i][1]) return { cls: 'live', text: 'Práve otvorené (do ' + hm(iv[i][1]) + ')', short: 'Otvorené' };
       if (i + 1 < iv.length && m >= iv[i][1] && m < iv[i + 1][0]) return { cls: 'soon', text: 'Obedná prestávka (otvárame o ' + hm(iv[i + 1][0]) + ')', short: 'Prestávka' };
     }
-    // najbližšie otvorenie
+    // najbližšie otvorenie – preskočí sviatky a mimoriadne zatvorenie
     var next = null;
-    for (var k = 0; k < 8 && !next; k++) {
-      var day = (wd + k) % 7, list = map[day] || [];
+    for (var k = 0; k < 21 && !next; k++) {
+      var dd = new Date(d.getFullYear(), d.getMonth(), d.getDate() + k), day = dd.getDay(), list = map[day] || [];
+      if (closedInfo(dd)) continue;
       for (var j = 0; j < list.length; j++) {
-        if (k > 0 || list[j][0] > m) { next = { k: k, day: day, at: list[j][0] }; break; }
+        if (k > 0 || list[j][0] > m) { next = { k: k, day: day, at: list[j][0], d: dd }; break; }
       }
     }
-    var when = !next ? '' : next.k === 0 ? 'dnes o ' + hm(next.at) : next.k === 1 ? 'zajtra o ' + hm(next.at) : 'v ' + DNI[next.day] + ' o ' + hm(next.at);
+    var when = !next ? '' : next.k === 0 ? 'dnes o ' + hm(next.at) : next.k === 1 ? 'zajtra o ' + hm(next.at) : next.k < 7 ? 'v ' + DNI[next.day] + ' o ' + hm(next.at) : next.d.getDate() + '. ' + (next.d.getMonth() + 1) + '. o ' + hm(next.at);
+    if (cl) return { cls: 'past', text: (cl.holiday ? 'Dnes sviatok – ' : 'Zatvorené – ') + cl.why + ' · otvárame ' + when, short: 'Zatvorené' };
     if (wd === 4) return { cls: 'past', text: 'Dnes nestránkový deň · najbližšie otvorené ' + when, short: 'Zatvorené' };
     return { cls: 'past', text: 'Zatvorené · najbližšie otvorené ' + when, short: 'Zatvorené' };
   }
@@ -131,6 +200,9 @@
       p.innerHTML = '<span class="badge ' + st.cls + '">' + st.text + '</span>';
     });
     $$('[data-hours-short]').forEach(function (s) { if (st) s.textContent = st.short; });
+    $$('[data-open-status-text]').forEach(function (s) { if (st) { s.textContent = st.text; s.className = 'hub-live hl-' + st.cls; } });
+    var zt = (DEMO.stav && DEMO.stav.zastup) || (OB.stav && OB.stav.zastup) || '';
+    $$('[data-zastup]').forEach(function (z) { z.textContent = zt; z.hidden = !zt; });
     var wd = new Date().getDay();
     $$('.hours').forEach(function (ul) {
       $$('li', ul).forEach(function (li) { li.classList.remove('today'); var b = $('.dnes', li); if (b) b.remove(); });
@@ -565,5 +637,25 @@
     err.hidden = true;
     var body = v('sprava') + '\n\n--\n' + v('meno') + (v('adresa') ? '\n' + v('adresa') : '') + (v('telefon') ? '\nTel.: ' + v('telefon') : '');
     location.href = 'mailto:' + f.getAttribute('data-mailform') + '?subject=' + encodeURIComponent('[Web] ' + v('predmet')) + '&body=' + encodeURIComponent(body);
+  });
+})();
+
+/* Tabuľky: popisky stĺpcov pre mobilné karty */
+(function () {
+  document.querySelectorAll('table').forEach(function (t) {
+    var th = t.querySelectorAll('thead th');
+    if (!th.length) return;
+    var labels = Array.prototype.map.call(th, function (h) { return h.textContent.trim(); });
+    t.querySelectorAll('tbody tr').forEach(function (tr) {
+      Array.prototype.forEach.call(tr.children, function (td, i) {
+        if (labels[i] && !td.hasAttribute('data-label')) td.setAttribute('data-label', labels[i]);
+        if (i > 0 && td.childNodes.length > 1 && !td.querySelector(':scope > .tdv')) {
+          var w = document.createElement('span'); w.className = 'tdv';
+          while (td.firstChild) w.appendChild(td.firstChild);
+          td.appendChild(w);
+        }
+      });
+    });
+    t.classList.add('t-cards');
   });
 })();

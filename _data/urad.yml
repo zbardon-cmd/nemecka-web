@@ -1,32 +1,41 @@
+# overene: false = pred ostrým spustením overiť meno, telefón a e-mail s obecným úradom
 - meno: Branislav Čižmárik
+  overene: false
   funkcia: starosta obce
   telefon: 0911 654 344, 048/611 77 54
   email: starosta@nemecka.info
 - meno: Ing. Alexandra Barlová, PhD.
+  overene: false
   funkcia: prednostka obecného úradu
   telefon: 0911 808 136, 048/618 21 68
   email: prednostka@nemecka.info
 - meno: Monika Klačanová
+  overene: false
   funkcia: matrika, ohlasovňa pobytu, registratúra
   telefon: 0901 701 972, 048/618 21 78
   email: matrika@nemecka.info
 - meno: Ing. Erika Sojaková
+  overene: false
   funkcia: výstavba, životné prostredie, priestupky, správa majetku
   telefon: 0910 765 431, 048/618 23 08
   email: stavebnyurad@nemecka.info
 - meno: RNDr. Anna Marková
+  overene: false
   funkcia: dane a poplatky
   telefon: 048/618 29 11
   email: dane@nemecka.info
 - meno: Ružena Bartošová
+  overene: false
   funkcia: dane a poplatky, sociálne veci
   telefon: 048/618 22 34
   email: poplatky@nemecka.info
 - meno: Michal Leitner
+  overene: false
   funkcia: technický úsek
   telefon: 0949 526 721
   email: ""
 - meno: Mgr. Iveta Mravcová
+  overene: false
   funkcia: vedúca denného stacionára
   telefon: 0910 579 885
   email: iveta.mravcova@nemecka.dcom.sk

@@ -25,15 +25,39 @@ layout: default
 </section>
 <script type="application/json" id="podujatia-data">[{% for e in evs %}{"d":"{{ e.datum | date: '%Y-%m-%d' }}","c":"{{ e.cas }}","t":{{ e.title | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
 <script type="application/json" id="odpad-data">[{% for o in site.data.odpad %}{"d":"{{ o.datum | date: '%Y-%m-%d' }}","c":"{{ o.cast | default: 'Celá obec' }}","t":"{{ o.druh }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
-<div class="wrap quick-wrap">
-  <div class="quick">
-    <a href="{{ '/uradna-tabula/' | relative_url }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4M8 8h8M8 12h5"/></svg><strong>Úradná tabuľa</strong><span>Oznámenia vyvesené na určitý čas</span></a>
-    <a href="{{ '/ako-vybavit/' | relative_url }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><strong>Ako vybaviť</strong><span>Matrika, dane, stavebný úrad</span></a>
-    <a href="{{ '/dokumenty/' | relative_url }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg><strong>Dokumenty</strong><span>Platné VZN, rozpočet, uznesenia, tlačivá</span></a>
-    <a href="#odpad"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><strong>Odvoz odpadu</strong><span>Najbližšie zvozy podľa časti obce</span></a>
-    <a href="{{ '/kontakt/' | relative_url }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><strong>Kontakt</strong><span>Úradné hodiny, telefón</span></a>
-  </div>
+<div class="wrap hub-wrap">
+  <section class="hub" aria-labelledby="hub-h">
+    <h2 id="hub-h" class="hub-h">Čo potrebujete dnes vybaviť?</h2>
+    <div class="hub-grid">
+      <a class="hub-c" href="#odpad"><span class="hub-i" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><strong>Odpad a zvoz</strong><span data-hub-odpad>Termíny zvozu podľa vašej časti</span></a>
+      <a class="hub-c hub-c-x" href="{{ '/sprievodca/' | relative_url }}"><span class="hub-i" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><strong>Matrika a pobyt</strong><span>Sprievodca: čo priniesť, čo netreba, koľko to stojí</span></a>
+      <a class="hub-c" href="{{ '/uradna-tabula/' | relative_url }}"><span class="hub-i" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4M8 8h8M8 12h5"/></svg></span><strong>Úradná tabuľa a dokumenty</strong><span>Oznámenia, VZN, rozpočet, zmluvy</span></a>
+      <a class="hub-c" href="{{ '/dane-a-poplatky/' | relative_url }}"><span class="hub-i" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><strong>Dane a poplatky</strong><span>Daň z nehnuteľnosti, pes, odpad, IBAN</span></a>
+      <a class="hub-c" href="{{ '/kontakt/' | relative_url }}"><span class="hub-i" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><strong>Kontakt a úradné hodiny</strong><span class="hub-live" data-open-status-text>Úradné hodiny a telefóny</span></a>
+      <a class="hub-c hub-c-sos" href="{{ '/bezpecnost-a-ochrana/' | relative_url }}"><span class="hub-i" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span><strong>Kríza, lekári, doprava</strong><span>Tiesňové čísla, ambulancie, spoje</span></a>
+    </div>
+    <p class="hub-more"><a href="{{ '/rezervacia/' | relative_url }}">Rezervujte si termín na úrade</a> · <a href="{{ '/zmluvy/' | relative_url }}">Zmluvy, faktúry, objednávky</a> · <a href="{{ '/napiste-nam/' | relative_url }}">Napíšte nám</a></p>
+  </section>
+
+  <section class="mc" id="moja-cast" aria-labelledby="mc-h">
+    <div class="mc-pick" data-mc-pick>
+      <h2 id="mc-h">Kde bývate?</h2>
+      <p>Vyberte svoju časť a web vám ukáže zvoz odpadu, oznamy a miesta práve pre ňu. Nemecká, Dubová aj Zámostie majú na tomto webe rovnaké miesto.</p>
+      <div class="mc-btns">{% for c in site.data.casti %}<button type="button" class="mc-b" data-set-cast="{{ c.nazov }}"><strong>{{ c.nazov }}</strong><span>{{ c.veta }}</span></button>{% endfor %}</div>
+    </div>
+    {% for c in site.data.casti %}
+    <div class="mc-panel" data-mc-panel="{{ c.nazov }}" hidden>
+      <div class="mc-head"><p class="mc-k">Moja časť</p><h2>{{ c.nazov }}</h2><button type="button" class="mc-change" data-mc-change>Zmeniť časť</button></div>
+      <div class="mc-grid">
+        <div class="mc-card mc-waste"><h3>Odpad</h3><ul data-mc-waste></ul><p class="mc-bio">Bioodpad kompostujte – kompostér vám obec bezplatne požičia. <a href="{{ '/komunalny-odpad/' | relative_url }}">Viac o odpade</a></p></div>
+        <div class="mc-card"><h3>Oznamy pre vašu časť</h3><ul class="mc-news" data-mc-news></ul></div>
+        <div class="mc-card"><h3>V {% if c.nazov == "Nemecká" %}Nemeckej{% elsif c.nazov == "Dubová" %}Dubovej{% else %}Zámostí{% endif %} nájdete</h3><ul>{% for t in c.tipy %}<li>{% if t.url and t.url != "" %}<a href="{{ t.url | relative_url }}">{{ t.text }}</a>{% else %}{{ t.text }}{% endif %}</li>{% endfor %}</ul><p><a class="more" href="{{ c.url | relative_url }}">Všetko o časti {{ c.nazov }} →</a></p></div>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
 </div>
+<script type="application/json" id="casti-news">[{% assign pp = site.posts | where_exp: "p", "p.casti" %}{% for p in pp %}{"t":{{ p.title | jsonify }},"u":"{{ p.url | relative_url }}","d":"{{ p.date | date: '%Y-%m-%d' }}","c":{{ p.casti | jsonify }},"k":"Aktualita"},{% endfor %}{% assign tt = site.tabula | where_exp: "p", "p.casti" %}{% for p in tt %}{"t":{{ p.title | jsonify }},"u":"{{ p.url | relative_url }}","d":"{{ p.vyvesene | date: '%Y-%m-%d' }}","z":"{{ p.zvesenie | date: '%Y-%m-%d' }}","c":{{ p.casti | jsonify }},"k":"Úradná tabuľa"},{% endfor %}null]</script>
 <div class="wrap page">
   <div class="cols">
     <div class="main">

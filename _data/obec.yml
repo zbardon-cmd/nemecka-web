@@ -12,6 +12,30 @@ fax: "+421 48 611 7754"
 erb: /assets/img/erb.png
 iban: SK10 0900 0000 0050 2756 3367
 ico: "00313645"
+# Mimoriadny stav úradu – prepíše živý stav „Otvorené/Zatvorené“ na celom webe
+stav_uradu:
+  zatvorene_od: ""   # napr. 2026-12-28
+  zatvorene_do: ""   # napr. 2026-12-31
+  dovod: ""          # napr. „čerpanie dovolenky“
+  zastupovanie: ""   # napr. „Matriku zastupuje matrika Podbrezová, tel. …“
+# Dni pracovného pokoja – úrad je zatvorený
+sviatky:
+  - { datum: 2026-12-24, nazov: Štedrý deň }
+  - { datum: 2026-12-25, nazov: 1. sviatok vianočný }
+  - { datum: 2026-12-26, nazov: 2. sviatok vianočný }
+  - { datum: 2027-01-01, nazov: Deň vzniku SR }
+  - { datum: 2027-01-06, nazov: Zjavenie Pána }
+  - { datum: 2027-03-26, nazov: Veľký piatok }
+  - { datum: 2027-03-29, nazov: Veľkonočný pondelok }
+  - { datum: 2027-05-01, nazov: Sviatok práce }
+  - { datum: 2027-05-08, nazov: Deň víťazstva nad fašizmom }
+  - { datum: 2027-07-05, nazov: Sviatok sv. Cyrila a Metoda }
+  - { datum: 2027-08-29, nazov: Výročie SNP }
+  - { datum: 2027-09-15, nazov: Sedembolestná Panna Mária }
+  - { datum: 2027-11-01, nazov: Sviatok všetkých svätých }
+  - { datum: 2027-12-24, nazov: Štedrý deň }
+  - { datum: 2027-12-25, nazov: 1. sviatok vianočný }
+  - { datum: 2027-12-26, nazov: 2. sviatok vianočný }
 odpad_upozornenie: "Počas vianočných sviatkov sa termíny zvozu môžu posunúť. Zmeny zverejníme v aktualitách a na tejto stránke."
 hero_foto: /uploads/obec/nemecka-banner-leto.jpg
 # Fotky, ktoré sa striedajú v hlavnom banneri na počítači (ideálne 1920 × 480 px a viac)

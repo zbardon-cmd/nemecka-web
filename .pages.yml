@@ -236,6 +236,21 @@ content:
           - { name: den, label: Deň, type: string }
           - { name: cas, label: Čas (alebo „nestránkový deň“), type: string }
           - { name: nestrankovy, label: Nestránkový deň, type: boolean }
+      - name: stav_uradu
+        label: "Mimoriadne zatvorené / zastupovanie (dovolenka, PN)"
+        type: object
+        fields:
+          - { name: zatvorene_od, label: Zatvorené od, type: date }
+          - { name: zatvorene_do, label: Zatvorené do (vrátane), type: date }
+          - { name: dovod, label: "Dôvod (napr. čerpanie dovolenky)", type: string }
+          - { name: zastupovanie, label: "Zastupovanie / náhradný kontakt", type: text }
+      - name: sviatky
+        label: Sviatky (úrad zatvorený)
+        type: object
+        list: true
+        fields:
+          - { name: datum, label: Dátum, type: date }
+          - { name: nazov, label: Názov, type: string }
       - { name: odpad_upozornenie, label: Upozornenie pri odvoze odpadu (napr. sviatky), type: text }
 
   - name: odpad
@@ -266,6 +281,7 @@ content:
       - { name: funkcia, label: Funkcia / agenda, type: string }
       - { name: telefon, label: Telefón, type: string }
       - { name: email, label: E-mail, type: string }
+      - { name: overene, label: "Údaje overené s úradom (meno, telefón, e-mail)", type: boolean }
 
   - name: noviny
     label: Novinky spod Hradiska (noviny)
@@ -287,6 +303,7 @@ content:
     fields:
       - { name: meno, label: Meno, type: string }
       - { name: email, label: E-mail, type: string }
+      - { name: overene, label: "Údaje overené s úradom", type: boolean }
 
   - name: krizova
     label: Krízová situácia (žltý pruh)

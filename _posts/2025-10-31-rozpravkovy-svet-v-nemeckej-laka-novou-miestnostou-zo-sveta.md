@@ -1,4 +1,5 @@
 ---
+casti: [Zámostie]
 title: "Rozprávkový svet v Nemeckej láka novou miestnosťou zo sveta kúziel"
 date: 2025-10-31 08:00:00 +0100
 kategoria: Kultúra
