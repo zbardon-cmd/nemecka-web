@@ -1,7 +1,7 @@
 ---
 title: Cintoríny a hrobové miesta
 sekcia: Ako vybaviť
-poradie: 6
+poradie: 7
 perex: Nájom hrobového miesta, cenník, dom smútku a čo vybaviť po úmrtí.
 klucove_slova: "cintorín, hrob, hrobové miesto, pohreb, úmrtie, dom smútku, urna, nájomná zmluva, pohrebisko"
 kontakt_osoba: Referát daní a poplatkov

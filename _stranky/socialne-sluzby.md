@@ -1,7 +1,7 @@
 ---
 title: Sociálne služby
 sekcia: Ako vybaviť
-poradie: 4
+poradie: 5
 perex: Opatrovateľská služba, denný stacionár, zariadenia pre seniorov.
 kontakt_osoba: PhDr. Soňa Ďalaková
 kontakt_telefon: 0911 913 566

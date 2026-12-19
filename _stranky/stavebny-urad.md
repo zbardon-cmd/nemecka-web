@@ -1,7 +1,7 @@
 ---
 title: Stavebný úrad
 sekcia: Ako vybaviť
-poradie: 5
+poradie: 6
 perex: Povolenie stavby, drobné stavby, kolaudácia podľa nového stavebného zákona.
 kontakt_osoba: Ing. Erika Sojaková
 kontakt_telefon: 0910 765 431, 048/618 23 08

@@ -2,7 +2,7 @@
 title: Komunálny odpad
 sekcia: Ako vybaviť
 poradie: 3
-perex: Poplatok za odpad, zľavy a kalendár zvozu.
+perex: Poplatok za odpad, zľavy a kalendár zvozu. Triedenie nájdete v časti Triedenie a zber odpadu.
 kontakt_osoba: Ružena Bartošová
 kontakt_telefon: 048/618 22 34
 kontakt_email: poplatky@nemecka.info

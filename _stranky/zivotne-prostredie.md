@@ -1,7 +1,7 @@
 ---
 title: Životné prostredie
 sekcia: Ako vybaviť
-poradie: 7
+poradie: 8
 perex: Výrub stromov, kotly a krby, žumpy a studne.
 klucove_slova: "výrub, strom, drevina, kotol, krb, komín, ovzdušie, žumpa, studňa, kanalizácia, voda"
 kde: Obecný úrad, Hronská 37
